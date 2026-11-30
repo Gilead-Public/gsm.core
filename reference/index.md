@@ -25,6 +25,8 @@ Create site-level summary, analyzed, and flagged data for an assessment
 
 - [`Input_Rate()`](https://gilead-public.github.io/gsm.core/reference/Input_Rate.md)
   **\[stable\]** : Input_Rate
+- [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/reference/Input_Rate_Dist.md)
+  **\[experimental\]** : Input_Rate_Dist
 - [`Transform_Count()`](https://gilead-public.github.io/gsm.core/reference/Transform_Count.md)
   **\[stable\]** : Transform Count
 - [`Transform_Rate()`](https://gilead-public.github.io/gsm.core/reference/Transform_Rate.md)
@@ -110,3 +112,40 @@ data used for examples and testing
   **\[stable\]** : reportingResults_study Dataset
 - [`lSource`](https://gilead-public.github.io/gsm.core/reference/lSource.md)
   **\[stable\]** : lSource Dataset
+
+## Test Data Management
+
+Control where sample data comes from and where it is cached
+
+- [`gsm_testdata()`](https://gilead-public.github.io/gsm.core/reference/gsm_testdata.md)
+  **\[experimental\]** : Inspect and manage the cached test data
+- [`testdata_object_names()`](https://gilead-public.github.io/gsm.core/reference/testdata_object_names.md)
+  **\[experimental\]** : List test data object names
+- [`testdata_is_available()`](https://gilead-public.github.io/gsm.core/reference/testdata_is_available.md)
+  **\[experimental\]** : Check whether test data can be loaded
+- [`use_testdata_snapshot()`](https://gilead-public.github.io/gsm.core/reference/use_testdata_snapshot.md)
+  [`use_testdata_tag()`](https://gilead-public.github.io/gsm.core/reference/use_testdata_snapshot.md)
+  **\[experimental\]** : Choose which test data gsm.core uses
+- [`use_testdata_cache_dir()`](https://gilead-public.github.io/gsm.core/reference/use_testdata_cache_dir.md)
+  **\[experimental\]** : Choose where the test data is cached
+- [`rebuild_local_testdata()`](https://gilead-public.github.io/gsm.core/reference/rebuild_local_testdata.md)
+  **\[experimental\]** : Rebuild local test data
+
+## Snapshot Tools
+
+Shared helpers for writing and verifying data snapshots (used by
+gsm.datasim)
+
+- [`fresh_digest()`](https://gilead-public.github.io/gsm.core/reference/fresh_digest.md)
+  **\[experimental\]** : Digest an R object
+- [`fresh_fingerprint()`](https://gilead-public.github.io/gsm.core/reference/fresh_fingerprint.md)
+  **\[experimental\]** : Fingerprint a set of object digests
+- [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/reference/fresh_inputs_hash.md)
+  **\[experimental\]** : Hash the package versions that built something
+- [`package_versions()`](https://gilead-public.github.io/gsm.core/reference/package_versions.md)
+  **\[experimental\]** : Installed versions of packages
+- [`read_snapshot()`](https://gilead-public.github.io/gsm.core/reference/read_snapshot.md)
+  **\[experimental\]** : Read a snapshot's description
+- [`write_snapshot_json()`](https://gilead-public.github.io/gsm.core/reference/write_snapshot_json.md)
+  **\[experimental\]** : Write snapshot.json for files already in a
+  folder
