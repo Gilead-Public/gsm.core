@@ -8,14 +8,32 @@ template:
 
 navbar:
   structure:
-    left: [articles, Reports, reference, news]
+    left: [intro, articles, Reports, reference, ecosystem, news]
     right: [search, github]
   components:
+    ecosystem:
+      text: Ecosystem
+      menu:
+      - text: gsm.core
+        href: https://gilead-public.github.io/gsm.core/
+      - text: gsm.mapping
+        href: https://gilead-public.github.io/gsm.mapping/
+      - text: gsm.kri
+        href: https://gilead-public.github.io/gsm.kri/
+      - text: gsm.qtl
+        href: https://gilead-public.github.io/gsm.qtl/
+      - text: gsm.reporting
+        href: https://gilead-public.github.io/gsm.reporting/
+      - text: gsm.vizr
+        href: https://gilead-public.github.io/gsm.vizr/
+      - text: gsm.datasim
+        href: https://gilead-public.github.io/gsm.datasim/
 
 
 articles:
   - title: Articles
     contents:
+      - gsm.core
       - articles/DataAnalysis
       - articles/DataModel
       - articles/gsmExtensions
