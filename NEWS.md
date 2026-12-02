@@ -1,3 +1,10 @@
+# gsm.core (development version)
+
+- Added synthetic `reportingActionLog` review scenarios for action-aware
+  scoring and reporting examples.
+- Added `action_log_testdata()` for the fixture's matching reporting inputs.
+- Fixed lifecycle dates across frozen ActionLog extractions.
+
 # gsm.core v1.4.0
 
 This minor release serves gsm.core's exported data objects from gsm.datasim test data releases instead of bundling them, and adds `Input_Rate_Dist()` for numerator/denominator category distributions.
