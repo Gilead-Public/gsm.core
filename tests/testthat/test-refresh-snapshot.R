@@ -145,8 +145,17 @@ test_that("package_versions() reads Version and RemoteSha (#206, #232)", {
 })
 
 test_that("package_versions() reads Repository (#232)", {
-  v <- package_versions("stats")
-  expect_named(v$stats, c("version", "remote_sha", "repository"))
+  lib <- withr::local_tempdir()
+  dir.create(file.path(lib, "fakecranpkg"))
+  writeLines(
+    c("Package: fakecranpkg", "Version: 0.1.0", "Repository: CRAN"),
+    file.path(lib, "fakecranpkg", "DESCRIPTION")
+  )
+  withr::local_libpaths(lib, action = "prefix")
+  v <- package_versions("fakecranpkg")
+  expect_equal(v$fakecranpkg$version, "0.1.0")
+  expect_true(is.na(v$fakecranpkg$remote_sha))
+  expect_equal(v$fakecranpkg$repository, "CRAN")
 })
 
 test_that(".fresh_packages_newer() compares versions, then SHAs (#206)", {
