@@ -26,7 +26,9 @@ test_that("a failed check isn't retried until refresh (#223)", {
   fail <- TRUE
   checker <- function(state) {
     checks <<- checks + 1
-    if (fail) stop("offline")
+    if (fail) {
+      stop("offline")
+    }
     "v1"
   }
   env <- new.env()

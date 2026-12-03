@@ -137,10 +137,16 @@ test_that("use_snapshot() reports packages newer than the snapshot (#206)", {
 
 # Package versions ------------------------------------------------------------
 
-test_that("package_versions() reads Version and RemoteSha (#206)", {
+test_that("package_versions() reads Version and RemoteSha (#206, #232)", {
   v <- package_versions(c("cachem", "definitely.not.a.package"))
   expect_equal(v$cachem$version, as.character(utils::packageVersion("cachem")))
   expect_true(is.na(v$definitely.not.a.package$version))
+  expect_true(is.na(v$definitely.not.a.package$repository))
+})
+
+test_that("package_versions() reads Repository (#232)", {
+  v <- package_versions("stats")
+  expect_named(v$stats, c("version", "remote_sha", "repository"))
 })
 
 test_that(".fresh_packages_newer() compares versions, then SHAs (#206)", {
@@ -301,4 +307,48 @@ test_that("format 2 snapshots require a digest for every object (#216)", {
   expect_error(read_snapshot(dir), "file")
   write_json(list(a = list(file = "a.rds", digest = strrep("a", 64))))
   expect_no_error(read_snapshot(dir))
+})
+
+test_that("fresh_inputs_hash() includes repository only when present (#232)", {
+  pkgs <- helper_pkg_state(b = "1.0.0", a = c("2.0.0", "abc"))
+  no_repo <- pkgs
+  no_repo$a$repository <- NA_character_
+  no_repo$b$repository <- NA_character_
+  expect_identical(fresh_inputs_hash(no_repo), fresh_inputs_hash(pkgs))
+
+  cran <- no_repo
+  cran$b$repository <- "CRAN"
+  expect_false(identical(fresh_inputs_hash(cran), fresh_inputs_hash(pkgs)))
+  expect_identical(
+    fresh_inputs_hash(cran),
+    digest::digest(
+      "a 2.0.0 abc NA
+b 1.0.0 NA CRAN",
+      algo = "sha256",
+      serialize = FALSE
+    )
+  )
+})
+
+test_that("write_snapshot_json() records repository only when present (#232)", {
+  dir <- withr::local_tempdir()
+  saveRDS(1, file.path(dir, "x.rds"))
+  pkgs <- helper_pkg_state(a = c("1.0.0", "abc"), b = "2.0.0")
+  pkgs$a$repository <- NA_character_
+  pkgs$b$repository <- NA_character_
+
+  write_snapshot_json(dir, c(x = "x.rds"), key = "k", packages = pkgs)
+  json <- read_snapshot(dir)
+  expect_null(json$packages$a$repository)
+  expect_null(json$packages$b$repository)
+
+  pkgs$b$repository <- "CRAN"
+  write_snapshot_json(dir, c(x = "x.rds"), key = "k", packages = pkgs)
+  json <- read_snapshot(dir)
+  expect_null(json$packages$a$repository)
+  expect_equal(json$packages$b$repository, "CRAN")
+  expect_identical(
+    fresh_inputs_hash(json$packages),
+    fresh_inputs_hash(pkgs)
+  )
 })

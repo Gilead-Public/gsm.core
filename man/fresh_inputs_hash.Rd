@@ -7,8 +7,8 @@
 fresh_inputs_hash(packages)
 }
 \arguments{
-\item{packages}{\code{list} Named by package; each element has \code{version} and
-\code{remote_sha}, as from \code{\link[=package_versions]{package_versions()}}.}
+\item{packages}{\code{list} Named by package; each element has \code{version},
+\code{remote_sha}, and optionally \code{repository}, as from \code{\link[=package_versions]{package_versions()}}.}
 }
 \value{
 \code{character(1)} A 64-character lowercase hex string.

@@ -1,3 +1,7 @@
+# gsm.core (development version)
+
+- `package_versions()` now records each package's `Repository` (e.g. `"CRAN"`). `fresh_inputs_hash()` and `write_snapshot_json()` include it when any package has one (hashes for GitHub-only or local package sets are unchanged), and packages installed from a repository are no longer treated as local when choosing test data (#232).
+
 # gsm.core v1.4.0
 
 This minor release serves gsm.core's exported data objects from gsm.datasim test data releases instead of bundling them, and adds `Input_Rate_Dist()` for numerator/denominator category distributions.

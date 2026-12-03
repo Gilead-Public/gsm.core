@@ -10,19 +10,19 @@ package_versions(packages)
 \item{packages}{\code{character} Package names.}
 }
 \value{
-\code{list} Named by package; each element has \code{version} and
-\code{remote_sha} (both \code{NA} when unknown or not installed).
+\code{list} Named by package; each element has \code{version},
+\code{remote_sha}, and \code{repository} (each \code{NA} when unknown or not installed).
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }
 \details{
-Records the version and \code{RemoteSha} (set when installed from GitHub, e.g.
-with pak or remotes) of each package. Pass the result to
-\code{write_snapshot_json(packages = )} to record which package versions built a
-snapshot, or call it from a \code{\link[=keep_fresh]{keep_fresh()}} checker and store the result in
-its \code{state} to decide whether the data needs checking again (e.g. skip a
-remote lookup until installed packages change).
+Records the version, \code{RemoteSha} (set when installed from GitHub, e.g.
+with pak or remotes), and \code{Repository} (e.g. \code{"CRAN"}) of each package. Pass
+the result to \code{write_snapshot_json(packages = )} to record which package
+versions built a snapshot, or call it from a \code{\link[=keep_fresh]{keep_fresh()}} checker and store
+the result in its \code{state} to decide whether the data needs checking again
+(e.g. skip a remote lookup until installed packages change).
 }
 \examples{
 package_versions(c("gsm.core", "not.a.package"))
