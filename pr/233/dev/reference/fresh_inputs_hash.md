@@ -24,9 +24,11 @@ fresh_inputs_hash(packages)
 
 The SHA-256 of one `"<package> <version> <remote_sha>"` line per package
 (a missing SHA as `NA`), sorted by name in C-locale order and joined
-with `"\n"`. gsm.datasim records it as each test data build's
-`inputs_hash`, and gsm.core uses it to find the build that matches the
-installed packages.
+with `"\n"`. If any package has a `repository` (e.g. `"CRAN"`), every
+line gets a fourth `<repository>` column (a missing one as `NA`);
+otherwise lines keep three columns. gsm.datasim records it as each test
+data build's `inputs_hash`, and gsm.core uses it to find the build that
+matches the installed packages.
 
 ## See also
 

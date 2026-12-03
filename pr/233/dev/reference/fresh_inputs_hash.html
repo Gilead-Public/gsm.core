@@ -60,7 +60,9 @@
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The SHA-256 of one <code>"&lt;package&gt; &lt;version&gt; &lt;remote_sha&gt;"</code> line per package
 (a missing SHA as <code>NA</code>), sorted by name in C-locale order and joined with
-<code>"\n"</code>. gsm.datasim records it as each test data build's <code>inputs_hash</code>,
+<code>"\n"</code>. If any package has a <code>repository</code> (e.g. <code>"CRAN"</code>), every line gets
+a fourth <code>&lt;repository&gt;</code> column (a missing one as <code>NA</code>); otherwise lines
+keep three columns. gsm.datasim records it as each test data build's <code>inputs_hash</code>,
 and gsm.core uses it to find the build that matches the installed
 packages.</p>
     </div>
