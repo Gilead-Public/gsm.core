@@ -21,9 +21,9 @@ The SHA-256 of one \code{"<package> <version> <remote_sha>"} line per package
 (a missing SHA as \code{NA}), sorted by name in C-locale order and joined with
 \code{"\\n"}. If any package has a \code{repository} (e.g. \code{"CRAN"}), every line gets
 a fourth \verb{<repository>} column (a missing one as \code{NA}); otherwise lines
-keep three columns. gsm.datasim records it as each test data build's \code{inputs_hash},
-and gsm.core uses it to find the build that matches the installed
-packages.
+keep three columns. gsm.datasim records it as each test data build's
+\code{inputs_hash}, and gsm.core uses it to find the build that matches the
+installed packages.
 }
 \examples{
 fresh_inputs_hash(package_versions("gsm.core"))

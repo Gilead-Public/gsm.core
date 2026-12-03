@@ -364,9 +364,9 @@ package_versions <- function(packages) {
 #' (a missing SHA as `NA`), sorted by name in C-locale order and joined with
 #' `"\n"`. If any package has a `repository` (e.g. `"CRAN"`), every line gets
 #' a fourth `<repository>` column (a missing one as `NA`); otherwise lines
-#' keep three columns. gsm.datasim records it as each test data build's `inputs_hash`,
-#' and gsm.core uses it to find the build that matches the installed
-#' packages.
+#' keep three columns. gsm.datasim records it as each test data build's
+#' `inputs_hash`, and gsm.core uses it to find the build that matches the
+#' installed packages.
 #'
 #' @param packages `list` Named by package; each element has `version`,
 #'   `remote_sha`, and optionally `repository`, as from [package_versions()].
