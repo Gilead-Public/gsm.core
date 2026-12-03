@@ -1,5 +1,7 @@
 <!-- badges: start -->
 
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+
 <div class="pkgdown-release">
 
 [![R-CMD-check](https://github.com/Gilead-Public/gsm.core/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/Gilead-Public/gsm.core/actions/workflows/R-CMD-check.yaml)

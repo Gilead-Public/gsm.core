@@ -1,0 +1,113 @@
+---
+title: "Get started with gsm.core"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with gsm.core}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  # Sample data is downloaded on first use; skip the code if it can't be.
+  eval = gsm.core::testdata_is_available("analyticsInput")
+)
+```
+
+gsm.core is the analytical foundation of the gsm packages. It provides:
+
+- **The analysis pipeline** that every metric runs: `Input_Rate()` →
+  `Transform_Rate()` → `Analyze_*()` → `Flag()` → `Summarize()`.
+- **The data model**: the shape of the data passed between those steps and
+  on to reporting.
+- **Sample data** (`lSource`, `analytics*` and `reporting*`), simulated by
+  gsm.datasim and downloaded on first use.
+- **Shared utilities** for logging, thresholds and test data snapshots.
+
+The other packages build on it: gsm.mapping prepares the input data, gsm.kri
+and gsm.qtl define metrics as YAML workflows that call these functions, and
+gsm.reporting turns the results into reporting tables.
+
+```{r setup}
+library(gsm.core)
+```
+
+## The analysis pipeline
+
+`analyticsInput` is sample input for the adverse event rate KRI (`kri0001`):
+one row per participant, with a numerator (adverse events) and a denominator
+(days on study).
+
+```{r input}
+head(analyticsInput)
+```
+
+Each step adds to the previous one:
+
+```{r pipeline}
+dfTransformed <- Transform_Rate(analyticsInput)
+dfAnalyzed <- Analyze_NormalApprox(dfTransformed, strType = "rate")
+dfFlagged <- Flag(dfAnalyzed, vThreshold = c(-2, -1, 2, 3))
+dfSummary <- Summarize(dfFlagged)
+
+head(dfSummary)
+```
+
+| Step | Function | Output |
+|---|---|---|
+| Input | `Input_Rate()` | One row per participant with numerator and denominator. |
+| Transform | `Transform_Rate()` | One row per group (site) with totals and the metric value. |
+| Analyze | `Analyze_NormalApprox()`, `Analyze_Poisson()`, `Analyze_Fisher()`, `Analyze_Identity()` | Adds a `Score` for each group. |
+| Flag | `Flag()` | Adds a `Flag` from the score and thresholds. |
+| Summarize | `Summarize()` | The columns reporting needs, sorted by flag. |
+
+The [Data Analysis](https://gilead-public.github.io/gsm.core/articles/DataAnalysis.html)
+article walks through each step, and the [KRI Method](KRIMethod.html) article
+explains the statistics.
+
+## Running metrics as workflows
+
+In practice, you don't call these functions one by one. A metric is a YAML
+workflow (for example `inst/workflow/2_metrics/kri0001.yaml` in gsm.kri)
+whose steps call them with the metric's settings. The workr package runs the
+workflows:
+
+```{r workflow, eval = FALSE}
+lMetrics <- workr::MakeWorkflowList(
+  strNames = "kri0001",
+  strPath = "workflow/2_metrics",
+  strPackage = "gsm.kri"
+)
+lAnalyzed <- workr::RunWorkflows(lMetrics, lMapped)
+```
+
+See [Get started with gsm.kri](https://gilead-public.github.io/gsm.kri/articles/gsm.kri.html)
+for a full run, and the
+[gsm Extensions](https://gilead-public.github.io/gsm.core/articles/gsmExtensions.html)
+article for the workflow YAML format.
+
+## Sample data
+
+| Object | Contents |
+|---|---|
+| `lSource` | Simulated raw data, one data frame per domain (`Raw_AE`, `Raw_SUBJ`, ...). |
+| `analyticsInput`, `analyticsSummary` | Input and summary of `kri0001`. |
+| `reportingResults`, `reportingGroups`, `reportingMetrics`, `reportingBounds` | Site-level reporting tables. `_country` and `_study` versions hold the other levels. |
+
+The first time you use one, gsm.core downloads it from a gsm.datasim release
+that matches your installed gsm packages and caches it. If it can't, the object
+is `NULL` with a warning. `testdata_is_available()` checks before you use it,
+and `use_testdata_tag()`, `use_testdata_snapshot()` and
+`use_testdata_cache_dir()` control where the data comes from. See `?lSource`.
+
+## Next steps
+
+- [Data Model](https://gilead-public.github.io/gsm.core/articles/DataModel.html):
+  the data at each stage, from raw data to reports.
+- [Data Analysis](https://gilead-public.github.io/gsm.core/articles/DataAnalysis.html):
+  the analysis pipeline step by step.
+- [gsm Extensions](https://gilead-public.github.io/gsm.core/articles/gsmExtensions.html):
+  workflow YAML and extending gsm with new workflows.
