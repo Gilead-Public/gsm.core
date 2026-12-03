@@ -262,10 +262,12 @@ test_that("unavailable test data warns and returns NULL (#223)", {
   # Silent in R CMD INSTALL/check, but still detectable.
   withr::local_envvar(R_INSTALL_PKG = "gsm.core")
   gsm_testdata()$invalidate()
-  expect_no_warning(cnd <- rlang::catch_cnd(
-    env$lSource,
-    classes = "gsm_testdata_unavailable"
-  ))
+  expect_no_warning(
+    cnd <- rlang::catch_cnd(
+      env$lSource,
+      classes = "gsm_testdata_unavailable"
+    )
+  )
   expect_s3_class(cnd, "gsm_testdata_unavailable")
   expect_no_warning(expect_null(env$lSource))
 })
@@ -287,10 +289,12 @@ test_that("an unreachable index with changed packages warns (#223)", {
 
   # Silent in R CMD INSTALL/check, but still detectable.
   withr::local_envvar(R_INSTALL_PKG = "gsm.core")
-  expect_no_warning(cnd <- rlang::catch_cnd(
-    helper_run_checker(cache),
-    classes = "gsm_testdata_fallback"
-  ))
+  expect_no_warning(
+    cnd <- rlang::catch_cnd(
+      helper_run_checker(cache),
+      classes = "gsm_testdata_fallback"
+    )
+  )
   expect_s3_class(cnd, "gsm_testdata_fallback")
   expect_no_warning(expect_equal(helper_run_checker(cache), tag))
 })
