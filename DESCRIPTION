@@ -77,7 +77,7 @@ VignetteBuilder:
     knitr
 LazyData: true
 Config/Needs/website: DT, here, pkgdown, devtools
-Config/Needs/data-raw: Gilead-Public/gsm.datasim@issue-134-actionlog-domains
+Config/Needs/data-raw: Gilead-Public/gsm.datasim@dev
 Config/testthat/edition: 3
 Config/testthat/parallel: false
 Encoding: UTF-8
