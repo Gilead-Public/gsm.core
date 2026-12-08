@@ -2,6 +2,53 @@
 
 ## gsm.core (development version)
 
+- [`package_versions()`](https://gilead-public.github.io/gsm.core/dev/reference/package_versions.md)
+  now records each package’s `Repository` (e.g. `"CRAN"`).
+  [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/dev/reference/fresh_inputs_hash.md)
+  and
+  [`write_snapshot_json()`](https://gilead-public.github.io/gsm.core/dev/reference/write_snapshot_json.md)
+  include it when any package has one (hashes for GitHub-only or local
+  package sets are unchanged), and packages installed from a repository
+  are no longer treated as local when choosing test data
+  ([\#232](https://github.com/Gilead-Public/gsm.core/issues/232)).
+
+## gsm.core v1.4.0
+
+This minor release serves gsm.core’s exported data objects from
+gsm.datasim test data releases instead of bundling them, and adds
+[`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
+for numerator/denominator category distributions.
+
+- Exported data objects (`lSource`, `analytics*`, `reporting*`) no
+  longer ship in `data/`. They are downloaded on first access from the
+  gsm.datasim test data release that matches the installed gsm packages,
+  verified and cached; code that reads
+  [`gsm.core::lSource`](https://gilead-public.github.io/gsm.core/dev/reference/lSource.md)
+  is unchanged. New experimental helpers
+  [`use_testdata_snapshot()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md),
+  [`use_testdata_tag()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md),
+  [`use_testdata_cache_dir()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_cache_dir.md),
+  [`gsm_testdata()`](https://gilead-public.github.io/gsm.core/dev/reference/gsm_testdata.md),
+  [`testdata_is_available()`](https://gilead-public.github.io/gsm.core/dev/reference/testdata_is_available.md)
+  and
+  [`testdata_object_names()`](https://gilead-public.github.io/gsm.core/dev/reference/testdata_object_names.md)
+  control and inspect where the data comes from
+  ([\#206](https://github.com/Gilead-Public/gsm.core/issues/206)).
+
+- New experimental
+  [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
+  breaks a metric’s numerator and/or denominator down by one or more
+  category columns per group, with qualification test T21_1
+  ([\#213](https://github.com/Gilead-Public/gsm.core/issues/213),
+  [\#214](https://github.com/Gilead-Public/gsm.core/issues/214)).
+
+- Data object docs list columns in a “Columns” section so R CMD check
+  doesn’t fail when the test data changes. A matching local build is
+  reused without the `gsm.testdata_builder` option, the last used
+  release is reused if lookup fails, and bindings return `NULL` with a
+  `gsm_testdata_unavailable` warning when data can’t be read
+  ([\#223](https://github.com/Gilead-Public/gsm.core/issues/223)).
+
 - New `gsm.testdata_builder` option
   (e.g. `"gsm.datasim::build_testdata_bundle"`): when local gsm packages
   (e.g. from

@@ -113,7 +113,7 @@ course of treatment per site, i.e., a rate.
 ``` r
 
 dfTransformed <- Transform_Rate(dfInput)
-#> Warning: 7 values of [ GroupID ] with a [ Denominator ] value of 0
+#> Warning: 5 values of [ GroupID ] with a [ Denominator ] value of 0
 #> removed.
 ```
 
@@ -186,7 +186,7 @@ dfFlagged <- Flag(
   nAccrualThreshold = 30,
   strAccrualMetric = "Denominator"
 )
-#> ℹ 32 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X7203, 0X5132, 0X012, 0X6284, 0X4050, 0X9427, 0X3833, 0X2831, 0X6450, 0X5070, 0X2193, 0X5089, 0X5391, 0X6269, 0X4352, 0X4766, 0X6394, 0X1211, 0X2615, 0X3686, 0X1259, 0X6457, 0X002, 0X3423, 0X3939, 0X8015, 0X1391, 0X9242, 0X6562, 0X8487, 0X9570, 0X7965
+#> ℹ 37 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X5467, 0X6527, 0X5069, 0X031, 0X1798, 0X328, 0X4889, 0X5395, 0X5919, 0X4953, 0X6366, 0X4059, 0X984, 0X6650, 0X731, 0X291, 0X4609, 0X6868, 0X9881, 0X103, 0X4420, 0X9895, 0X1934, 0X9476, 0X2924, 0X8743, 0X5512, 0X9794, 0X1091, 0X383, 0X4910, 0X6149, 0X8499, 0X768, 0X3508, 0X9371, 0X4270
 #> These group(s) will not have KRI score and flag summarized.
 #> ℹ Sorted dfFlagged using custom Flag order: 2.Sorted dfFlagged using custom Flag order: -2.Sorted dfFlagged using custom Flag order: 1.Sorted dfFlagged using custom Flag order: -1.Sorted dfFlagged using custom Flag order: 0.
 ```

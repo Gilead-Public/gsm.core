@@ -59,10 +59,11 @@ To change where or how values are cached, see
 handle <- gsm_testdata()
 handle
 #> A fresh handle
-#> • Current key: "data-a66e28dbfe07"
+#> • Current key:
+#>   "sha256:637515ce0046c9496dfc1d9e16d41b90091e164821df00a1b7372191a305bea7"
 #> • Cache: <cache_disk/cachem>
 #> • State: /home/runner/.cache/R/gsm/testdata-state.rds
-#> • Snapshot: '(none)'
+#> • Snapshot: /home/runner/work/_temp/testdata
 handle$cache$info()
 #> $dir
 #> [1] "/home/runner/.cache/R/gsm/values"
@@ -85,7 +86,7 @@ handle$cache$info()
 #> $missing
 #> <quosure>
 #> expr: ^key_missing()
-#> env:  0x5efd6c4b54d8
+#> env:  0x606322449c20
 #> 
 #> $prune_rate
 #> [1] 20
@@ -94,24 +95,26 @@ handle$cache$info()
 #> NULL
 #> 
 #> $prune_throttle_counter
-#> [1] 12
+#> [1] 13
 #> 
 #> $prune_last_time
-#> [1] "2026-11-20 21:26:47 UTC"
+#> [1] "2026-12-08 17:55:45 UTC"
 #> 
 
 # Switch to a temporary in-memory cache, then back.
 old <- handle$cache
 gsm_testdata(cache = cachem::cache_mem())
 #> A fresh handle
-#> • Current key: "data-a66e28dbfe07"
+#> • Current key:
+#>   "sha256:637515ce0046c9496dfc1d9e16d41b90091e164821df00a1b7372191a305bea7"
 #> • Cache: <cache_mem/cachem>
 #> • State: /home/runner/.cache/R/gsm/testdata-state.rds
-#> • Snapshot: '(none)'
+#> • Snapshot: /home/runner/work/_temp/testdata
 gsm_testdata(cache = old)
 #> A fresh handle
-#> • Current key: "data-a66e28dbfe07"
+#> • Current key:
+#>   "sha256:637515ce0046c9496dfc1d9e16d41b90091e164821df00a1b7372191a305bea7"
 #> • Cache: <cache_disk/cachem>
 #> • State: /home/runner/.cache/R/gsm/testdata-state.rds
-#> • Snapshot: '(none)'
+#> • Snapshot: /home/runner/work/_temp/testdata
 ```

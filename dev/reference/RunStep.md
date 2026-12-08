@@ -72,8 +72,8 @@ mapped <- workr::RunWorkflows(wf_mapping, lRaw)
 #> [INFO] lhs = Mapped_AE: No matching data found. Passing 'Mapped_AE' as a string.
 #> [INFO] rhs = Raw_AE: Passing lData$Raw_AE.
 #> [INFO] Calling `=`
-#> [INFO] 3000x11 data.frame saved as `lData$Mapped_AE`.
-#> [INFO] Returning results from final step: 3000x11 data.frame`.
+#> [INFO] 3005x14 data.frame saved as `lData$Mapped_AE`.
+#> [INFO] Returning results from final step: 3005x14 data.frame`.
 #> [INFO] Completed `Mapped_AE` Workflow
 #> [INFO] Initializing `Mapped_SUBJ` Workflow
 #> [INFO] Checking data against spec
@@ -88,17 +88,17 @@ mapped <- workr::RunWorkflows(wf_mapping, lRaw)
 #>   Please report the issue to the authors.
 #> [INFO] Creating a new temporary DuckDB connection.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpwCfXix/duckdb
+#> ℹ /tmp/RtmpAYPdSC/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> [INFO] SQL Query complete: 754 rows returned.
+#> [INFO] SQL Query complete: 760 rows returned.
 #> [INFO] Disconnected from temporary DuckDB connection.
-#> [INFO] 754x26 data.frame saved as `lData$Mapped_SUBJ`.
-#> [INFO] Returning results from final step: 754x26 data.frame`.
+#> [INFO] 760x36 data.frame saved as `lData$Mapped_SUBJ`.
+#> [INFO] Returning results from final step: 760x36 data.frame`.
 #> [INFO] Completed `Mapped_SUBJ` Workflow
 ae_step <- workr::RunStep(lStep = lStep, lData = mapped, lMeta = lMeta)
 #> [INFO] Evaluating 1 parameter(s) for `gsm.core::ParseThreshold`
