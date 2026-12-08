@@ -34,7 +34,7 @@ jobs:
     uses: gilead-public/gsm.datasim/.github/workflows/build-pr-bundle.yaml@actions
     with:
       # gsm.datasim branch or SHA that builds the bundle.
-      datasim-ref: issue-134-actionlog-domains
+      datasim-ref: dev
     secrets:
       CM_BOT_APP_ID: ${{ secrets.CM_BOT_APP_ID }}
       CM_BOT_PRIVATE_KEY: ${{ secrets.CM_BOT_PRIVATE_KEY }}
