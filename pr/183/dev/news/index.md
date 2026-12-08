@@ -8,6 +8,15 @@
   [`action_log_testdata()`](https://gilead-public.github.io/gsm.core/dev/reference/action_log_testdata.md)
   for the fixture’s matching reporting inputs.
 - Fixed lifecycle dates across frozen ActionLog extractions.
+- [`package_versions()`](https://gilead-public.github.io/gsm.core/dev/reference/package_versions.md)
+  now records each package’s `Repository` (e.g. `"CRAN"`).
+  [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/dev/reference/fresh_inputs_hash.md)
+  and
+  [`write_snapshot_json()`](https://gilead-public.github.io/gsm.core/dev/reference/write_snapshot_json.md)
+  include it when any package has one (hashes for GitHub-only or local
+  package sets are unchanged), and packages installed from a repository
+  are no longer treated as local when choosing test data
+  ([\#232](https://github.com/Gilead-Public/gsm.core/issues/232)).
 
 ## gsm.core v1.4.0
 

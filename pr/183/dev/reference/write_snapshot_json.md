@@ -27,6 +27,7 @@ write_snapshot_json(dir, objects, key, packages = NULL, metadata = NULL)
 
   `list` Optional output of
   [`package_versions()`](https://gilead-public.github.io/gsm.core/dev/reference/package_versions.md).
+  Each package's `repository` is recorded only if some package has one.
 
 - metadata:
 
