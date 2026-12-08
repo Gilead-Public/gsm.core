@@ -4,6 +4,7 @@
   scoring and reporting examples.
 - Added `action_log_testdata()` for the fixture's matching reporting inputs.
 - Fixed lifecycle dates across frozen ActionLog extractions.
+- `package_versions()` now records each package's `Repository` (e.g. `"CRAN"`). `fresh_inputs_hash()` and `write_snapshot_json()` include it when any package has one (hashes for GitHub-only or local package sets are unchanged), and packages installed from a repository are no longer treated as local when choosing test data (#232).
 
 # gsm.core v1.4.0
 
