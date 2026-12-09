@@ -26,7 +26,8 @@ packages. To change where or how the data is cached, see
 A synthetic ActionLog of review actions on the flagged site-level KRI
 results in \link{reportingResults}, built from the same release, so the two
 always match. Each \code{ExtractionDate} is a frozen read of the signals known at
-that snapshot, so a signal appears once per extraction that includes it.
+that snapshot, with one row per signal and action (or one row for a signal
+without an action).
 Rows are identified by the \link{reportingResults} key plus \code{ExtractionDate},
 \code{RiskSignalID}, and \code{ActionID}. Labels come from \link{reportingMetrics} and
 \link{reportingGroups}. Releases built before this object was added return
