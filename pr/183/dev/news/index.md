@@ -2,12 +2,10 @@
 
 ## gsm.core (development version)
 
-- Added synthetic `reportingActionLog` review scenarios for action-aware
-  scoring and reporting examples.
-- Added
-  [`action_log_testdata()`](https://gilead-public.github.io/gsm.core/dev/reference/action_log_testdata.md)
-  for the fixture’s matching reporting inputs.
-- Fixed lifecycle dates across frozen ActionLog extractions.
+- New test data object `reportingActionLog`: a synthetic ActionLog of
+  review actions on flagged site KRIs, served from the same gsm.datasim
+  test data release as `reportingResults`, so the two always match.
+  Releases built before it was added return `NULL` with a warning.
 - [`package_versions()`](https://gilead-public.github.io/gsm.core/dev/reference/package_versions.md)
   now records each package’s `Repository` (e.g. `"CRAN"`).
   [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/dev/reference/fresh_inputs_hash.md)

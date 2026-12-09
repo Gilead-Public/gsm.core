@@ -95,7 +95,7 @@ data used for examples and testing
 - [`reportingResults`](https://gilead-public.github.io/gsm.core/dev/reference/reportingResults.md)
   **\[stable\]** : reportingResults Dataset
 - [`reportingActionLog`](https://gilead-public.github.io/gsm.core/dev/reference/reportingActionLog.md)
-  : reportingActionLog Dataset
+  **\[experimental\]** : reportingActionLog Dataset
 - [`reportingBounds_country`](https://gilead-public.github.io/gsm.core/dev/reference/reportingBounds_country.md)
   **\[stable\]** : reportingBounds_country Dataset
 - [`reportingGroups_country`](https://gilead-public.github.io/gsm.core/dev/reference/reportingGroups_country.md)
@@ -121,8 +121,6 @@ Control where sample data comes from and where it is cached
 
 - [`gsm_testdata()`](https://gilead-public.github.io/gsm.core/dev/reference/gsm_testdata.md)
   **\[experimental\]** : Inspect and manage the cached test data
-- [`action_log_testdata()`](https://gilead-public.github.io/gsm.core/dev/reference/action_log_testdata.md)
-  : Matching reporting inputs for the bundled ActionLog
 - [`testdata_object_names()`](https://gilead-public.github.io/gsm.core/dev/reference/testdata_object_names.md)
   **\[experimental\]** : List test data object names
 - [`testdata_is_available()`](https://gilead-public.github.io/gsm.core/dev/reference/testdata_is_available.md)

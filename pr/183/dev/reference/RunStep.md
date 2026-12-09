@@ -72,8 +72,8 @@ mapped <- workr::RunWorkflows(wf_mapping, lRaw)
 #> [INFO] lhs = Mapped_AE: No matching data found. Passing 'Mapped_AE' as a string.
 #> [INFO] rhs = Raw_AE: Passing lData$Raw_AE.
 #> [INFO] Calling `=`
-#> [INFO] 3005x14 data.frame saved as `lData$Mapped_AE`.
-#> [INFO] Returning results from final step: 3005x14 data.frame`.
+#> [INFO] 3006x14 data.frame saved as `lData$Mapped_AE`.
+#> [INFO] Returning results from final step: 3006x14 data.frame`.
 #> [INFO] Completed `Mapped_AE` Workflow
 #> [INFO] Initializing `Mapped_SUBJ` Workflow
 #> [INFO] Checking data against spec
@@ -88,7 +88,7 @@ mapped <- workr::RunWorkflows(wf_mapping, lRaw)
 #>   Please report the issue to the authors.
 #> [INFO] Creating a new temporary DuckDB connection.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpBEhhJT/duckdb
+#> ℹ /tmp/Rtmp7PWAzG/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.

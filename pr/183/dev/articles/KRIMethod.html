@@ -942,14 +942,14 @@ their observed rate.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dfFlagged</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GroupID"</span>, <span class="st">"Prop"</span>, <span class="st">"Prop_Other"</span>, <span class="st">"Score"</span>, <span class="st">"Flag"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
-<span><span class="co">#&gt;   GroupID  Prop Prop_Other  Score  Flag</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 0X6711  0.556      0.874 0.020<span style="text-decoration: underline;">3</span>     1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 0X3811  0.333      0.872 0.046<span style="text-decoration: underline;">2</span>     1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 0X6315  0.333      0.872 0.046<span style="text-decoration: underline;">2</span>     1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 0X966   0.333      0.872 0.046<span style="text-decoration: underline;">2</span>     1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 0X1798  0.5        0.872 0.084<span style="text-decoration: underline;">5</span>     0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 0X2859  0.5        0.872 0.084<span style="text-decoration: underline;">5</span>     0</span></span></code></pre></div>
+<span><span class="co">#&gt;   GroupID  Prop Prop_Other     Score  Flag</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 0X6149  0          0.873 0.000<span style="text-decoration: underline;">038</span>0     2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 0X528   0.25       0.870 0.008<span style="text-decoration: underline;">26</span>       2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 0X6315  0.25       0.870 0.008<span style="text-decoration: underline;">26</span>       2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 0X1091  0.333      0.869 0.048<span style="text-decoration: underline;">0</span>        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 0X4270  0.333      0.869 0.048<span style="text-decoration: underline;">0</span>        1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 0X5719  0.333      0.869 0.048<span style="text-decoration: underline;">0</span>        1</span></span></code></pre></div>
 <p>Note that the two-sided p-values do not indicate the direction of the
 difference; compare the site proportion (<code>Prop</code>) with that of
 all other sites (<code>Prop_Other</code>) to determine whether a flagged

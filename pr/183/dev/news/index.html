@@ -39,9 +39,7 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="gsmcore-development-version">gsm.core (development version)<a class="anchor" aria-label="anchor" href="#gsmcore-development-version"></a></h2>
-<ul><li>Added synthetic <code>reportingActionLog</code> review scenarios for action-aware scoring and reporting examples.</li>
-<li>Added <code><a href="../reference/action_log_testdata.html">action_log_testdata()</a></code> for the fixture’s matching reporting inputs.</li>
-<li>Fixed lifecycle dates across frozen ActionLog extractions.</li>
+<ul><li>New test data object <code>reportingActionLog</code>: a synthetic ActionLog of review actions on flagged site KRIs, served from the same gsm.datasim test data release as <code>reportingResults</code>, so the two always match. Releases built before it was added return <code>NULL</code> with a warning.</li>
 <li>
 <code><a href="../reference/package_versions.html">package_versions()</a></code> now records each package’s <code>Repository</code> (e.g. <code>"CRAN"</code>). <code><a href="../reference/fresh_inputs_hash.html">fresh_inputs_hash()</a></code> and <code><a href="../reference/write_snapshot_json.html">write_snapshot_json()</a></code> include it when any package has one (hashes for GitHub-only or local package sets are unchanged), and packages installed from a repository are no longer treated as local when choosing test data (<a href="https://github.com/Gilead-Public/gsm.core/issues/232" class="external-link">#232</a>).</li>
 </ul></div>
