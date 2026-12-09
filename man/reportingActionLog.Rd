@@ -5,48 +5,94 @@
 \alias{reportingActionLog}
 \title{reportingActionLog Dataset}
 \format{
-A data frame with 1406 rows and 33 columns:
+A data frame.
+}
+\source{
+\code{reportingActionLog.rds} from a \verb{data-*} release of
+\url{https://github.com/Gilead-Public/gsm.datasim/releases}.
+}
+\usage{
+reportingActionLog
+}
+\description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+}
+\details{
+Downloaded on first use from a gsm.datasim test data release and cached
+locally. The release is automatically chosen to match the installed gsm
+packages. To change where or how the data is cached, see
+\code{\link[=use_testdata_cache_dir]{use_testdata_cache_dir()}}.
+
+A synthetic ActionLog of review actions on the flagged site-level KRI
+results in \link{reportingResults}, built from the same release, so the two
+always match. Each \code{ExtractionDate} is a frozen read of the signals known at
+that snapshot, so a signal appears once per extraction that includes it.
+Rows are identified by the \link{reportingResults} key plus \code{ExtractionDate},
+\code{RiskSignalID}, and \code{ActionID}. Labels come from \link{reportingMetrics} and
+\link{reportingGroups}. Releases built before this object was added return
+\code{NULL} with a warning.
+}
+\section{Columns}{
+
+Columns may vary between test data releases. Typical columns:
 \describe{
 \item{StudyID}{unique study identifier}
 \item{SnapshotDate}{date of the KRI snapshot}
 \item{GroupLevel}{level of grouping variable}
 \item{GroupID}{grouping variable}
 \item{MetricID}{unique metric identifier}
-\item{State}{ActionLog state}
-\item{ExtractionDate}{date the synthetic ActionLog was extracted}
-\item{RiskSignalID}{synthetic risk signal identifier}
-\item{RiskSignalURL}{synthetic risk signal URL}
-\item{ActionID,ActionURL}{character action identifier and URL, missing for unactioned signals}
-\item{ActionState,RiskSignalState}{independent action and risk-signal states}
+\item{State}{ActionLog state: the action's state, or the risk signal's
+when it has no action}
+\item{ExtractionDate}{date the ActionLog was extracted}
+\item{RiskSignalID,RiskSignalURL}{risk signal identifier and URL}
+\item{ActionID,ActionURL}{action identifier (\verb{ACT-<RiskSignalID>-<n>})
+and URL; missing for signals without an action}
+\item{ActionState,RiskSignalState}{action and risk signal states}
 \item{ActionCreatedDate,ActionResolvedDate}{action lifecycle dates}
-\item{ActionCriticality}{logical criticality; missing when unassessed}
-\item{MetricType}{risk-signal metric type}
-\item{RiskSignalDuplicateFlag}{whether the signal duplicates a scoring key}
+\item{ActionCriticality}{whether the action is critical; missing when
+unassessed}
+\item{MetricType}{risk signal metric type}
+\item{RiskSignalDuplicateFlag}{whether the signal duplicates another for
+the same result}
 \item{RelevantSnapshotDate}{relevant snapshot across the signal history}
 \item{RelevantSnapshotFlag}{whether this row is the relevant snapshot}
 \item{RiskSignalAge}{age of the signal in days}
+\item{GroupLabel,Country}{site investigator last name and country}
+\item{MetricLabel,MetricAbbreviation}{metric name and abbreviation}
 \item{AssignedTo,SignalDescription,RecommendedAction,ActionTaken,CTMSID,
-CreatedDate,ResolvedDate,FunctionalArea,GroupLabel,MetricLabel,
-MetricAbbreviation,Country}{ActionLog display and action metadata}
+CreatedDate,ResolvedDate,FunctionalArea}{ActionLog display and action
+metadata}
 }
 }
-\source{
-Generated through \code{gsm.datasim::simulate_action_log_reviews()} by
-\code{data-raw/generate_action_log_fixture.R}.
+
+\section{Release selection}{
+
+The data comes from, in order of priority:
+\itemize{
+\item \code{\link[=use_testdata_snapshot]{use_testdata_snapshot()}}: a local snapshot folder. Nothing is downloaded
+or cached.
+\item \code{\link[=use_testdata_tag]{use_testdata_tag()}}: an exact \verb{data-*} release tag.
+\item Otherwise, the release built with the gsm packages you have installed,
+looked up in gsm.datasim's test data index:
+\enumerate{
+\item If gsm.datasim built the data with exactly your installed versions,
+that data is used.
+\item Otherwise, each installed package narrows the candidates: by its
+GitHub commit (\code{RemoteSha}) if that commit was built, else by the
+same version, else by the newest built version no higher than yours.
+Packages that aren't installed don't narrow anything.
+\item Among the remaining candidates, the most recently built is used.
 }
-\usage{
-reportingActionLog
+
+If nothing matches, gsm.core warns and falls back to the release it used
+last. If there's none (or the data can't be read), the object is \code{NULL}
+with a warning. The warning names the package that ruled out every
+build; usually that means updating it (or the other gsm packages) to a
+compatible set.
 }
-\description{
-Deterministic longitudinal ActionLog records aligned with flagged site KRI
-rows in the matching reporting inputs returned by \code{\link[=action_log_testdata]{action_log_testdata()}}.
-These inputs are independent of the currently selected test data release.
-Each extraction is a complete frozen read of
-signals known at that snapshot. Multiple actions and unactioned signals
-follow the source-neutral grail Action Log schema; the result key is not
-unique without extraction, signal, and action identifiers.
-States vary across site/KRI pairs; earlier flags on currently green findings
-are closed. Snapshot dates are labelled proxies, not verified decision dates.
-The reporting history spans 59 days and does not demonstrate 90-day expiry.
+
+Each override can also be set with an environment variable before gsm.core
+loads; see \code{\link[=use_testdata_snapshot]{use_testdata_snapshot()}}.
 }
+
 \keyword{datasets}

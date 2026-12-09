@@ -1,16 +1,81 @@
+test_that("reportingActionLog is served from the test data release", {
+  expect_true("reportingActionLog" %in% testdata_object_names())
+  expect_false("action_log_testdata" %in% getNamespaceExports("gsm.core"))
+})
+
+test_that("reportingActionLog has the ActionLog columns and types", {
+  skip_if_no_testdata()
+  types <- c(
+    StudyID = "character",
+    SnapshotDate = "Date",
+    GroupLevel = "character",
+    GroupID = "character",
+    MetricID = "character",
+    State = "character",
+    AssignedTo = "character",
+    RiskSignalID = "character",
+    RiskSignalURL = "character",
+    SignalDescription = "character",
+    RecommendedAction = "character",
+    ActionTaken = "character",
+    CTMSID = "character",
+    CreatedDate = "Date",
+    ResolvedDate = "Date",
+    ExtractionDate = "Date",
+    RiskSignalDuplicateFlag = "logical",
+    RelevantSnapshotDate = "Date",
+    RelevantSnapshotFlag = "logical",
+    RiskSignalAge = "numeric",
+    FunctionalArea = "character",
+    GroupLabel = "character",
+    MetricLabel = "character",
+    MetricAbbreviation = "character",
+    Country = "character",
+    ActionID = "character",
+    ActionURL = "character",
+    ActionState = "character",
+    RiskSignalState = "character",
+    ActionCreatedDate = "Date",
+    ActionResolvedDate = "Date",
+    ActionCriticality = "logical",
+    MetricType = "character"
+  )
+
+  expect_s3_class(reportingActionLog, "data.frame")
+  expect_gt(nrow(reportingActionLog), 0L)
+  expect_named(reportingActionLog, names(types))
+  actual <- vapply(
+    reportingActionLog,
+    function(column) if (inherits(column, "Date")) "Date" else class(column)[[1]],
+    character(1)
+  )
+  expect_identical(actual, types)
+})
+
 test_that("reportingActionLog has unique identities within frozen extractions", {
+  skip_if_no_testdata()
   key <- c("StudyID", "SnapshotDate", "GroupLevel", "GroupID", "MetricID")
   identity <- c("ExtractionDate", "RiskSignalID", "ActionID")
 
-  expect_true(all(key %in% names(reportingActionLog)))
   expect_false(anyNA(reportingActionLog[key]))
   expect_false(anyDuplicated(reportingActionLog[c(key, identity)]) > 0L)
   expect_true(anyDuplicated(reportingActionLog[c(key, "ExtractionDate")]) > 0L)
-  expect_type(reportingActionLog$RiskSignalID, "character")
-  expect_type(reportingActionLog$ActionID, "character")
+})
+
+test_that("reportingActionLog action IDs are scoped to their risk signal", {
+  skip_if_no_testdata()
+  actioned <- reportingActionLog[!is.na(reportingActionLog$ActionID), ]
+
+  expect_gt(nrow(actioned), 0L)
+  expect_true(all(startsWith(
+    actioned$ActionID,
+    paste0("ACT-", actioned$RiskSignalID, "-")
+  )))
+  expect_match(actioned$ActionID, "^ACT-.+-[0-9]+$")
 })
 
 test_that("reportingActionLog uses synthetic organization URLs", {
+  skip_if_no_testdata()
   urls <- stats::na.omit(c(
     reportingActionLog$RiskSignalURL,
     reportingActionLog$ActionURL
@@ -24,8 +89,11 @@ test_that("reportingActionLog uses synthetic organization URLs", {
 })
 
 test_that("reportingActionLog aligns with flagged site KRI results", {
-  results <- action_log_test_results()
+  skip_if_no_testdata()
   key <- c("StudyID", "SnapshotDate", "GroupLevel", "GroupID", "MetricID")
+  results <- reportingResults
+  results$SnapshotDate <- as.Date(results$SnapshotDate)
+  results$GroupID <- as.character(results$GroupID)
   expected <- results[
     results$GroupLevel == "Site" &
       grepl("^Analysis_kri", results$MetricID) &
@@ -39,22 +107,57 @@ test_that("reportingActionLog aligns with flagged site KRI results", {
   expect_setequal(make_key(reportingActionLog), make_key(expected))
 })
 
+test_that("reportingActionLog labels match the reporting metadata", {
+  skip_if_no_testdata()
+  metric <- match(reportingActionLog$MetricID, reportingMetrics$MetricID)
+  expect_false(anyNA(metric))
+  expect_identical(
+    reportingActionLog$MetricLabel,
+    as.character(reportingMetrics$Metric[metric])
+  )
+  expect_identical(
+    reportingActionLog$MetricAbbreviation,
+    as.character(reportingMetrics$Abbreviation[metric])
+  )
+
+  sites <- reportingGroups[reportingGroups$GroupLevel == "Site", ]
+  site_param <- function(param) {
+    rows <- sites[sites$Param == param, ]
+    as.character(rows$Value[
+      match(reportingActionLog$GroupID, as.character(rows$GroupID))
+    ])
+  }
+  expect_identical(
+    reportingActionLog$GroupLabel,
+    site_param("InvestigatorLastName")
+  )
+  expect_identical(reportingActionLog$Country, site_param("Country"))
+})
+
 test_that("reportingActionLog demonstrates proxy reviews", {
-  results <- action_log_test_results()
+  skip_if_no_testdata()
+  results <- reportingResults
+  results$SnapshotDate <- as.Date(results$SnapshotDate)
+  results$GroupID <- as.character(results$GroupID)
   expect_false("ActionedDate" %in% names(reportingActionLog))
   latest <- results[results$SnapshotDate == max(results$SnapshotDate), ]
   green <- latest[!is.na(latest$Flag) & latest$Flag == 0, ]
-  reviewed <- merge(green, reportingActionLog[reportingActionLog$ExtractionDate == max(reportingActionLog$ExtractionDate), ],
-    by = c("StudyID", "GroupLevel", "GroupID", "MetricID"), suffixes = c("_current", "_signal"))
+  last_read <- reportingActionLog[
+    reportingActionLog$ExtractionDate == max(reportingActionLog$ExtractionDate),
+  ]
+  reviewed <- merge(
+    green,
+    last_read,
+    by = c("StudyID", "GroupLevel", "GroupID", "MetricID"),
+    suffixes = c("_current", "_signal")
+  )
   expect_gt(nrow(reviewed), 0L)
   expect_true(all(reviewed$State == "Closed Action"))
   expect_true(all(reviewed$SnapshotDate_signal < reviewed$SnapshotDate_current))
 })
 
 test_that("reportingActionLog contains valid longitudinal action metadata", {
-  results <- action_log_test_results()
-  expect_s3_class(reportingActionLog$SnapshotDate, "Date")
-  expect_s3_class(reportingActionLog$ExtractionDate, "Date")
+  skip_if_no_testdata()
   expect_true(all(
     reportingActionLog$ExtractionDate >= reportingActionLog$SnapshotDate
   ))
@@ -66,21 +169,9 @@ test_that("reportingActionLog contains valid longitudinal action metadata", {
   expect_true(length(unique(reportingActionLog$SnapshotDate)) > 1L)
   expect_equal(
     sort(unique(reportingActionLog$ExtractionDate)),
-    sort(unique(results$SnapshotDate))
+    sort(unique(as.Date(reportingResults$SnapshotDate)))
   )
   expect_true(anyNA(reportingActionLog$ActionID))
-  expect_type(reportingActionLog$ActionCriticality, "logical")
-  expect_true(all(
-    c(
-      "ActionURL",
-      "ActionState",
-      "RiskSignalState",
-      "ActionCreatedDate",
-      "ActionResolvedDate",
-      "MetricType"
-    ) %in%
-      names(reportingActionLog)
-  ))
   expect_equal(
     reportingActionLog$State,
     ifelse(
@@ -92,51 +183,36 @@ test_that("reportingActionLog contains valid longitudinal action metadata", {
 })
 
 test_that("frozen ActionLog reads retain identities and lifecycle dates", {
-  signal_key <- with(reportingActionLog,
-    paste(StudyID, SnapshotDate, GroupLevel, GroupID, MetricID))
-  expect_true(all(vapply(split(reportingActionLog$RiskSignalID, signal_key),
-    function(values) length(unique(values)) == 1L, logical(1))))
+  skip_if_no_testdata()
+  signal_key <- with(
+    reportingActionLog,
+    paste(StudyID, SnapshotDate, GroupLevel, GroupID, MetricID)
+  )
+  expect_true(all(vapply(
+    split(reportingActionLog$RiskSignalID, signal_key),
+    function(values) length(unique(values)) == 1L,
+    logical(1)
+  )))
   for (field in c("CreatedDate", "ActionCreatedDate", "ActionResolvedDate")) {
-    identifiers <- if (field == "CreatedDate") reportingActionLog$RiskSignalID else reportingActionLog$ActionID
+    identifiers <- if (field == "CreatedDate") {
+      reportingActionLog$RiskSignalID
+    } else {
+      reportingActionLog$ActionID
+    }
     present <- !is.na(identifiers) & !is.na(reportingActionLog[[field]])
     keys <- paste(reportingActionLog$StudyID[present], identifiers[present])
-    expect_true(all(vapply(split(reportingActionLog[[field]][present], keys),
-      function(values) length(unique(values)) == 1L, logical(1))))
+    expect_true(all(vapply(
+      split(reportingActionLog[[field]][present], keys),
+      function(values) length(unique(values)) == 1L,
+      logical(1)
+    )))
   }
-  expect_true(all(is.na(reportingActionLog$CreatedDate) |
-    reportingActionLog$CreatedDate <= reportingActionLog$ExtractionDate))
-  expect_true(all(is.na(reportingActionLog$ActionCreatedDate) |
-    reportingActionLog$ActionCreatedDate <= reportingActionLog$ExtractionDate))
-})
-
-test_that("ActionLog inputs use their own immutable release", {
-  selected <- gsm$testdata_tag
-  snapshot <- NULL
-  testthat::local_mocked_bindings(
-    gsm_testdata = function(...) list(cache = cachem::cache_mem(), snapshot = snapshot),
-    .testdata_object_entry = function(tag, object) list(file = paste0(object, ".rds")),
-    construct_fetcher = function(url_constructor, checksum_finder) {
-      force(url_constructor)
-      function(key) url_constructor(key)
-    },
-    .package = "gsm.core"
-  )
-  inputs <- action_log_testdata()
-  expect_named(inputs, c("reportingResults", "reportingGroups", "reportingMetrics", "reportingBounds"))
-  expect_true(all(grepl("/data-af3057dea9d4/", unlist(inputs), fixed = TRUE)))
-  snapshot <- list(key = "unrelated-snapshot", dir = "not-used")
-  expect_identical(action_log_testdata(), inputs)
-  directory <- withr::local_tempdir()
-  files <- stats::setNames(paste0(names(inputs), ".rds"), names(inputs))
-  expected <- lapply(names(inputs), function(object) {
-    value <- paste("matching", object)
-    saveRDS(value, file.path(directory, files[[object]]))
-    value
-  })
-  names(expected) <- names(inputs)
-  write_snapshot_json(directory, objects = as.list(files),
-    key = "sha256:af3057dea9d43993359d61307658400150102cb595df93a7b504e5d43c31d072")
-  snapshot <- read_snapshot(directory)
-  expect_identical(action_log_testdata(), expected)
-  expect_identical(gsm$testdata_tag, selected)
+  expect_true(all(
+    is.na(reportingActionLog$CreatedDate) |
+      reportingActionLog$CreatedDate <= reportingActionLog$ExtractionDate
+  ))
+  expect_true(all(
+    is.na(reportingActionLog$ActionCreatedDate) |
+      reportingActionLog$ActionCreatedDate <= reportingActionLog$ExtractionDate
+  ))
 })
