@@ -29,8 +29,8 @@ results in
 [reportingResults](https://gilead-public.github.io/gsm.core/dev/reference/reportingResults.md),
 built from the same release, so the two always match. Each
 `ExtractionDate` is a frozen read of the signals known at that snapshot,
-so a signal appears once per extraction that includes it. Rows are
-identified by the
+with one row per signal and action (or one row for a signal without an
+action). Rows are identified by the
 [reportingResults](https://gilead-public.github.io/gsm.core/dev/reference/reportingResults.md)
 key plus `ExtractionDate`, `RiskSignalID`, and `ActionID`. Labels come
 from
