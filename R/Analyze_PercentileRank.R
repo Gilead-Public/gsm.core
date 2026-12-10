@@ -1,7 +1,7 @@
 #' Percentile Rank Analysis
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("stable")`
 #'
 #' Ranks groups on `strValueCol` (highest first) and scores each group as
 #' `100 * (n - r) / n`, where `n` is the number of ranked groups and `r` is the
