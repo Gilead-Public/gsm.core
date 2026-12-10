@@ -90,8 +90,8 @@ lMappedData <- workr::RunWorkflows(
 #> [INFO] lhs = Mapped_AE: No matching data found. Passing 'Mapped_AE' as a string.
 #> [INFO] rhs = Raw_AE: Passing lData$Raw_AE.
 #> [INFO] Calling `=`
-#> [INFO] 3005x14 data.frame saved as `lData$Mapped_AE`.
-#> [INFO] Returning results from final step: 3005x14 data.frame`.
+#> [INFO] 3006x14 data.frame saved as `lData$Mapped_AE`.
+#> [INFO] Returning results from final step: 3006x14 data.frame`.
 #> [INFO] Completed `Mapped_AE` Workflow
 #> [INFO] Initializing `Mapped_SUBJ` Workflow
 #> [INFO] Checking data against spec
@@ -102,7 +102,7 @@ lMappedData <- workr::RunWorkflows(
 #> [INFO] Calling `gsm.core::RunQuery`
 #> [INFO] Creating a new temporary DuckDB connection.
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpAYPdSC/duckdb
+#> ℹ /tmp/RtmpoIqJl7/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -150,7 +150,7 @@ lMetricOutput <- workr::RunWorkflow(
 #> [INFO] Evaluating 1 parameter(s) for `gsm.core::Transform_Rate`
 #> [INFO] dfInput = Analysis_Input: Passing lData$Analysis_Input.
 #> [INFO] Calling `gsm.core::Transform_Rate`
-#> [INFO] 145x5 data.frame saved as `lData$Analysis_Transformed`.
+#> [INFO] 146x5 data.frame saved as `lData$Analysis_Transformed`.
 #> [INFO] Workflow Step 4 of 7: `gsm.core::Analyze_NormalApprox`
 #> [INFO] Evaluating 2 parameter(s) for `gsm.core::Analyze_NormalApprox`
 #> [INFO] dfTransformed = Analysis_Transformed: Passing lData$Analysis_Transformed.
@@ -158,7 +158,7 @@ lMetricOutput <- workr::RunWorkflow(
 #> [INFO] Calling `gsm.core::Analyze_NormalApprox`
 #> `OverallMetric`, `Factor`, and `Score` columns created from normal
 #> approximation.
-#> [INFO] 145x8 data.frame saved as `lData$Analysis_Analyzed`.
+#> [INFO] 146x8 data.frame saved as `lData$Analysis_Analyzed`.
 #> [INFO] Workflow Step 5 of 7: `gsm.core::Flag`
 #> [INFO] Evaluating 4 parameter(s) for `gsm.core::Flag`
 #> [INFO] dfAnalyzed = Analysis_Analyzed: Passing lData$Analysis_Analyzed.
@@ -166,15 +166,15 @@ lMetricOutput <- workr::RunWorkflow(
 #> [INFO] nAccrualThreshold = AccrualThreshold: Passing lMeta$AccrualThreshold.
 #> [INFO] strAccrualMetric = AccrualMetric: Passing lMeta$AccrualMetric.
 #> [INFO] Calling `gsm.core::Flag`
-#> ℹ 37 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X6366, 0X5467, 0X9476, 0X6527, 0X291, 0X5069, 0X9794, 0X731, 0X4910, 0X5919, 0X328, 0X031, 0X1798, 0X6868, 0X4889, 0X103, 0X5395, 0X4953, 0X4609, 0X6650, 0X4059, 0X984, 0X9895, 0X2924, 0X9881, 0X4270, 0X4420, 0X8743, 0X8499, 0X1934, 0X1091, 0X5512, 0X6149, 0X768, 0X383, 0X9371, 0X3508
+#> ℹ 40 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X1798, 0X383, 0X5629, 0X3508, 0X528, 0X659, 0X8499, 0X328, 0X3176, 0X4609, 0X1589, 0X5697, 0X6604, 0X7688, 0X5395, 0X3553, 0X4358, 0X9103, 0X6152, 0X6650, 0X4707, 0X6868, 0X8713, 0X4059, 0X3843, 0X9371, 0X9730, 0X5501, 0X731, 0X5553, 0X9476, 0X4400, 0X9794, 0X6545, 0X103, 0X8565, 0X4889, 0X5512, 0X1934, 0X6366
 #> These group(s) will not have KRI score and flag summarized.
 #> ℹ Sorted dfFlagged using custom Flag order: 2.Sorted dfFlagged using custom Flag order: -2.Sorted dfFlagged using custom Flag order: 1.Sorted dfFlagged using custom Flag order: -1.Sorted dfFlagged using custom Flag order: 0.
-#> [INFO] 145x9 data.frame saved as `lData$Analysis_Flagged`.
+#> [INFO] 146x9 data.frame saved as `lData$Analysis_Flagged`.
 #> [INFO] Workflow Step 6 of 7: `gsm.core::Summarize`
 #> [INFO] Evaluating 1 parameter(s) for `gsm.core::Summarize`
 #> [INFO] dfFlagged = Analysis_Flagged: Passing lData$Analysis_Flagged.
 #> [INFO] Calling `gsm.core::Summarize`
-#> [INFO] 145x7 data.frame saved as `lData$Analysis_Summary`.
+#> [INFO] 146x7 data.frame saved as `lData$Analysis_Summary`.
 #> [INFO] Workflow Step 7 of 7: `list`
 #> [INFO] Evaluating 6 parameter(s) for `list`
 #> [INFO] ID = ID: Passing lMeta$ID.

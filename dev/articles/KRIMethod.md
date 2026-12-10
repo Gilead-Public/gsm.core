@@ -329,14 +329,14 @@ dfFlagged <- Flag(
 )
 head(dfFlagged[, c("GroupID", "Prop", "Prop_Other", "Score", "Flag")])
 #> # A tibble: 6 × 5
-#>   GroupID  Prop Prop_Other  Score  Flag
-#>   <chr>   <dbl>      <dbl>  <dbl> <dbl>
-#> 1 0X6711  0.556      0.874 0.0203     1
-#> 2 0X3811  0.333      0.872 0.0462     1
-#> 3 0X6315  0.333      0.872 0.0462     1
-#> 4 0X966   0.333      0.872 0.0462     1
-#> 5 0X1798  0.5        0.872 0.0845     0
-#> 6 0X2859  0.5        0.872 0.0845     0
+#>   GroupID  Prop Prop_Other     Score  Flag
+#>   <chr>   <dbl>      <dbl>     <dbl> <dbl>
+#> 1 0X6149  0          0.873 0.0000380     2
+#> 2 0X528   0.25       0.870 0.00826       2
+#> 3 0X6315  0.25       0.870 0.00826       2
+#> 4 0X1091  0.333      0.869 0.0480        1
+#> 5 0X4270  0.333      0.869 0.0480        1
+#> 6 0X5719  0.333      0.869 0.0480        1
 ```
 
 Note that the two-sided p-values do not indicate the direction of the
