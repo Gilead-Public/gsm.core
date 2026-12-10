@@ -123,7 +123,7 @@ To see which release is in use:
 ``` r
 
 gsm_testdata()$key()
-#> [1] "sha256:1dd45f2b766cc4cdee1a255c4636f3a8a282a2f5e74f1f85aaf35e556b547100"
+#> [1] "sha256:93c32c4a8ce36eb1f7cdf955a035685ffef50c67b4f2f505f72380fee3bd78d4"
 ```
 
 If no release fits your packages,
