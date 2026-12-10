@@ -14,7 +14,7 @@ Conduct statistical analysis based on input data
 - [`Analyze_Poisson()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_Poisson.md)
   **\[stable\]** : Poisson Analysis - Site Residuals.
 - [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_PercentileRank.md)
-  **\[experimental\]** : Percentile Rank Analysis
+  **\[stable\]** : Percentile Rank Analysis
 - [`Analyze_NormalApprox_PredictBounds()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_NormalApprox_PredictBounds.md)
   **\[stable\]** : Funnel Plot Analysis with Normal Approximation -
   Predicted Boundaries.
