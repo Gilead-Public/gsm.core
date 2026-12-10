@@ -22,7 +22,7 @@ has_data <- testdata_is_available(c("lSource", "reportingResults"))
 
 `{gsm.core}` exports example data that the gsm packages use in examples, tests, vignettes, and reports: `lSource` (raw source data), `analytics*` (analysis tables), and `reporting*` (reporting tables). These objects aren't stored in `{gsm.core}`. Instead, [`{gsm.datasim}`](https://gilead-public.github.io/gsm.datasim/) simulates a study, runs it through the gsm pipeline, and publishes the results as a *test data release*. The first time you use one of these objects, `{gsm.core}` downloads it from the release that matches your installed gsm packages, checks it, and caches it.
 
-This article covers how to *use* the data: loading it, choosing which release it comes from, managing the cache, and skipping code when the data isn't available. To learn how releases are built, or how to change what's in them, see the `{gsm.datasim}` article [Test data bundles](https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html).
+This article covers how to use the data: loading it, choosing which release it comes from, managing the cache, and skipping code when the data isn't available.
 
 # Loading the data
 
@@ -41,7 +41,7 @@ testdata_object_names()
 
 The first access in a session checks which release to use, which usually needs an internet connection. Each object is downloaded the first time you use it, and later loads (including in later R sessions) read it from the cache, so you can work offline once the objects you need are cached.
 
-Columns and list entries can vary between releases. The help page of each object (e.g. `?lSource`, `?reportingResults`) lists the typical columns. To browse the objects in any published release, use the [Test Data Explorer](https://gilead-public.github.io/gsm.datasim/dev/testdata-explorer/).
+Columns and list entries can vary between releases. The help page of each object (e.g. `?lSource`, `?reportingResults`) lists the typical columns.
 
 ## Which release is used
 
@@ -197,7 +197,7 @@ With the option set, if any gsm package is a local install and no published rele
 gsm.core::rebuild_local_testdata()
 ```
 
-A folder set with `use_testdata_snapshot()` or a tag set with `use_testdata_tag()` takes priority over local builds. For more on building data from local code, see [Test data bundles](https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html#working-on-gsm-packages-locally).
+A folder set with `use_testdata_snapshot()` or a tag set with `use_testdata_tag()` takes priority over local builds.
 
 # Reference
 
