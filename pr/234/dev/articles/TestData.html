@@ -376,11 +376,13 @@ builds.</p>
 </tr>
 </tbody>
 </table>
-<p>During <code>R CMD INSTALL</code> and <code>R CMD check</code>,
-<a href="https://gilead-public.github.io/gsm.core">gsm.core</a> doesn’t show test data messages or warnings, so
-they can’t add notes or warnings to the check results. It still signals
-<code>gsm_testdata_unavailable</code> conditions, so
-<code><a href="../reference/testdata_is_available.html">testdata_is_available()</a></code> works there.</p>
+<p>During <code>R CMD INSTALL</code> and <code>R CMD check</code>, the
+warnings for unavailable data and for falling back to the last release
+are signaled as silent conditions of the same classes
+(<code>gsm_testdata_unavailable</code> and
+<code>gsm_testdata_fallback</code>), so they don’t add warnings to the
+check results. <code><a href="../reference/testdata_is_available.html">testdata_is_available()</a></code> still returns
+<code>FALSE</code> when data is unavailable.</p>
 </div>
 <div class="section level3">
 <h3 id="options">Options<a class="anchor" aria-label="anchor" href="#options"></a>

@@ -361,13 +361,13 @@ takes priority over local builds.
 | `GSM_TESTDATA_SNAPSHOT` | Snapshot folder to use, read when [gsm.core](https://gilead-public.github.io/gsm.core) loads. See [`use_testdata_snapshot()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md). |
 | `R_USER_CACHE_DIR` | Moves the default cache, which is in `tools::R_user_dir("gsm", "cache")`. |
 
-During `R CMD INSTALL` and `R CMD check`,
-[gsm.core](https://gilead-public.github.io/gsm.core) doesn’t show test
-data messages or warnings, so they can’t add notes or warnings to the
-check results. It still signals `gsm_testdata_unavailable` conditions,
-so
+During `R CMD INSTALL` and `R CMD check`, the warnings for unavailable
+data and for falling back to the last release are signaled as silent
+conditions of the same classes (`gsm_testdata_unavailable` and
+`gsm_testdata_fallback`), so they don’t add warnings to the check
+results.
 [`testdata_is_available()`](https://gilead-public.github.io/gsm.core/dev/reference/testdata_is_available.md)
-works there.
+still returns `FALSE` when data is unavailable.
 
 ### Options
 
