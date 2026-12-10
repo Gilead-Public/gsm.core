@@ -16,7 +16,7 @@ Analyze_PercentileRank(dfTransformed, strValueCol = "Numerator")
 \code{dfTransformed} with a \code{Score} column (0-100), sorted by \code{Score}.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 
 Ranks groups on \code{strValueCol} (highest first) and scores each group as
 \code{100 * (n - r) / n}, where \code{n} is the number of ranked groups and \code{r} is the
