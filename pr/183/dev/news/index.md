@@ -6,6 +6,13 @@
   review actions on flagged site KRIs, served from the same gsm.datasim
   test data release as `reportingResults`, so the two always match.
   Releases built before it was added return `NULL` with a warning.
+- New
+  [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_PercentileRank.md)
+  scores each group by its percentile rank within the study,
+  `100 * (n - r) / n`, with tied groups sharing the better rank. It is
+  used by the gsm.kri Enrollment KRI (`kri0021`) to flag the top 10% and
+  next 10% of sites
+  ([\#236](https://github.com/Gilead-Public/gsm.core/issues/236)).
 - [`package_versions()`](https://gilead-public.github.io/gsm.core/dev/reference/package_versions.md)
   now records each package’s `Repository` (e.g. `"CRAN"`).
   [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/dev/reference/fresh_inputs_hash.md)
