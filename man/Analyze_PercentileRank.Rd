@@ -22,8 +22,8 @@ Ranks groups on \code{strValueCol} (highest first) and scores each group as
 \code{100 * (n - r) / n}, where \code{n} is the number of ranked groups and \code{r} is the
 group's competition rank (1 + the number of groups with a strictly higher
 value). Tied groups share the better rank. With thresholds \code{c(80, 90)} and
-\code{\link[=Flag]{Flag()}}'s \verb{[a, b)} intervals, the top 10\% of groups score \code{>= 90} and the
-next 10\% score \code{>= 80}. Groups with a missing value are not ranked and get a
+\code{\link[=Flag]{Flag()}}'s \verb{[a, b)} intervals, the top 10\% of groups score \verb{>= 90} and the
+next 10\% score \verb{>= 80}. Groups with a missing value are not ranked and get a
 missing \code{Score}.
 }
 \examples{
