@@ -14,11 +14,9 @@ objects, [gsm.core](https://gilead-public.github.io/gsm.core) downloads
 it from the release that matches your installed gsm packages, checks it,
 and caches it.
 
-This article covers how to *use* the data: loading it, choosing which
+This article covers how to use the data: loading it, choosing which
 release it comes from, managing the cache, and skipping code when the
-data isn’t available. To learn how releases are built, or how to change
-what’s in them, see the `{gsm.datasim}` article [Test data
-bundles](https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html).
+data isn’t available.
 
 ## Loading the data
 
@@ -104,9 +102,7 @@ Columns and list entries can vary between releases. The help page of
 each object
 (e.g. [`?lSource`](https://gilead-public.github.io/gsm.core/dev/reference/lSource.md),
 [`?reportingResults`](https://gilead-public.github.io/gsm.core/dev/reference/reportingResults.md))
-lists the typical columns. To browse the objects in any published
-release, use the [Test Data
-Explorer](https://gilead-public.github.io/gsm.datasim/dev/testdata-explorer/).
+lists the typical columns.
 
 ### Which release is used
 
@@ -352,9 +348,7 @@ A folder set with
 [`use_testdata_snapshot()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md)
 or a tag set with
 [`use_testdata_tag()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md)
-takes priority over local builds. For more on building data from local
-code, see [Test data
-bundles](https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html#working-on-gsm-packages-locally).
+takes priority over local builds.
 
 ## Reference
 

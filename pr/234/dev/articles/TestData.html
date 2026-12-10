@@ -82,12 +82,9 @@ simulates a study, runs it through the gsm pipeline, and publishes the
 results as a <em>test data release</em>. The first time you use one of
 these objects, <a href="https://gilead-public.github.io/gsm.core">gsm.core</a> downloads it from the release
 that matches your installed gsm packages, checks it, and caches it.</p>
-<p>This article covers how to <em>use</em> the data: loading it,
-choosing which release it comes from, managing the cache, and skipping
-code when the data isn’t available. To learn how releases are built, or
-how to change what’s in them, see the <code>{gsm.datasim}</code> article
-<a href="https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html" class="external-link">Test
-data bundles</a>.</p>
+<p>This article covers how to use the data: loading it, choosing which
+release it comes from, managing the cache, and skipping code when the
+data isn’t available.</p>
 </div>
 <div class="section level2">
 <h2 id="loading-the-data">Loading the data<a class="anchor" aria-label="anchor" href="#loading-the-data"></a>
@@ -164,9 +161,7 @@ read it from the cache, so you can work offline once the objects you
 need are cached.</p>
 <p>Columns and list entries can vary between releases. The help page of
 each object (e.g. <code><a href="../reference/lSource.html">?lSource</a></code>, <code><a href="../reference/reportingResults.html">?reportingResults</a></code>)
-lists the typical columns. To browse the objects in any published
-release, use the <a href="https://gilead-public.github.io/gsm.datasim/dev/testdata-explorer/" class="external-link">Test
-Data Explorer</a>.</p>
+lists the typical columns.</p>
 <div class="section level3">
 <h3 id="which-release-is-used">Which release is used<a class="anchor" aria-label="anchor" href="#which-release-is-used"></a>
 </h3>
@@ -344,9 +339,8 @@ rebuild, so after changing code, rebuild it:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">gsm.core</span><span class="fu">::</span><span class="fu"><a href="../reference/rebuild_local_testdata.html">rebuild_local_testdata</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>A folder set with <code><a href="../reference/use_testdata_snapshot.html">use_testdata_snapshot()</a></code> or a tag set
-with <code><a href="../reference/use_testdata_snapshot.html">use_testdata_tag()</a></code> takes priority over local builds.
-For more on building data from local code, see <a href="https://gilead-public.github.io/gsm.datasim/dev/articles/testdata-bundles.html#working-on-gsm-packages-locally" class="external-link">Test
-data bundles</a>.</p>
+with <code><a href="../reference/use_testdata_snapshot.html">use_testdata_tag()</a></code> takes priority over local
+builds.</p>
 </div>
 <div class="section level2">
 <h2 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>

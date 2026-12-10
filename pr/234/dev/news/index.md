@@ -3,11 +3,8 @@
 ## gsm.core (development version)
 
 - New article, “Using the gsm Test Data”, explains how to load the test
-  data objects, choose their release with
-  [`use_testdata_tag()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md),
-  [`use_testdata_snapshot()`](https://gilead-public.github.io/gsm.core/dev/reference/use_testdata_snapshot.md)
-  and their environment variables, manage the cache, and skip code when
-  the data isn’t available
+  data objects, choose their release and their environment variables,
+  manage the cache, and skip code when the data isn’t available
   ([\#212](https://github.com/Gilead-Public/gsm.core/issues/212)).
 - New
   [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_PercentileRank.md)
