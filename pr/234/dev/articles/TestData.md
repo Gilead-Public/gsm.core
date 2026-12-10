@@ -215,7 +215,8 @@ when the test ends:
 
 ``` r
 
-withr::defer(use_testdata_tag(use_testdata_tag("data-8cde53949d4d")))
+old <- use_testdata_tag("data-8cde53949d4d")
+withr::defer(use_testdata_tag(old))
 ```
 
 ### Setting overrides with environment variables

@@ -98,7 +98,8 @@ when the test data is next accessed.</p>
 <span class="r-in"><span><span class="fu">use_testdata_tag</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Temporarily, e.g. in a test:</span></span></span>
-<span class="r-in"><span><span class="co"># withr::defer(use_testdata_tag(use_testdata_tag("data-...")))</span></span></span>
+<span class="r-in"><span><span class="co"># old &lt;- use_testdata_tag("data-...")</span></span></span>
+<span class="r-in"><span><span class="co"># withr::defer(use_testdata_tag(old))</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
