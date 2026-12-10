@@ -86,7 +86,7 @@ handle$cache$info()
 #> $missing
 #> <quosure>
 #> expr: ^key_missing()
-#> env:  0x566846cdf7f8
+#> env:  0x62a4b666f810
 #> 
 #> $prune_rate
 #> [1] 20
@@ -95,10 +95,10 @@ handle$cache$info()
 #> NULL
 #> 
 #> $prune_throttle_counter
-#> [1] 0
+#> [1] 17
 #> 
 #> $prune_last_time
-#> [1] "2026-12-10 14:41:48 UTC"
+#> [1] "2026-12-10 14:56:57 UTC"
 #> 
 
 # Switch to a temporary in-memory cache, then back.
