@@ -34,6 +34,7 @@ reference:
       - Analyze_Identity
       - Analyze_Fisher
       - Analyze_Poisson
+      - Analyze_PercentileRank
       - Analyze_NormalApprox_PredictBounds
       - Analyze_Poisson_PredictBounds
 
