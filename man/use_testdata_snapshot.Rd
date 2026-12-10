@@ -55,5 +55,6 @@ use_testdata_tag(old)
 use_testdata_tag()
 
 # Temporarily, e.g. in a test:
-# withr::defer(use_testdata_tag(use_testdata_tag("data-...")))
+# old <- use_testdata_tag("data-...")
+# withr::defer(use_testdata_tag(old))
 }

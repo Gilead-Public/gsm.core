@@ -323,7 +323,8 @@ testdata_is_available <- function(objects = testdata_object_names()) {
 #' use_testdata_tag()
 #'
 #' # Temporarily, e.g. in a test:
-#' # withr::defer(use_testdata_tag(use_testdata_tag("data-...")))
+#' # old <- use_testdata_tag("data-...")
+#' # withr::defer(use_testdata_tag(old))
 #' @export
 use_testdata_snapshot <- function(dir = Sys.getenv("GSM_TESTDATA_SNAPSHOT")) {
   old <- gsm$testdata_dir

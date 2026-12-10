@@ -114,7 +114,8 @@ use_testdata_tag(NULL)
 In a test, use `{withr}` to restore the setting when the test ends:
 
 ```{r withr, eval = FALSE}
-withr::defer(use_testdata_tag(use_testdata_tag("data-8cde53949d4d")))
+old <- use_testdata_tag("data-8cde53949d4d")
+withr::defer(use_testdata_tag(old))
 ```
 
 ## Setting overrides with environment variables
