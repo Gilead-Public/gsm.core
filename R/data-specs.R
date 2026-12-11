@@ -198,6 +198,65 @@ NULL
 #' @keywords datasets
 NULL
 
+#' reportingActionLog Dataset
+#'
+#' `r lifecycle::badge("experimental")`
+#'
+#' Downloaded on first use from a gsm.datasim test data release and cached
+#' locally. The release is automatically chosen to match the installed gsm
+#' packages. To change where or how the data is cached, see
+#' [use_testdata_cache_dir()].
+#'
+#' A synthetic ActionLog of review actions on the flagged site-level KRI
+#' results in [reportingResults], built from the same release, so the two
+#' always match. Each `ExtractionDate` is a frozen read of the signals known at
+#' that snapshot, with one row per signal and action (or one row for a signal
+#' without an action).
+#' Rows are identified by the [reportingResults] key plus `ExtractionDate`,
+#' `RiskSignalID`, and `ActionID`. Labels come from [reportingMetrics] and
+#' [reportingGroups]. Releases built before this object was added return
+#' `NULL` with a warning.
+#'
+#' @format A data frame.
+#' @section Columns:
+#' Columns may vary between test data releases. Typical columns:
+#' \describe{
+#'   \item{StudyID}{unique study identifier}
+#'   \item{SnapshotDate}{date of the KRI snapshot}
+#'   \item{GroupLevel}{level of grouping variable}
+#'   \item{GroupID}{grouping variable}
+#'   \item{MetricID}{unique metric identifier}
+#'   \item{State}{ActionLog state: the action's state, or the risk signal's
+#'   when it has no action}
+#'   \item{ExtractionDate}{date the ActionLog was extracted}
+#'   \item{RiskSignalID,RiskSignalURL}{risk signal identifier and URL}
+#'   \item{ActionID,ActionURL}{action identifier (`ACT-<RiskSignalID>-<n>`)
+#'   and URL; missing for signals without an action}
+#'   \item{ActionState,RiskSignalState}{action and risk signal states}
+#'   \item{ActionCreatedDate,ActionResolvedDate}{action lifecycle dates}
+#'   \item{ActionCriticality}{whether the action is critical; missing when
+#'   unassessed}
+#'   \item{MetricType}{risk signal metric type}
+#'   \item{RiskSignalDuplicateFlag}{whether the signal duplicates another for
+#'   the same result}
+#'   \item{RelevantSnapshotDate}{relevant snapshot across the signal history}
+#'   \item{RelevantSnapshotFlag}{whether this row is the relevant snapshot}
+#'   \item{RiskSignalAge}{age of the signal in days}
+#'   \item{GroupLabel,Country}{site investigator last name and country}
+#'   \item{MetricLabel,MetricAbbreviation}{metric name and abbreviation}
+#'   \item{AssignedTo,SignalDescription,RecommendedAction,ActionTaken,CTMSID,
+#'   CreatedDate,ResolvedDate,FunctionalArea}{ActionLog display and action
+#'   metadata}
+#' }
+#' @inheritSection lSource Release selection
+#' @source `reportingActionLog.rds` from a `data-*` release of
+#'   <https://github.com/Gilead-Public/gsm.datasim/releases>.
+#' @name reportingActionLog
+#' @docType data
+#' @usage reportingActionLog
+#' @keywords datasets
+NULL
+
 #' reportingGroups_country Dataset
 #'
 #' `r lifecycle::badge("stable")`

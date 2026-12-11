@@ -45,7 +45,6 @@ Imports:
     glue,
     jsonlite,
     lifecycle,
-    lifecycle,
     magrittr,
     purrr,
     R6,

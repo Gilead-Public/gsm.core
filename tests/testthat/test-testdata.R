@@ -272,6 +272,21 @@ test_that("unavailable test data warns and returns NULL (#223)", {
   expect_no_warning(expect_null(env$lSource))
 })
 
+test_that("a release without reportingActionLog still serves other objects", {
+  server <- local_fake_releases()
+  fp <- server$release(list(lSource = list(x = 1)))
+  server$index(helper_fake_build(fp, helper_pkg_state(gsm.core = "1.0.0")))
+  local_testdata_env(server, function() helper_pkg_state(gsm.core = "1.0.0"))
+  env <- new.env()
+  .register_testdata(env)
+
+  expect_equal(env$lSource, list(x = 1))
+  expect_warning(
+    expect_null(env$reportingActionLog),
+    class = "gsm_testdata_unavailable"
+  )
+})
+
 test_that("an unreachable index with changed packages warns (#223)", {
   server <- local_fake_releases()
   fp <- server$release(list(lSource = 1))
