@@ -6,7 +6,8 @@ articles:
   articles/DataModel: DataModel.html
   articles/gsmExtensions: gsmExtensions.html
   KRIMethod: KRIMethod.html
-last_built: 2026-12-11T14:50Z
+  articles/TestData: TestData.html
+last_built: 2026-12-11T17:38Z
 urls:
   reference: https://gilead-public.github.io/gsm.core/reference
   article: https://gilead-public.github.io/gsm.core/articles

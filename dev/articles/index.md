@@ -21,6 +21,12 @@
   ‘modules’, including metrics, reports and shiny apps that can be run
   using the standard gsm pipeline.
 
+- [Using the gsm Test
+  Data](https://gilead-public.github.io/gsm.core/dev/articles/TestData.md):
+
+  How to load, pin, cache, and troubleshoot the example data that
+  {gsm.core} serves from {gsm.datasim} releases.
+
 - [KRI
   Method](https://gilead-public.github.io/gsm.core/dev/articles/KRIMethod.md):
 
