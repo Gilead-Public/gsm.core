@@ -7,7 +7,7 @@
 .testdata_url(tag, asset)
 }
 \arguments{
-\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-8cde53949d4d"}.}
+\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-6379f460cf6c"}.}
 
 \item{asset}{\code{character(1)} Asset file name.}
 }

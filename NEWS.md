@@ -1,5 +1,6 @@
 # gsm.core (development version)
 
+- New article, "Using the gsm Test Data", explains how to load the test data objects, choose their release and their environment variables, manage the cache, and skip code when the data isn't available (#212).
 - New test data object `reportingActionLog`: a synthetic ActionLog of review
   actions on flagged site KRIs, served from the same gsm.datasim test data
   release as `reportingResults`, so the two always match. Releases built

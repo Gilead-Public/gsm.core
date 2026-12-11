@@ -7,7 +7,7 @@
 .testdata_local_find(tag)
 }
 \arguments{
-\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-8cde53949d4d"}.}
+\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-6379f460cf6c"}.}
 }
 \value{
 \code{list} Output of \code{\link[=read_snapshot]{read_snapshot()}} with \code{key} set to the
