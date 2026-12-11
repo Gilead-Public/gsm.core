@@ -94,8 +94,8 @@ Two functions override the automatic choice:
 - `use_testdata_snapshot()` reads from a snapshot folder on disk: a folder containing `snapshot.json` and the files it lists. Each release has a `data-<id>.zip` asset that unzips into such a folder. Nothing is downloaded or cached. Use this to work fully offline, or to try data that hasn't been published.
 
 ```{r use-tag, eval = FALSE}
-use_testdata_tag("data-8cde53949d4d")
-use_testdata_snapshot("path/to/data-8cde53949d4d")
+use_testdata_tag("data-6379f460cf6c")
+use_testdata_snapshot("path/to/data-6379f460cf6c")
 ```
 
 A snapshot folder takes priority over a tag, and both take priority over the automatic choice. A folder is checked as soon as you set it; a tag is checked the next time you access the data.
@@ -103,7 +103,7 @@ A snapshot folder takes priority over a tag, and both take priority over the aut
 Each function returns the previous setting invisibly, so you can restore it. Pass `NULL` or `""` to stop using an override:
 
 ```{r restore, eval = FALSE}
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 # ... code that uses that release ...
 use_testdata_tag(old)
 
@@ -114,7 +114,7 @@ use_testdata_tag(NULL)
 In a test, use `{withr}` to restore the setting when the test ends:
 
 ```{r withr, eval = FALSE}
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 withr::defer(use_testdata_tag(old))
 ```
 
@@ -123,14 +123,14 @@ withr::defer(use_testdata_tag(old))
 Calling these functions changes the current session only. To apply a setting every session, or in continuous integration (CI), set the matching environment variable, for example in `.Renviron` (see `usethis::edit_r_environ()`) or in a CI workflow:
 
 ```
-GSM_TESTDATA_TAG=data-8cde53949d4d
-GSM_TESTDATA_SNAPSHOT=path/to/data-8cde53949d4d
+GSM_TESTDATA_TAG=data-6379f460cf6c
+GSM_TESTDATA_SNAPSHOT=path/to/data-6379f460cf6c
 ```
 
 `{gsm.core}` reads both variables when it loads. Each function's default argument reads its variable, so calling a function with no arguments re-reads the variable, e.g. after changing it with `Sys.setenv()`:
 
 ```{r reread, eval = FALSE}
-Sys.setenv(GSM_TESTDATA_TAG = "data-8cde53949d4d")
+Sys.setenv(GSM_TESTDATA_TAG = "data-6379f460cf6c")
 use_testdata_tag()
 ```
 

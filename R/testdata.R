@@ -56,7 +56,7 @@ NULL
 
 #' URL of a release asset
 #'
-#' @param tag `character(1)` Release tag, e.g. `"data-8cde53949d4d"`.
+#' @param tag `character(1)` Release tag, e.g. `"data-6379f460cf6c"`.
 #' @param asset `character(1)` Asset file name.
 #' @returns `character(1)` The download URL.
 #' @keywords internal
@@ -298,7 +298,7 @@ testdata_is_available <- function(objects = testdata_object_names()) {
 #'   even if installed packages are newer than the snapshot (with a message).
 #'   Takes priority over `use_testdata_tag()`.
 #' * `use_testdata_tag()`: use one exact gsm.datasim release, e.g.
-#'   `"data-8cde53949d4d"`.
+#'   `"data-6379f460cf6c"`.
 #'
 #' Each function's default reads an environment variable
 #' (`GSM_TESTDATA_SNAPSHOT`, `GSM_TESTDATA_TAG`). gsm.core calls both with
@@ -316,7 +316,7 @@ testdata_is_available <- function(objects = testdata_object_names()) {
 #' @returns `character(1)` The previous value (or `NULL`), invisibly, so it
 #'   can be restored later.
 #' @examples
-#' old <- use_testdata_tag("data-8cde53949d4d")
+#' old <- use_testdata_tag("data-6379f460cf6c")
 #' use_testdata_tag(old)
 #'
 #' # Re-read the environment variable:

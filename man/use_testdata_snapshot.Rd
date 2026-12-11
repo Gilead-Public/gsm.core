@@ -34,7 +34,7 @@ unpublished bundle. Nothing is downloaded or cached. The folder is used
 even if installed packages are newer than the snapshot (with a message).
 Takes priority over \code{use_testdata_tag()}.
 \item \code{use_testdata_tag()}: use one exact gsm.datasim release, e.g.
-\code{"data-8cde53949d4d"}.
+\code{"data-6379f460cf6c"}.
 }
 
 Each function's default reads an environment variable
@@ -48,7 +48,7 @@ when gsm.core loads, with a warning instead of an error). A tag is checked
 when the test data is next accessed.
 }
 \examples{
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 use_testdata_tag(old)
 
 # Re-read the environment variable:
