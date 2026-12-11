@@ -33,7 +33,8 @@ NULL
   "reportingResults_study",
   "reportingGroups_study",
   "reportingBounds_study",
-  "reportingMetrics_study"
+  "reportingMetrics_study",
+  "reportingActionLog"
 ))
 
 .testdata_repo <- "Gilead-Public/gsm.datasim"
