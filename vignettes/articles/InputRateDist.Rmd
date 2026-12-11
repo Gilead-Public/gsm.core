@@ -1,0 +1,541 @@
+---
+title: "Category Distributions with Input_Rate_Dist()"
+description: "How Input_Rate_Dist() breaks a metric's numerator and denominator down by category, how its output reconciles with Input_Rate(), and how to add it to a metric workflow."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Category Distributions with Input_Rate_Dist()}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+library(gsm.core)
+library(dplyr)
+has_data <- testdata_is_available("lSource")
+```
+
+```{=html}
+<style>
+.ird { --ird-num: #2563eb; --ird-num-bg: #e8f0fe; --ird-den: #0f9d58; --ird-den-bg: #e6f4ea;
+  --ird-new: #b45309; --ird-new-bg: #fff4e5; --ird-core: #6d28d9; --ird-core-bg: #f3e8ff;
+  --ird-muted: #57606a; --ird-line: #d0d7de; --ird-nr: #c2410c; font-size: 0.9rem; margin: 1rem 0 1.5rem; }
+.ird code { font-size: 0.85em; }
+.ird-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ird-muted); font-size: 0.8rem; margin-bottom: 12px; }
+.ird-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ird-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.ird-flow { display: flex; flex-direction: column; align-items: center; }
+.ird-node { border: 2px solid var(--ird-line); border-radius: 10px; background: #fff; padding: 8px 14px; text-align: center; max-width: 720px; width: 100%; }
+.ird-node .ird-lines { color: var(--ird-muted); font-size: 0.8rem; }
+.ird-node.ird-core { border-color: var(--ird-core); background: var(--ird-core-bg); }
+.ird-node.ird-new { border-color: var(--ird-new); background: var(--ird-new-bg); }
+.ird-arrow { width: 2px; height: 20px; background: var(--ird-muted); position: relative; margin-bottom: 6px; }
+.ird-arrow::after { content: ""; position: absolute; bottom: -6px; left: -5px; border: 6px solid transparent; border-top-color: var(--ird-muted); }
+.ird-fork { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 720px; }
+.ird-loop { border: 2px dashed var(--ird-new); border-radius: 12px; padding: 10px 12px 12px; width: 100%; max-width: 720px; background: #fffdf8; }
+.ird-loop-title { font-weight: 700; color: var(--ird-new); font-size: 0.85rem; margin-bottom: 8px; }
+.ird-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ird-step { background: #fff; border: 1px solid #f3d9b1; border-radius: 8px; padding: 6px 8px; font-size: 0.78rem; }
+.ird-step b { display: block; margin-bottom: 2px; }
+.ird-step code { overflow-wrap: anywhere; }
+.ird-n { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--ird-new); color: #fff; text-align: center; font-size: 0.7rem; line-height: 18px; margin-right: 4px; }
+.ird-split { display: grid; grid-template-columns: 60px 170px 24px 1fr; gap: 6px 10px; align-items: center; }
+.ird-cell { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; background: #f0f4f8; border-radius: 6px; padding: 2px 8px; }
+.ird-chip { display: inline-block; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; border-radius: 6px; padding: 1px 8px; margin-right: 6px; background: var(--ird-num-bg); color: var(--ird-num); }
+.ird-chip.ird-nr { background: #ffedd5; color: var(--ird-nr); }
+.ird-why { color: var(--ird-muted); font-size: 0.78rem; }
+.ird table { width: auto; margin: 6px auto 0; font-size: 0.8rem; }
+.ird th, .ird td { padding: 2px 8px; border-bottom: 1px solid var(--ird-line); }
+@media (max-width: 760px) { .ird-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ird-fork { grid-template-columns: 1fr; } }
+</style>
+```
+
+# Introduction
+
+A metric such as the adverse event (AE) rate is a ratio of a numerator and a denominator per group (e.g. per site). `Input_Rate()` calculates those two numbers. `Input_Rate_Dist()` explains them: it breaks the numerator and/or the denominator down by one or more category columns, so a reviewer can see, for example, how many of a site's AEs were serious, or which reasons participants gave for stopping treatment. These breakdowns feed the category widgets in the CTQ Oversight Dashboard (COD) Study View.
+
+This article covers:
+
+- what `Input_Rate_Dist()` computes and how it relates to `Input_Rate()`,
+- the structure of its output,
+- worked examples using `lSource`,
+- how its output reconciles with `Input_Rate()`, and
+- how to add it to a metric workflow to produce `Analysis_Distributions`.
+
+`Input_Rate_Dist()` is experimental, so its arguments and output may change.
+
+# Relationship to `Input_Rate()`
+
+`Input_Rate_Dist()` takes every argument of `Input_Rate()`, with the same meaning, plus three new ones:
+
+| Argument | Description |
+|----------|-------------|
+| `dfSubjects`, `dfNumerator`, `dfDenominator`, `strGroupCol`, `strGroupLevel`, `strSubjectCol`, `strNumeratorMethod`, `strDenominatorMethod`, `strNumeratorCol`, `strDenominatorCol` | Same as `Input_Rate()`. |
+| `strNumeratorCatCols` | Column(s) in `dfNumerator` to break the numerator down by. `NULL` (default) gives no numerator breakdowns. |
+| `strDenominatorCatCols` | Column(s) in `dfDenominator` to break the denominator down by. `NULL` (default) gives no denominator breakdowns. |
+| `strCatDelim` | Delimiter for splitting multi-value cells (e.g. `","` for `"Adverse Event, Lack of Efficacy"`). `NULL` (default) means no splitting. It applies to every category column. |
+
+Internally, `Input_Rate_Dist()` calls `Input_Rate()` with the shared arguments. It applies the same input checks and drops the same participants (those not in `dfSubjects` or without a group). Each group's numerator and denominator from `Input_Rate()` become the `Total` of that group's breakdowns, so **`Total` always matches the metric's `Analysis_Input`**.
+
+The diagram below shows the steps. Purple steps reuse `Input_Rate()`; orange steps are specific to `Input_Rate_Dist()`. The numbers are from the small example in the next section.
+
+```{=html}
+<div class="ird">
+<div class="ird-legend">
+<span><span class="ird-sw" style="background:var(--ird-core-bg);border:2px solid var(--ird-core)"></span>Reused: <code>Input_Rate()</code> and tables built from its output</span>
+<span><span class="ird-sw" style="background:var(--ird-new-bg);border:2px solid var(--ird-new)"></span>New in <code>Input_Rate_Dist()</code></span>
+<span><span class="ird-sw" style="border:2px dashed var(--ird-new)"></span>Repeated for every side &times; category column</span>
+</div>
+<div class="ird-flow">
+<div class="ird-node ird-new"><b>&#9312; Check the arguments</b>
+<div class="ird-lines">Do the category columns exist? Is <code>strCatDelim</code> a single, non-empty string?</div></div>
+<div class="ird-arrow"></div>
+<div class="ird-node ird-core"><b>&#9313; Run <code>Input_Rate()</code></b>
+<div class="ird-lines">Same arguments &rarr; one row per participant with <code>Numerator</code> and <code>Denominator</code>.<br>Same input checks, and the same participants dropped, as the metric.</div></div>
+<div class="ird-arrow"></div>
+<div class="ird-fork">
+<div class="ird-node ird-core"><b>&#9314;a Group totals</b>
+<div class="ird-lines">Sum per group &rarr; each breakdown's <code>Total</code></div>
+<table><tr><th>GroupID</th><th>Numerator</th><th>Denominator</th></tr>
+<tr><td>001</td><td>2</td><td>6</td></tr><tr><td>002</td><td>1</td><td>3</td></tr><tr><td>003</td><td>0</td><td>2</td></tr></table></div>
+<div class="ird-node ird-core"><b>&#9314;b Participant &rarr; group</b>
+<div class="ird-lines">From the <code>Input_Rate()</code> output, so breakdowns keep exactly the metric's participants</div>
+<table><tr><th>SubjectID</th><th>GroupID</th></tr>
+<tr><td>S01 &hellip; S06</td><td>001</td></tr><tr><td>S07 &hellip; S09</td><td>002</td></tr><tr><td>S10, S11</td><td>003</td></tr></table></div>
+</div>
+<div class="ird-arrow"></div>
+<div class="ird-loop">
+<div class="ird-loop-title">&#9315; For each side (Numerator, Denominator) &times; each category column</div>
+<div class="ird-steps">
+<div class="ird-step"><span class="ird-n">1</span><b>Weight</b><code>"Count"</code> &rarr; 1 per record<br><code>"Sum"</code> &rarr; the value column (missing &rarr; 0)</div>
+<div class="ird-step"><span class="ird-n">2</span><b>Split</b>Split on <code>strCatDelim</code>, trim, de-duplicate; missing or blank &rarr; <code>"Not recorded"</code></div>
+<div class="ird-step"><span class="ird-n">3</span><b>Join to group</b>Inner join to &#9314;b; one row per record &times; category</div>
+<div class="ird-step"><span class="ird-n">4</span><b>Count</b>Per group &times; category:<br><code>Count</code> = &Sigma; weight<br><code>Participants</code> = distinct IDs</div>
+<div class="ird-step"><span class="ird-n">5</span><b>Fill the grid</b>Every group &times; every category seen; missing &rarr; 0; add <code>Total</code> and <code>Percent</code></div>
+</div></div>
+<div class="ird-arrow"></div>
+<div class="ird-node ird-new"><b>&#9316; Stack the breakdowns</b>
+<div class="ird-lines">One table with fixed columns and types; empty (zero rows) when no category columns are given.</div></div>
+</div>
+</div>
+```
+
+# A small example
+
+Here is a small, made-up ineligibility metric: 11 enrolled participants at 3 sites. The numerator is the ineligible participants, broken down by the inclusion/exclusion criteria they failed (a multi-value column, delimited by `"|"`). The denominator is all enrolled participants, broken down by eligibility status.
+
+```{r mock-data}
+dfSubjects <- data.frame(
+  subjid = sprintf("S%02d", 1:11),
+  invid = rep(c("001", "002", "003"), times = c(6, 3, 2))
+)
+
+dfNumerator <- data.frame(
+  subjid = c("S01", "S02", "S07"),
+  ietestcd_concat = c("EXCL07 | INCL06", "EXCL07", "INCL03|INCL03")
+)
+
+dfDenominator <- dfSubjects %>%
+  mutate(eligibility_status = c(
+    "Ineligible", "Ineligible", "Eligible", "Eligible", "Eligible", "Eligible", # site 001
+    "Ineligible", "Eligible", NA, # site 002
+    "Eligible", "Eligible" # site 003
+  ))
+```
+
+```{r mock-run}
+dfMockDist <- Input_Rate_Dist(
+  dfSubjects = dfSubjects,
+  dfNumerator = dfNumerator,
+  dfDenominator = dfDenominator,
+  strSubjectCol = "subjid",
+  strGroupCol = "invid",
+  strGroupLevel = "Site",
+  strNumeratorCatCols = "ietestcd_concat",
+  strDenominatorCatCols = "eligibility_status",
+  strCatDelim = "|"
+)
+```
+
+Step &#9315; first turns each cell into a set of categories:
+
+```{=html}
+<div class="ird">
+<div class="ird-split">
+<span class="ird-why">Subject</span><span class="ird-why">Cell</span><span></span><span class="ird-why">Categories</span>
+<span>S01</span><span class="ird-cell">"EXCL07 | INCL06"</span><span>&rarr;</span><span><span class="ird-chip">EXCL07</span><span class="ird-chip">INCL06</span><span class="ird-why">split and trimmed</span></span>
+<span>S02</span><span class="ird-cell">"EXCL07"</span><span>&rarr;</span><span><span class="ird-chip">EXCL07</span></span>
+<span>S07</span><span class="ird-cell">"INCL03|INCL03"</span><span>&rarr;</span><span><span class="ird-chip">INCL03</span><span class="ird-why">a repeated value counts once</span></span>
+<span>S09</span><span class="ird-cell">NA</span><span>&rarr;</span><span><span class="ird-chip ird-nr">Not recorded</span><span class="ird-why">missing or blank (denominator)</span></span>
+</div>
+</div>
+```
+
+It then counts the categories per site and fills in every site &times; category combination:
+
+```{r mock-output}
+knitr::kable(dfMockDist, digits = 3)
+```
+
+The output shows each of the rules:
+
+- **Multi-value cells are split.** Site 001 has 2 ineligible participants (`Total = 2`), but 3 criterion rows: S01 failed `EXCL07` and `INCL06`, and S02 failed `EXCL07`. The numerator `Count`s add up to 3, more than `Total`.
+- **Missing values are `"Not recorded"`.** S09's missing eligibility status is counted in the `"Not recorded"` category instead of being dropped, so the denominator breakdown still adds up to `Total`.
+- **Every group gets every category.** Each site has a row for each of the 3 criteria and each of the 3 eligibility statuses, with `Count = 0` and `Participants = 0` where it has none. Categories are sorted alphabetically, with `"Not recorded"` last.
+- **`Percent` is `NA` when `Total` is 0.** Site 003 has no ineligible participants, so its numerator rows have `Total = 0` and `Percent = NA`.
+
+# Output structure
+
+`Input_Rate_Dist()` returns one row per group &times; source &times; variable &times; category:
+
+| Column | Description |
+|--------|-------------|
+| `GroupID` | The group ID (e.g. the site). |
+| `GroupLevel` | The group type (e.g. `"Site"`), from `strGroupLevel`. |
+| `Source` | `"Numerator"` or `"Denominator"`: which side of the metric the row breaks down. |
+| `Variable` | The category column name (from `strNumeratorCatCols` or `strDenominatorCatCols`). |
+| `Category` | The category value; `"Not recorded"` when missing or blank. |
+| `Count` | With the `"Count"` method, the number of records in the category. With `"Sum"`, the sum of `strNumeratorCol` / `strDenominatorCol` in the category. |
+| `Participants` | The number of distinct participants with a record in the category. |
+| `Total` | The group's numerator or denominator from `Input_Rate()`. |
+| `Percent` | `Count / Total`; `NA` when `Total` is 0. |
+
+When no category columns are given, the result is an empty data frame with these columns.
+
+`Count` and `Participants` differ when a participant has more than one record in a category (e.g. several serious AEs), or with the `"Sum"` method, where `Count` is a sum of values (e.g. days) rather than a number of records.
+
+# Worked examples with `lSource`
+
+The examples below use `lSource`, the example raw data served by `{gsm.core}` (see [Using the gsm Test Data](TestData.html)). `lSource$Raw_SUBJ` has the participant-level columns that the gsm.kri metrics read from the mapped `Mapped_SUBJ` table, so it can stand in for it.
+
+```{r no-data, echo = FALSE, results = "asis", eval = !has_data}
+cat("> **Note:** `lSource` could not be loaded when this article was built, so the code below was not run.\n")
+```
+
+## A single-value column: AEs by seriousness
+
+The AE metric (gsm.kri `kri0001`) counts AE records per site and divides by the participants' total days on study (`timeonstudy`, summed with the `"Sum"` method). To see how many of each site's AEs were serious, break the numerator down by `aeser`:
+
+```{r ae-run, eval = has_data}
+dfSubj <- gsm.core::lSource$Raw_SUBJ
+dfAE <- gsm.core::lSource$Raw_AE
+
+dfAEDist <- Input_Rate_Dist(
+  dfSubjects = dfSubj,
+  dfNumerator = dfAE,
+  dfDenominator = dfSubj,
+  strSubjectCol = "subjid",
+  strGroupCol = "invid",
+  strGroupLevel = "Site",
+  strNumeratorMethod = "Count",
+  strDenominatorMethod = "Sum",
+  strDenominatorCol = "timeonstudy",
+  strNumeratorCatCols = "aeser"
+)
+```
+
+For the site with the most AEs:
+
+```{r ae-site, eval = has_data}
+strAESite <- dfAEDist %>%
+  slice_max(Total, n = 1, with_ties = FALSE) %>%
+  pull(GroupID)
+
+dfAEDist %>%
+  filter(GroupID == strAESite) %>%
+  knitr::kable(digits = 3)
+```
+
+Each AE has exactly one `aeser` value, so the `Count`s add up to `Total`, the site's number of AEs. `Participants` is the number of participants at the site with at least one AE in the category.
+
+## A multi-value column: premature treatment discontinuation reasons
+
+The premature treatment discontinuation metric (gsm.kri `kri0007-2`) uses dosed participants as the denominator and dosed participants who did not complete study drug as the numerator. A participant can have more than one discontinuation reason, stored in one comma-separated cell:
+
+```{r disc-values, eval = has_data}
+dfDosed <- dfSubj %>% filter(drv_ip_dosed == "Y")
+dfDiscontinued <- dfDosed %>% filter(drv_drg_completion == "N")
+
+dfDiscontinued %>%
+  count(drv_premature_discontinuation_reason, sort = TRUE) %>%
+  head(10)
+```
+
+Split the reasons on `","` with `strCatDelim`, and break the denominator down by the drug completion status `drv_drg_completion`:
+
+```{r disc-run, eval = has_data}
+dfDiscDist <- Input_Rate_Dist(
+  dfSubjects = dfDosed,
+  dfNumerator = dfDiscontinued,
+  dfDenominator = dfDosed,
+  strSubjectCol = "subjid",
+  strGroupCol = "invid",
+  strGroupLevel = "Site",
+  strNumeratorMethod = "Count",
+  strDenominatorMethod = "Count",
+  strNumeratorCatCols = "drv_premature_discontinuation_reason",
+  strDenominatorCatCols = "drv_drg_completion",
+  strCatDelim = ","
+)
+```
+
+For the site whose reason counts exceed its number of discontinued participants by the most:
+
+```{r disc-site, eval = has_data}
+strDiscSite <- dfDiscDist %>%
+  filter(Source == "Numerator") %>%
+  group_by(GroupID) %>%
+  summarise(Excess = sum(Count) - first(Total)) %>%
+  slice_max(Excess, n = 1, with_ties = FALSE) %>%
+  pull(GroupID)
+
+dfDiscDist %>%
+  filter(GroupID == strDiscSite) %>%
+  knitr::kable(digits = 3)
+```
+
+A participant whose reason is, say, `"Lost to Follow-up, Progressive Disease"` is counted once under `Lost to Follow-up` and once under `Progressive Disease`, so the numerator `Count`s can add up to more than `Total`. Each numerator `Percent` is still a share of the site's discontinued participants: the proportion who gave that reason.
+
+## The `"Sum"` method
+
+With the `"Sum"` method, `Count` is the sum of the value column within the category. Add a denominator breakdown by `sex` to the AE example, where the denominator sums `timeonstudy`:
+
+```{r sum-run, eval = has_data}
+dfAESexDist <- Input_Rate_Dist(
+  dfSubjects = dfSubj,
+  dfNumerator = dfAE,
+  dfDenominator = dfSubj,
+  strSubjectCol = "subjid",
+  strGroupCol = "invid",
+  strGroupLevel = "Site",
+  strNumeratorMethod = "Count",
+  strDenominatorMethod = "Sum",
+  strDenominatorCol = "timeonstudy",
+  strNumeratorCatCols = "aeser",
+  strDenominatorCatCols = "sex"
+)
+
+dfAESexDist %>%
+  filter(GroupID == strAESite, Source == "Denominator") %>%
+  knitr::kable(digits = 3)
+```
+
+Here `Count` is the days on study contributed by each sex, `Total` is the site's total days on study (the AE rate's denominator), and `Participants` is still a number of people. A missing `timeonstudy` contributes 0 days, as in `Input_Rate()`, but the participant is still counted in `Participants`.
+
+## `"Not recorded"` and zero-filled categories
+
+Missing and blank values are never dropped. In `lSource`, `drv_drg_completion` is blank for some dosed participants, and some discontinued participants have no recorded reason. Both are reported as `"Not recorded"`:
+
+```{r not-recorded, eval = has_data}
+dfDiscDist %>%
+  filter(Category == "Not recorded") %>%
+  group_by(Source, Variable) %>%
+  summarise(Count = sum(Count), Participants = sum(Participants), .groups = "drop") %>%
+  knitr::kable()
+```
+
+Every site also gets a row for every category seen anywhere in the study for that variable, even when the site has none, so each site has the same number of rows per variable:
+
+```{r zero-filled, eval = has_data}
+dfDiscDist %>%
+  count(GroupID, Source, Variable, name = "Categories") %>%
+  distinct(Source, Variable, Categories) %>%
+  knitr::kable()
+
+dfDiscDist %>%
+  summarise(
+    Rows = n(),
+    ZeroFilledRows = sum(Count == 0 & Participants == 0)
+  ) %>%
+  knitr::kable()
+```
+
+This lets the dashboard show the same categories for every site. Sites with no AEs at all have `Total = 0` and `Percent = NA`:
+
+```{r percent-na, eval = has_data}
+dfAEDist %>%
+  filter(Total == 0) %>%
+  head(4) %>%
+  knitr::kable(digits = 3)
+```
+
+# Reconciliation
+
+Because `Total` comes from `Input_Rate()`, the breakdowns reconcile with the metric by construction. You can check this on any output.
+
+**`Total` matches `Input_Rate()`.** Run `Input_Rate()` with the same arguments, sum per site, and compare:
+
+```{r reconcile-total, eval = has_data}
+dfAEInput <- Input_Rate(
+  dfSubjects = dfSubj,
+  dfNumerator = dfAE,
+  dfDenominator = dfSubj,
+  strSubjectCol = "subjid",
+  strGroupCol = "invid",
+  strGroupLevel = "Site",
+  strNumeratorMethod = "Count",
+  strDenominatorMethod = "Sum",
+  strDenominatorCol = "timeonstudy"
+)
+
+dfInputTotals <- dfAEInput %>%
+  group_by(GroupID) %>%
+  summarise(Numerator = sum(Numerator), Denominator = sum(Denominator))
+
+dfDistTotals <- dfAESexDist %>%
+  distinct(GroupID, Source, Total) %>%
+  tidyr::pivot_wider(names_from = Source, values_from = Total)
+
+dfInputTotals %>%
+  inner_join(dfDistTotals, by = "GroupID", suffix = c("_Input", "_Dist")) %>%
+  summarise(
+    Sites = n(),
+    NumeratorMatches = all(Numerator_Input == Numerator_Dist),
+    DenominatorMatches = all(Denominator_Input == Denominator_Dist)
+  ) %>%
+  knitr::kable()
+```
+
+**&Sigma; `Count` = `Total` for single-value variables.** When each record has exactly one category (including `"Not recorded"`), the `Count`s within each site add up to `Total`, with either method:
+
+```{r reconcile-single, eval = has_data}
+dfAESexDist %>%
+  group_by(GroupID, Source, Variable) %>%
+  summarise(SumCount = sum(Count), Total = first(Total), .groups = "drop") %>%
+  group_by(Source, Variable) %>%
+  summarise(AllSitesReconcile = all(SumCount == Total), .groups = "drop") %>%
+  knitr::kable()
+```
+
+**&Sigma; `Count` can exceed `Total` for multi-value variables.** When `strCatDelim` splits a cell, a record counts once in *each* of its categories, so the `Count`s can add up to more than `Total`. They do so at the sites with a participant who gave more than one reason:
+
+```{r reconcile-multi, eval = has_data}
+dfDiscDist %>%
+  group_by(GroupID, Source, Variable) %>%
+  summarise(SumCount = sum(Count), Total = first(Total), .groups = "drop") %>%
+  group_by(Source, Variable) %>%
+  summarise(
+    SitesEqual = sum(SumCount == Total),
+    SitesOver = sum(SumCount > Total),
+    SitesUnder = sum(SumCount < Total),
+    .groups = "drop"
+  ) %>%
+  knitr::kable()
+```
+
+With the `"Count"` method, the sum is never less than `Total`, because every record is in at least one category. And because a record counts at most once per category, a single category's `Count` never exceeds `Total`, so its `Percent` is at most 100%.
+
+# Using `Input_Rate_Dist()` in a workflow
+
+In a metric workflow, `Input_Rate_Dist()` runs as an extra step that saves `Analysis_Distributions`, which is then added to the `lAnalysis` list the workflow returns. The excerpt below is the gsm.kri [`kri0007-2.yaml`](https://github.com/Gilead-Public/gsm.kri/blob/dev/inst/workflow/2_metrics/kri0007-2.yaml) workflow with the transform, analyze, flag and summarize steps left out:
+
+```{r workflow-path, include = FALSE}
+strWorkflowPath <- tempfile(fileext = ".yaml")
+```
+
+```{cat, engine.opts = list(file = strWorkflowPath, lang = "yaml")}
+meta:
+  Type: Analysis
+  ID: kri0007-2
+  GroupLevel: Site
+spec:
+  Mapped_SUBJ:
+    subjid:
+      type: character
+    invid:
+      type: character
+    drv_ip_dosed:
+      type: character
+    drv_drg_completion:
+      type: character
+steps:
+  - output: Temp_DOSED
+    name: workr::RunQuery
+    params:
+      df: Mapped_SUBJ
+      strQuery: "SELECT * FROM df WHERE drv_ip_dosed = 'Y'"
+  - output: Temp_DISCONTINUED
+    name: workr::RunQuery
+    params:
+      df: Mapped_SUBJ
+      strQuery: "SELECT * FROM df WHERE drv_ip_dosed = 'Y' AND drv_drg_completion = 'N'"
+  - output: Analysis_Input
+    name: gsm.core::Input_Rate
+    params:
+      dfSubjects: Temp_DOSED
+      dfNumerator: Temp_DISCONTINUED
+      dfDenominator: Temp_DOSED
+      strSubjectCol: subjid
+      strGroupCol: invid
+      strGroupLevel: GroupLevel
+      strNumeratorMethod: Count
+      strDenominatorMethod: Count
+  # ... Analysis_Transformed, Analysis_Analyzed, Analysis_Flagged and
+  # Analysis_Summary steps ...
+  - output: Analysis_Distributions
+    name: gsm.core::Input_Rate_Dist
+    params:
+      dfSubjects: Temp_DOSED
+      dfNumerator: Temp_DISCONTINUED
+      dfDenominator: Temp_DOSED
+      strSubjectCol: subjid
+      strGroupCol: invid
+      strGroupLevel: GroupLevel
+      strNumeratorMethod: Count
+      strDenominatorMethod: Count
+      strNumeratorCatCols: drv_premature_discontinuation_reason
+      strDenominatorCatCols: drv_drg_completion
+      strCatDelim: ","
+  - output: lAnalysis
+    name: list
+    params:
+      ID: ID
+      Analysis_Input: Analysis_Input
+      Analysis_Distributions: Analysis_Distributions
+```
+
+When adding distributions to a metric:
+
+- Pass `Input_Rate_Dist()` the same data frames and arguments as the metric's `Input_Rate()` step, so `Total` matches `Analysis_Input`.
+- Add the step after the metric's own steps, so the metric and its step order are unchanged.
+- Add `Analysis_Distributions` to the final `lAnalysis` list; reporting looks for it by that name.
+- `Input_Rate_Dist()` errors when a category column is missing. If a column isn't delivered for every study, add it before this step (e.g. as missing values, which are reported as `"Not recorded"`). See gsm.kri [`kri0006.yaml`](https://github.com/Gilead-Public/gsm.kri/blob/dev/inst/workflow/2_metrics/kri0006.yaml) for an example.
+
+Running this workflow on `lSource` gives the same result as calling `Input_Rate_Dist()` directly in the multi-value example above:
+
+```{r workflow-run, eval = has_data, message = FALSE}
+lWorkflow <- yaml::read_yaml(strWorkflowPath)
+lAnalysis <- workr::RunWorkflow(lWorkflow, lData = list(Mapped_SUBJ = dfSubj))
+
+names(lAnalysis)
+all.equal(lAnalysis$Analysis_Distributions, dfDiscDist)
+```
+
+## From `Analysis_Distributions` to `Reporting_Distributions`
+
+In the reporting stage, the [`Distributions.yaml`](https://github.com/Gilead-Public/gsm.reporting/blob/dev/inst/workflow/3_reporting/Distributions.yaml) workflow in `{gsm.reporting}` stacks the `Analysis_Distributions` of every metric into one `Reporting_Distributions` table:
+
+```yaml
+steps:
+  # ... capture strStudyID from Mapped_STUDY ...
+  - output: Reporting_Distributions
+    name: gsm.reporting::BindResults
+    params:
+      lAnalysis: lAnalyzed
+      strName: "Analysis_Distributions"
+      strStudyID: strStudyID
+      dSnapshotDate: dSnapshotDate
+```
+
+`gsm.reporting::BindResults()` adds `MetricID`, `SnapshotDate` and `StudyID` columns to the `Analysis_Distributions` rows. Metrics without `Analysis_Distributions` are skipped, so distributions can be added to metrics one at a time.
+
+# Explore interactively
+
+The requirement for configurable metric distributions ([gsm.roadmap#617](https://github.com/Gilead-BioStats/gsm.roadmap/issues/617)) has two companion pages, available to gsm.roadmap collaborators:
+
+- The [visual walkthrough](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-walkthrough.html), which the diagrams in this article are adapted from.
+- An [interactive webR demo](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-webr-demo.html) that runs `Input_Rate_Dist()` in the browser on any dataset in the mapped data layer built from `lSource`, with presets for every gsm.kri metric and a reconciliation tab.
