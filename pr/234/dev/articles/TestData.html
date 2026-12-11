@@ -153,7 +153,7 @@ way:</p>
 <span><span class="co">#&gt;  [9] "reportingGroups_country"  "reportingBounds_country" </span></span>
 <span><span class="co">#&gt; [11] "reportingMetrics_country" "reportingResults_study"  </span></span>
 <span><span class="co">#&gt; [13] "reportingGroups_study"    "reportingBounds_study"   </span></span>
-<span><span class="co">#&gt; [15] "reportingMetrics_study"</span></span></code></pre></div>
+<span><span class="co">#&gt; [15] "reportingMetrics_study"   "reportingActionLog"</span></span></code></pre></div>
 <p>The first access in a session checks which release to use, which
 usually needs an internet connection. Each object is downloaded the
 first time you use it, and later loads (including in later R sessions)
@@ -226,8 +226,8 @@ unzips into such a folder. Nothing is downloaded or cached. Use this to
 work fully offline, or to try data that hasn’t been published.</li>
 </ul>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-8cde53949d4d"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_snapshot</a></span><span class="op">(</span><span class="st">"path/to/data-8cde53949d4d"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-6379f460cf6c"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_snapshot</a></span><span class="op">(</span><span class="st">"path/to/data-6379f460cf6c"</span><span class="op">)</span></span></code></pre></div>
 <p>A snapshot folder takes priority over a tag, and both take priority
 over the automatic choice. A folder is checked as soon as you set it; a
 tag is checked the next time you access the data.</p>
@@ -235,7 +235,7 @@ tag is checked the next time you access the data.</p>
 restore it. Pass <code>NULL</code> or <code>""</code> to stop using an
 override:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-8cde53949d4d"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-6379f460cf6c"</span><span class="op">)</span></span>
 <span><span class="co"># ... code that uses that release ...</span></span>
 <span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span>
 <span></span>
@@ -244,7 +244,7 @@ override:</p>
 <p>In a test, use <a href="https://withr.r-lib.org" class="external-link">withr</a> to restore the setting when the
 test ends:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-8cde53949d4d"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="st">"data-6379f460cf6c"</span><span class="op">)</span></span>
 <span><span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/defer.html" class="external-link">defer</a></span><span class="op">(</span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="setting-overrides-with-environment-variables">Setting overrides with environment variables<a class="anchor" aria-label="anchor" href="#setting-overrides-with-environment-variables"></a>
@@ -253,14 +253,14 @@ test ends:</p>
 setting every session, or in continuous integration (CI), set the
 matching environment variable, for example in <code>.Renviron</code>
 (see <code><a href="https://usethis.r-lib.org/reference/edit.html" class="external-link">usethis::edit_r_environ()</a></code>) or in a CI workflow:</p>
-<pre><code>GSM_TESTDATA_TAG=data-8cde53949d4d
-GSM_TESTDATA_SNAPSHOT=path/to/data-8cde53949d4d</code></pre>
+<pre><code>GSM_TESTDATA_TAG=data-6379f460cf6c
+GSM_TESTDATA_SNAPSHOT=path/to/data-6379f460cf6c</code></pre>
 <p><a href="https://gilead-public.github.io/gsm.core">gsm.core</a> reads both variables when it loads. Each
 function’s default argument reads its variable, so calling a function
 with no arguments re-reads the variable, e.g. after changing it with
 <code><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv()</a></code>:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>GSM_TESTDATA_TAG <span class="op">=</span> <span class="st">"data-8cde53949d4d"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>GSM_TESTDATA_TAG <span class="op">=</span> <span class="st">"data-6379f460cf6c"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/use_testdata_snapshot.html">use_testdata_tag</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>If <code>GSM_TESTDATA_SNAPSHOT</code> points to a folder that can’t
 be read, <a href="https://gilead-public.github.io/gsm.core">gsm.core</a> warns while loading and ignores it,

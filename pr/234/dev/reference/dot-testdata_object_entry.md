@@ -12,7 +12,7 @@ One object's entry in a release's snapshot.json
 
 - tag:
 
-  `character(1)` Release tag, e.g. `"data-8cde53949d4d"`.
+  `character(1)` Release tag, e.g. `"data-6379f460cf6c"`.
 
 - object:
 

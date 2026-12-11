@@ -42,7 +42,7 @@ These functions override that choice:
   message). Takes priority over `use_testdata_tag()`.
 
 - `use_testdata_tag()`: use one exact gsm.datasim release, e.g.
-  `"data-8cde53949d4d"`.
+  `"data-6379f460cf6c"`.
 
 Each function's default reads an environment variable
 (`GSM_TESTDATA_SNAPSHOT`, `GSM_TESTDATA_TAG`). gsm.core calls both with
@@ -57,7 +57,7 @@ an error). A tag is checked when the test data is next accessed.
 ## Examples
 
 ``` r
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 use_testdata_tag(old)
 
 # Re-read the environment variable:

@@ -6,6 +6,10 @@
   data objects, choose their release and their environment variables,
   manage the cache, and skip code when the data isn’t available
   ([\#212](https://github.com/Gilead-Public/gsm.core/issues/212)).
+- New test data object `reportingActionLog`: a synthetic ActionLog of
+  review actions on flagged site KRIs, served from the same gsm.datasim
+  test data release as `reportingResults`, so the two always match.
+  Releases built before it was added return `NULL` with a warning.
 - New
   [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_PercentileRank.md)
   scores each group by its percentile rank within the study,

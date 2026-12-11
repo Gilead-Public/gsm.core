@@ -90,7 +90,7 @@ testdata_object_names()
 #>  [9] "reportingGroups_country"  "reportingBounds_country" 
 #> [11] "reportingMetrics_country" "reportingResults_study"  
 #> [13] "reportingGroups_study"    "reportingBounds_study"   
-#> [15] "reportingMetrics_study"
+#> [15] "reportingMetrics_study"   "reportingActionLog"
 ```
 
 The first access in a session checks which release to use, which usually
@@ -189,8 +189,8 @@ Two functions override the automatic choice:
 
 ``` r
 
-use_testdata_tag("data-8cde53949d4d")
-use_testdata_snapshot("path/to/data-8cde53949d4d")
+use_testdata_tag("data-6379f460cf6c")
+use_testdata_snapshot("path/to/data-6379f460cf6c")
 ```
 
 A snapshot folder takes priority over a tag, and both take priority over
@@ -202,7 +202,7 @@ it. Pass `NULL` or `""` to stop using an override:
 
 ``` r
 
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 # ... code that uses that release ...
 use_testdata_tag(old)
 
@@ -215,7 +215,7 @@ when the test ends:
 
 ``` r
 
-old <- use_testdata_tag("data-8cde53949d4d")
+old <- use_testdata_tag("data-6379f460cf6c")
 withr::defer(use_testdata_tag(old))
 ```
 
@@ -227,8 +227,8 @@ matching environment variable, for example in `.Renviron` (see
 [`usethis::edit_r_environ()`](https://usethis.r-lib.org/reference/edit.html))
 or in a CI workflow:
 
-    GSM_TESTDATA_TAG=data-8cde53949d4d
-    GSM_TESTDATA_SNAPSHOT=path/to/data-8cde53949d4d
+    GSM_TESTDATA_TAG=data-6379f460cf6c
+    GSM_TESTDATA_SNAPSHOT=path/to/data-6379f460cf6c
 
 [gsm.core](https://gilead-public.github.io/gsm.core) reads both
 variables when it loads. Each function’s default argument reads its
@@ -238,7 +238,7 @@ e.g. after changing it with
 
 ``` r
 
-Sys.setenv(GSM_TESTDATA_TAG = "data-8cde53949d4d")
+Sys.setenv(GSM_TESTDATA_TAG = "data-6379f460cf6c")
 use_testdata_tag()
 ```
 

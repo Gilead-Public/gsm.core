@@ -12,7 +12,7 @@ Find a local build for a release tag
 
 - tag:
 
-  `character(1)` Release tag, e.g. `"data-8cde53949d4d"`.
+  `character(1)` Release tag, e.g. `"data-6379f460cf6c"`.
 
 ## Value
 
