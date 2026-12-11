@@ -2,6 +2,10 @@
 
 ## gsm.core (development version)
 
+- New test data object `reportingActionLog`: a synthetic ActionLog of
+  review actions on flagged site KRIs, served from the same gsm.datasim
+  test data release as `reportingResults`, so the two always match.
+  Releases built before it was added return `NULL` with a warning.
 - New
   [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/dev/reference/Analyze_PercentileRank.md)
   scores each group by its percentile rank within the study,
