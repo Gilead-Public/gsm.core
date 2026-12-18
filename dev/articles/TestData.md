@@ -42,39 +42,39 @@ head(gsm.core::reportingResults)
 #> 5 AA-AA-000-0000       Site  0X1437 Analysis_kri0001   2025-04-01
 #> 6 AA-AA-000-0000       Site  0X1496 Analysis_kri0001   2025-04-01
 #>   SnapshotDate_Previous Numerator Denominator     Metric      Score Flag
-#> 1                  <NA>         4          54 0.07407407 -0.1894913    0
-#> 2                  <NA>         2          32 0.06250000 -0.3068615    0
-#> 3            2025-03-01        45         545 0.08256881 -0.1143639    0
-#> 4            2025-03-01        29         414 0.07004831 -0.7260913    0
-#> 5            2025-03-01        54         605 0.08925620  0.2839646    0
+#> 1                  <NA>         4          54 0.07407407 -0.1970991    0
+#> 2                  <NA>         2          32 0.06250000 -0.3125645    0
+#> 3            2025-03-01        45         541 0.08317930 -0.1036049    0
+#> 4            2025-03-01        29         410 0.07073171 -0.7093538    0
+#> 5            2025-03-01        55         600 0.09166667  0.4016024    0
 #> 6                  <NA>         1          28 0.03571429         NA   NA
 #>   Numerator_Previous Denominator_Previous Metric_Previous Score_Previous
 #> 1                 NA                   NA              NA             NA
 #> 2                 NA                   NA              NA             NA
-#> 3                 28                  256       0.1093750     -0.7187040
-#> 4                 26                  193       0.1347150      0.2822671
-#> 5                 36                  299       0.1204013     -0.2858662
+#> 3                 28                  252       0.1111111     -0.7194682
+#> 4                 26                  189       0.1375661      0.3146323
+#> 5                 37                  294       0.1258503     -0.1255192
 #> 6                 NA                   NA              NA             NA
 #>   Flag_Previous Numerator_Change Denominator_Change Metric_Change Score_Change
 #> 1            NA               NA                 NA            NA           NA
 #> 2            NA               NA                 NA            NA           NA
-#> 3             0               17                289   -0.02680619    0.6043401
-#> 4             0                3                221   -0.06466672   -1.0083584
-#> 5             0               18                306   -0.03114514    0.5698308
+#> 3             0               17                289   -0.02793181    0.6158633
+#> 4             0                3                221   -0.06683443   -1.0239861
+#> 5             0               18                306   -0.03418367    0.5271217
 #> 6            NA               NA                 NA            NA           NA
 #>   Flag_Change Numerator_PercentChange Denominator_PercentChange
 #> 1          NA                      NA                        NA
 #> 2          NA                      NA                        NA
-#> 3           0                60.71429                  112.8906
-#> 4           0                11.53846                  114.5078
-#> 5           0                50.00000                  102.3411
+#> 3           0                60.71429                  114.6825
+#> 4           0                11.53846                  116.9312
+#> 5           0                48.64865                  104.0816
 #> 6          NA                      NA                        NA
 #>   Metric_PercentChange Score_PercentChange Flag_PercentChange
 #> 1                   NA                  NA                 NA
 #> 2                   NA                  NA                 NA
-#> 3            -24.50852           -84.08749                 NA
-#> 4            -48.00260          -357.23550                 NA
-#> 5            -25.86777          -199.33480                 NA
+#> 3            -25.13863            -85.5998                 NA
+#> 4            -48.58349           -325.4548                 NA
+#> 5            -27.16216           -419.9529                 NA
 #> 6                   NA                  NA                 NA
 ```
 
@@ -120,7 +120,7 @@ To see which release is in use:
 ``` r
 
 gsm_testdata()$key()
-#> [1] "sha256:747f6a47e9123bd8870c4e3be5360f08c7a7d1b6a25a62b17c59e15a44068776"
+#> [1] "sha256:c17253b47208192e4ee1dc134102da604c4dd648adac23e619b77a28513e4ddc"
 ```
 
 If no release fits your packages,

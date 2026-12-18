@@ -186,7 +186,7 @@ dfFlagged <- Flag(
   nAccrualThreshold = 30,
   strAccrualMetric = "Denominator"
 )
-#> ℹ 39 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X1907, 0X5157, 0X1496, 0X2164, 0X5236, 0X712, 0X6457, 0X2689, 0X4119, 0X3912, 0X6662, 0X7039, 0X5934, 0X1781, 0X7847, 0X775, 0X2483, 0X2353, 0X2137, 0X7589, 0X8581, 0X5156, 0X8279, 0X6634, 0X9034, 0X9817, 0X6717, 0X1799, 0X6329, 0X8676, 0X6353, 0X9152, 0X9942, 0X9289, 0X6725, 0X3849, 0X2373, 0X8746, 0X3606
+#> ℹ 39 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X1907, 0X5157, 0X1496, 0X2164, 0X5236, 0X712, 0X6457, 0X2689, 0X4119, 0X3912, 0X6662, 0X7039, 0X5934, 0X1781, 0X7847, 0X775, 0X2483, 0X2353, 0X2137, 0X5156, 0X7589, 0X8581, 0X8279, 0X6634, 0X9034, 0X9817, 0X6717, 0X1799, 0X6329, 0X8676, 0X6353, 0X9152, 0X9942, 0X9289, 0X6725, 0X3849, 0X2373, 0X8746, 0X3606
 #> These group(s) will not have KRI score and flag summarized.
 #> ℹ Sorted dfFlagged using custom Flag order: 2.Sorted dfFlagged using custom Flag order: -2.Sorted dfFlagged using custom Flag order: 1.Sorted dfFlagged using custom Flag order: -1.Sorted dfFlagged using custom Flag order: 0.
 ```

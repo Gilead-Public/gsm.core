@@ -421,8 +421,8 @@ dfAESexDist %>%
 
 | GroupID | GroupLevel | Source | Variable | Category | Count | Participants | Total | Percent |
 |:---|:---|:---|:---|:---|---:|---:|---:|---:|
-| 0X412 | Site | Denominator | sex | F | 487 | 9 | 658 | 0.74 |
-| 0X412 | Site | Denominator | sex | M | 171 | 5 | 658 | 0.26 |
+| 0X412 | Site | Denominator | sex | F | 481 | 9 | 650 | 0.74 |
+| 0X412 | Site | Denominator | sex | M | 169 | 5 | 650 | 0.26 |
 
 Here `Count` is the days on study contributed by each sex, `Total` is
 the site’s total days on study (the AE rate’s denominator), and

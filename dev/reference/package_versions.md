@@ -45,7 +45,7 @@ Other refresh:
 package_versions(c("gsm.core", "not.a.package"))
 #> $gsm.core
 #> $gsm.core$version
-#> [1] "1.4.0.9000"
+#> [1] "1.4.1"
 #> 
 #> $gsm.core$remote_sha
 #> [1] NA
