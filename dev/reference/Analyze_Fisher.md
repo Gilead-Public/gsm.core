@@ -57,8 +57,11 @@ level was set at a common choice.
 ## Examples
 
 ``` r
+# Fisher's exact test needs counts, so each Numerator must not exceed its
+# Denominator.
+dfInput <- subset(analyticsInput, Numerator <= Denominator)
 dfTransformed <- Transform_Rate(
-  analyticsInput[1:20, ]
+  dfInput[1:20, ]
 )
 dfAnalyzed <- Analyze_Fisher(dfTransformed)
 ```

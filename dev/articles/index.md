@@ -21,6 +21,13 @@
   ‘modules’, including metrics, reports and shiny apps that can be run
   using the standard gsm pipeline.
 
+- [Category Distributions with
+  Input_Rate_Dist()](https://gilead-public.github.io/gsm.core/dev/articles/InputRateDist.md):
+
+  How Input_Rate_Dist() breaks a metric’s numerator and denominator down
+  by category, how its output reconciles with Input_Rate(), and how to
+  add it to a metric workflow.
+
 - [Using the gsm Test
   Data](https://gilead-public.github.io/gsm.core/dev/articles/TestData.md):
 

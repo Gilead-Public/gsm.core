@@ -57,5 +57,5 @@ link.
 dfTransformed <- Transform_Rate(analyticsInput)
 
 dfBounds <- Analyze_Poisson_PredictBounds(dfTransformed, c(-5, 5))
-#> → nStep was not provided. Setting default step to 0.0266166100807329
+#> → nStep was not provided. Setting default step to 0.0211073533394836
 ```

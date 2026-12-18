@@ -2,6 +2,14 @@
 
 ## gsm.core (development version)
 
+- New article, “Category Distributions with Input_Rate_Dist()”, explains
+  what
+  [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
+  computes, how its output reconciles with
+  [`Input_Rate()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate.md),
+  and how to add it to a metric workflow to produce
+  `Analysis_Distributions`
+  ([\#224](https://github.com/Gilead-Public/gsm.core/issues/224)).
 - New article, “Using the gsm Test Data”, explains how to load the test
   data objects, choose their release and their environment variables,
   manage the cache, and skip code when the data isn’t available
