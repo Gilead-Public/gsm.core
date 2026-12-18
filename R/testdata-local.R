@@ -96,7 +96,11 @@ rebuild_local_testdata <- function() {
 .testdata_has_local_pkg <- function(installed) {
   any(vapply(
     installed,
-    function(p) !is.na(p$version %||% NA) && is.na(p$remote_sha %||% NA),
+    function(p) {
+      !is.na(p$version %||% NA) &&
+        is.na(p$remote_sha %||% NA) &&
+        is.na(p$repository %||% NA)
+    },
     logical(1)
   ))
 }

@@ -357,3 +357,10 @@ test_that("a build finished by another session first is kept (#219)", {
   expect_equal(readRDS(file.path(dir, "lSource.rds"))$x, "mine")
   expect_equal(list.files(dirname(dir)), "abc")
 })
+
+test_that(".testdata_has_local_pkg() doesn't treat repository installs as local (#232)", {
+  pkgs <- helper_pkg_state(a = c("1.0.0", "abc"), b = "1.0.0")
+  expect_true(.testdata_has_local_pkg(pkgs))
+  pkgs$b$repository <- "CRAN"
+  expect_false(.testdata_has_local_pkg(pkgs))
+})

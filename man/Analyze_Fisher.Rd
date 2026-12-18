@@ -47,8 +47,11 @@ choice.
 
 \examples{
 \dontshow{if (rlang::is_installed("broom") && testdata_is_available("analyticsInput")) withAutoprint(\{ # examplesIf}
+# Fisher's exact test needs counts, so each Numerator must not exceed its
+# Denominator.
+dfInput <- subset(analyticsInput, Numerator <= Denominator)
 dfTransformed <- Transform_Rate(
-  analyticsInput[1:20, ]
+  dfInput[1:20, ]
 )
 dfAnalyzed <- Analyze_Fisher(dfTransformed)
 \dontshow{\}) # examplesIf}

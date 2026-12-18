@@ -14,7 +14,8 @@ write_snapshot_json(dir, objects, key, packages = NULL, metadata = NULL)
 
 \item{key}{\code{character(1)} Version key.}
 
-\item{packages}{\code{list} Optional output of \code{\link[=package_versions]{package_versions()}}.}
+\item{packages}{\code{list} Optional output of \code{\link[=package_versions]{package_versions()}}. Each
+package's \code{repository} is recorded only if some package has one.}
 
 \item{metadata}{\code{list} Optional named list, stored as-is.}
 }

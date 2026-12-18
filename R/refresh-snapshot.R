@@ -193,7 +193,8 @@ fresh_fingerprint <- function(digests) {
 #' @param objects `character` or `list` Named; object name -> RDS file name
 #'   (relative to `dir`).
 #' @param key `character(1)` Version key.
-#' @param packages `list` Optional output of [package_versions()].
+#' @param packages `list` Optional output of [package_versions()]. Each
+#'   package's `repository` is recorded only if some package has one.
 #' @param metadata `list` Optional named list, stored as-is.
 #' @returns `list` The snapshot description, invisibly.
 #' @examples
@@ -232,12 +233,14 @@ write_snapshot_json <- function(
     objects = objects
   )
   if (length(packages)) {
+    na_null <- function(x) if (is.null(x) || is.na(x)) NULL else x
+    use_repo <- .fresh_any_repository(packages)
     info$packages <- lapply(packages, function(p) {
-      sha <- p$remote_sha
-      list(
-        version = p$version,
-        remote_sha = if (is.null(sha) || is.na(sha)) NULL else sha
-      )
+      entry <- list(version = p$version, remote_sha = na_null(p$remote_sha))
+      if (use_repo) {
+        entry$repository <- na_null(p$repository)
+      }
+      entry
     })
   }
   if (length(metadata)) {
@@ -316,16 +319,16 @@ write_snapshot_json <- function(
 #'
 #' `r lifecycle::badge("experimental")`
 #'
-#' Records the version and `RemoteSha` (set when installed from GitHub, e.g.
-#' with pak or remotes) of each package. Pass the result to
-#' `write_snapshot_json(packages = )` to record which package versions built a
-#' snapshot, or call it from a [keep_fresh()] checker and store the result in
-#' its `state` to decide whether the data needs checking again (e.g. skip a
-#' remote lookup until installed packages change).
+#' Records the version, `RemoteSha` (set when installed from GitHub, e.g.
+#' with pak or remotes), and `Repository` (e.g. `"CRAN"`) of each package. Pass
+#' the result to `write_snapshot_json(packages = )` to record which package
+#' versions built a snapshot, or call it from a [keep_fresh()] checker and store
+#' the result in its `state` to decide whether the data needs checking again
+#' (e.g. skip a remote lookup until installed packages change).
 #'
 #' @param packages `character` Package names.
-#' @returns `list` Named by package; each element has `version` and
-#'   `remote_sha` (both `NA` when unknown or not installed).
+#' @returns `list` Named by package; each element has `version`,
+#'   `remote_sha`, and `repository` (each `NA` when unknown or not installed).
 #' @examples
 #' package_versions(c("gsm.core", "not.a.package"))
 #' @family refresh
@@ -333,14 +336,22 @@ write_snapshot_json <- function(
 package_versions <- function(packages) {
   lapply(rlang::set_names(unique(packages)), function(pkg) {
     desc <- suppressWarnings(
-      utils::packageDescription(pkg, fields = c("Version", "RemoteSha"))
+      utils::packageDescription(
+        pkg,
+        fields = c("Version", "RemoteSha", "Repository")
+      )
     )
     if (!is.list(desc)) {
-      return(list(version = NA_character_, remote_sha = NA_character_))
+      return(list(
+        version = NA_character_,
+        remote_sha = NA_character_,
+        repository = NA_character_
+      ))
     }
     list(
       version = desc$Version %||% NA_character_,
-      remote_sha = desc$RemoteSha %||% NA_character_
+      remote_sha = desc$RemoteSha %||% NA_character_,
+      repository = desc$Repository %||% NA_character_
     )
   })
 }
@@ -351,12 +362,14 @@ package_versions <- function(packages) {
 #'
 #' The SHA-256 of one `"<package> <version> <remote_sha>"` line per package
 #' (a missing SHA as `NA`), sorted by name in C-locale order and joined with
-#' `"\n"`. gsm.datasim records it as each test data build's `inputs_hash`,
-#' and gsm.core uses it to find the build that matches the installed
-#' packages.
+#' `"\n"`. If any package has a `repository` (e.g. `"CRAN"`), every line gets
+#' a fourth `<repository>` column (a missing one as `NA`); otherwise lines
+#' keep three columns. gsm.datasim records it as each test data build's
+#' `inputs_hash`, and gsm.core uses it to find the build that matches the
+#' installed packages.
 #'
-#' @param packages `list` Named by package; each element has `version` and
-#'   `remote_sha`, as from [package_versions()].
+#' @param packages `list` Named by package; each element has `version`,
+#'   `remote_sha`, and optionally `repository`, as from [package_versions()].
 #' @returns `character(1)` A 64-character lowercase hex string.
 #' @examples
 #' fresh_inputs_hash(package_versions("gsm.core"))
@@ -364,15 +377,19 @@ package_versions <- function(packages) {
 #' @export
 fresh_inputs_hash <- function(packages) {
   pkgs <- names(packages)[order(names(packages), method = "radix")]
+  na_str <- function(x) if (is.null(x) || is.na(x)) "NA" else x
+  # Only hash repository when some package has one, so hashes of
+  # GitHub/local-only sets match those recorded before it was added (#232).
+  use_repo <- .fresh_any_repository(packages)
   lines <- vapply(
     pkgs,
     function(pkg) {
       p <- packages[[pkg]]
-      sha <- p$remote_sha
-      if (is.null(sha) || is.na(sha)) {
-        sha <- "NA"
+      line <- paste(pkg, p$version, na_str(p$remote_sha))
+      if (use_repo) {
+        line <- paste(line, na_str(p$repository))
       }
-      paste(pkg, p$version, sha)
+      line
     },
     character(1),
     USE.NAMES = FALSE
@@ -382,6 +399,19 @@ fresh_inputs_hash <- function(packages) {
     algo = "sha256",
     serialize = FALSE
   )
+}
+
+#' Does any package have a repository?
+#'
+#' @param packages `list` As from [package_versions()].
+#' @returns `logical(1)`
+#' @keywords internal
+.fresh_any_repository <- function(packages) {
+  any(vapply(
+    packages,
+    function(p) !is.na(p$repository %||% NA),
+    logical(1)
+  ))
 }
 
 #' Which installed packages are newer than recorded versions?

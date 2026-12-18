@@ -1,30 +1,47 @@
 # Helpers for test-testdata.R and tests that use the real test data.
 
-# Skip a test when gsm.datasim test data can't be loaded (e.g. offline with an
-# empty cache), or when only a fallback that may not match the installed
-# packages is available. The result is remembered for the rest of the run.
+# Skip a test when the gsm.datasim test data `objects` it needs can't be loaded
+# (e.g. offline with an empty cache), or when only a fallback that may not
+# match the installed packages is available. Results are remembered per object
+# for the rest of the run. By default, optional objects that older releases
+# lack (e.g. `reportingActionLog`) aren't required; tests that use them pass
+# them in `objects`.
 # Never runs a real builder (e.g. from the user's .Rprofile), which is slow:
 # the option is unset for the calling test, not just the first check. An
 # existing matching local build is still used.
-skip_if_no_testdata <- function(env = parent.frame()) {
+skip_if_no_testdata <- function(
+  objects = setdiff(testdata_object_names(), .testdata_optional),
+  env = parent.frame()
+) {
   withr::local_options(gsm.testdata_builder = NULL, .local_envir = env)
-  if (is.null(.testdata_available$ok)) {
+  if (is.null(.testdata_available$fallback)) {
     # A binding read before the tests may have already warned about a
     # fallback, and the handle would return it silently; recheck.
     if (!is.null(gsm$testdata_handle)) {
       gsm$testdata_handle$invalidate()
     }
-    .testdata_available$ok <- tryCatch(
-      testdata_is_available(),
-      gsm_testdata_fallback = function(w) FALSE
+    .testdata_available$fallback <- FALSE
+  }
+  for (name in setdiff(objects, names(.testdata_available$objects))) {
+    .testdata_available$objects[[name]] <- tryCatch(
+      testdata_is_available(name),
+      gsm_testdata_fallback = function(w) {
+        .testdata_available$fallback <- TRUE
+        FALSE
+      }
     )
   }
-  if (!.testdata_available$ok) {
+  if (
+    .testdata_available$fallback ||
+      !all(unlist(.testdata_available$objects[objects]))
+  ) {
     testthat::skip("Matching gsm.datasim test data is unavailable.")
   }
   invisible(TRUE)
 }
 .testdata_available <- new.env(parent = emptyenv())
+.testdata_available$objects <- list()
+.testdata_optional <- "reportingActionLog"
 
 # Fake gsm.datasim for testdata tests. Release assets live in
 # `<root>/<tag>/<file>`, the data-index in `<root>/index.json`.

@@ -7,7 +7,7 @@
 .testdata_object_entry(tag, object)
 }
 \arguments{
-\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-8cde53949d4d"}.}
+\item{tag}{\code{character(1)} Release tag, e.g. \code{"data-6379f460cf6c"}.}
 
 \item{object}{\code{character(1)} Object name.}
 }
