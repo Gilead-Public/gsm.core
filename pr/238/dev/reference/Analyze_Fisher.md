@@ -57,14 +57,11 @@ level was set at a common choice.
 ## Examples
 
 ``` r
+# Fisher's exact test needs counts, so each Numerator must not exceed its
+# Denominator.
+dfInput <- subset(analyticsInput, Numerator <= Denominator)
 dfTransformed <- Transform_Rate(
-  analyticsInput[1:20, ]
+  dfInput[1:20, ]
 )
-#> Warning: 3 values of [ GroupID ] with a [ Denominator ] value of 0 removed.
 dfAnalyzed <- Analyze_Fisher(dfTransformed)
-#> Error in mutate(., model = purrr::map(.data$GroupID, fisher_model)): ℹ In argument: `model = purrr::map(.data$GroupID, fisher_model)`.
-#> Caused by error in `purrr::map()`:
-#> ℹ In index: 2.
-#> Caused by error in `stats::fisher.test()`:
-#> ! all entries of 'x' must be nonnegative and finite
 ```

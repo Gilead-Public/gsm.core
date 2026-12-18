@@ -99,16 +99,13 @@ choice.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dfTransformed</span> <span class="op">&lt;-</span> <span class="fu"><a href="Transform_Rate.html">Transform_Rate</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">analyticsInput</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, <span class="op">]</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Fisher's exact test needs counts, so each Numerator must not exceed its</span></span></span>
+<span class="r-in"><span><span class="co"># Denominator.</span></span></span>
+<span class="r-in"><span><span class="va">dfInput</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">analyticsInput</span>, <span class="va">Numerator</span> <span class="op">&lt;=</span> <span class="va">Denominator</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dfTransformed</span> <span class="op">&lt;-</span> <span class="fu"><a href="Transform_Rate.html">Transform_Rate</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">dfInput</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>3 values of [ GroupID ] with a [ Denominator ] value of 0 removed.</span>
 <span class="r-in"><span><span class="va">dfAnalyzed</span> <span class="op">&lt;-</span> <span class="fu">Analyze_Fisher</span><span class="op">(</span><span class="va">dfTransformed</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in mutate(., model = purrr::map(.data$GroupID, fisher_model)):</span> <span style="color: #00BBBB;">ℹ</span> In argument: `model = purrr::map(.data$GroupID, fisher_model)`.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `purrr::map()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> In index: 2.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `stats::fisher.test()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> all entries of 'x' must be nonnegative and finite</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
