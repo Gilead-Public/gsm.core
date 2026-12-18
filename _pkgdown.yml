@@ -23,6 +23,7 @@ articles:
       - articles/DataAnalysis
       - articles/DataModel
       - articles/gsmExtensions
+      - articles/InputRateDist
       - articles/TestData
       - KRIMethod
 
