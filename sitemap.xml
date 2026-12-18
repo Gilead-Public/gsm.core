@@ -4,7 +4,9 @@
 <url><loc>https://gilead-public.github.io/gsm.core/LICENSE.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/articles/DataAnalysis.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/articles/DataModel.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/articles/InputRateDist.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/articles/KRIMethod.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/articles/TestData.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/articles/gsmExtensions.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/articles/index.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/authors.html</loc></url>
@@ -14,6 +16,7 @@
 <url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_Identity.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_NormalApprox.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_NormalApprox_PredictBounds.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_PercentileRank.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_Poisson.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/Analyze_Poisson_PredictBounds.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/CheckSpec.html</loc></url>
@@ -47,6 +50,7 @@
 <url><loc>https://gilead-public.github.io/gsm.core/reference/cli_fmt.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/cli_fmt_inform.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/construct_fetcher.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/reference/dot-fresh_any_repository.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/dot-fresh_cache_id.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/dot-fresh_move.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/dot-fresh_needs_check.html</loc></url>
@@ -112,6 +116,7 @@
 <url><loc>https://gilead-public.github.io/gsm.core/reference/pipe.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/read_snapshot.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/rebuild_local_testdata.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/reference/reportingActionLog.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/reportingBounds.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/reportingBounds_country.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/reportingBounds_study.html</loc></url>
@@ -133,5 +138,6 @@
 <url><loc>https://gilead-public.github.io/gsm.core/reference/use_testdata_cache_dir.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/use_testdata_snapshot.html</loc></url>
 <url><loc>https://gilead-public.github.io/gsm.core/reference/write_snapshot_json.html</loc></url>
+<url><loc>https://gilead-public.github.io/gsm.core/slides/intro-to-gsm.html</loc></url>
 </urlset>
 

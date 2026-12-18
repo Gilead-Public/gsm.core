@@ -13,6 +13,8 @@ Conduct statistical analysis based on input data
   **\[stable\]** : Fisher's Exact Test Analysis.
 - [`Analyze_Poisson()`](https://gilead-public.github.io/gsm.core/reference/Analyze_Poisson.md)
   **\[stable\]** : Poisson Analysis - Site Residuals.
+- [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/reference/Analyze_PercentileRank.md)
+  **\[stable\]** : Percentile Rank Analysis
 - [`Analyze_NormalApprox_PredictBounds()`](https://gilead-public.github.io/gsm.core/reference/Analyze_NormalApprox_PredictBounds.md)
   **\[stable\]** : Funnel Plot Analysis with Normal Approximation -
   Predicted Boundaries.
@@ -94,6 +96,8 @@ data used for examples and testing
   **\[stable\]** : reportingMetrics Dataset
 - [`reportingResults`](https://gilead-public.github.io/gsm.core/reference/reportingResults.md)
   **\[stable\]** : reportingResults Dataset
+- [`reportingActionLog`](https://gilead-public.github.io/gsm.core/reference/reportingActionLog.md)
+  **\[experimental\]** : reportingActionLog Dataset
 - [`reportingBounds_country`](https://gilead-public.github.io/gsm.core/reference/reportingBounds_country.md)
   **\[stable\]** : reportingBounds_country Dataset
 - [`reportingGroups_country`](https://gilead-public.github.io/gsm.core/reference/reportingGroups_country.md)

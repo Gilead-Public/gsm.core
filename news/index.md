@@ -1,5 +1,53 @@
 # Changelog
 
+## gsm.core v1.4.1
+
+This patch release adds
+[`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/reference/Analyze_PercentileRank.md)
+for the gsm.kri Enrollment KRI, a `reportingActionLog` test data object,
+and new articles on
+[`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/reference/Input_Rate_Dist.md)
+and the gsm test data.
+
+- New
+  [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/reference/Analyze_PercentileRank.md)
+  scores each group by its percentile rank within the study,
+  `100 * (n - r) / n`, with tied groups sharing the better rank. It is
+  used by the gsm.kri Enrollment KRI (`kri0021`) to flag the top 10% and
+  next 10% of sites
+  ([\#236](https://github.com/Gilead-Public/gsm.core/issues/236)).
+- New test data object `reportingActionLog`: a synthetic ActionLog of
+  review actions on flagged site KRIs, served from the same gsm.datasim
+  test data release as `reportingResults`, so the two always match.
+  Releases built before it was added return `NULL` with a warning.
+- [`package_versions()`](https://gilead-public.github.io/gsm.core/reference/package_versions.md)
+  now records each package’s `Repository` (e.g. `"CRAN"`).
+  [`fresh_inputs_hash()`](https://gilead-public.github.io/gsm.core/reference/fresh_inputs_hash.md)
+  and
+  [`write_snapshot_json()`](https://gilead-public.github.io/gsm.core/reference/write_snapshot_json.md)
+  include it when any package has one (hashes for GitHub-only or local
+  package sets are unchanged), and packages installed from a repository
+  are no longer treated as local when choosing test data
+  ([\#232](https://github.com/Gilead-Public/gsm.core/issues/232)).
+- New article, “Category Distributions with Input_Rate_Dist()”, explains
+  what
+  [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/reference/Input_Rate_Dist.md)
+  computes, how its output reconciles with
+  [`Input_Rate()`](https://gilead-public.github.io/gsm.core/reference/Input_Rate.md),
+  and how to add it to a metric workflow to produce
+  `Analysis_Distributions`
+  ([\#224](https://github.com/Gilead-Public/gsm.core/issues/224)).
+- New article, “Using the gsm Test Data”, explains how to load the test
+  data objects, choose their release and their environment variables,
+  manage the cache, and skip code when the data isn’t available
+  ([\#212](https://github.com/Gilead-Public/gsm.core/issues/212)).
+- The pkgdown site includes an “Intro to `gsm`” slide deck
+  ([\#128](https://github.com/Gilead-Public/gsm.core/issues/128)).
+- The
+  [`Analyze_Fisher()`](https://gilead-public.github.io/gsm.core/reference/Analyze_Fisher.md)
+  example drops rows where `Numerator` exceeds `Denominator`, so it runs
+  with the current test data.
+
 ## gsm.core v1.4.0
 
 This minor release serves gsm.core’s exported data objects from

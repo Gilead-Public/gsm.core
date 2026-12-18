@@ -29,5 +29,5 @@ testdata_object_names()
 #>  [9] "reportingGroups_country"  "reportingBounds_country" 
 #> [11] "reportingMetrics_country" "reportingResults_study"  
 #> [13] "reportingGroups_study"    "reportingBounds_study"   
-#> [15] "reportingMetrics_study"  
+#> [15] "reportingMetrics_study"   "reportingActionLog"      
 ```

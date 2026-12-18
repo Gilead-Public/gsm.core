@@ -297,6 +297,8 @@ Conduct statistical analysis based on input data
   **\[stable\]** : Fisher's Exact Test Analysis.
 - [`Analyze_Poisson()`](https://gilead-public.github.io/gsm.core/reference/Analyze_Poisson.md)
   **\[stable\]** : Poisson Analysis - Site Residuals.
+- [`Analyze_PercentileRank()`](https://gilead-public.github.io/gsm.core/reference/Analyze_PercentileRank.md)
+  **\[stable\]** : Percentile Rank Analysis
 - [`Analyze_NormalApprox_PredictBounds()`](https://gilead-public.github.io/gsm.core/reference/Analyze_NormalApprox_PredictBounds.md)
   **\[stable\]** : Funnel Plot Analysis with Normal Approximation -
   Predicted Boundaries.
@@ -378,6 +380,8 @@ data used for examples and testing
   **\[stable\]** : reportingMetrics Dataset
 - [`reportingResults`](https://gilead-public.github.io/gsm.core/reference/reportingResults.md)
   **\[stable\]** : reportingResults Dataset
+- [`reportingActionLog`](https://gilead-public.github.io/gsm.core/reference/reportingActionLog.md)
+  **\[experimental\]** : reportingActionLog Dataset
 - [`reportingBounds_country`](https://gilead-public.github.io/gsm.core/reference/reportingBounds_country.md)
   **\[stable\]** : reportingBounds_country Dataset
 - [`reportingGroups_country`](https://gilead-public.github.io/gsm.core/reference/reportingGroups_country.md)
@@ -456,6 +460,19 @@ gsm.datasim)
   This vignette describes how to extend {gsm.core} by creating new
   ‘modules’, including metrics, reports and shiny apps that can be run
   using the standard gsm pipeline.
+
+- [Category Distributions with
+  Input_Rate_Dist()](https://gilead-public.github.io/gsm.core/articles/InputRateDist.md):
+
+  How Input_Rate_Dist() breaks a metric’s numerator and denominator down
+  by category, how its output reconciles with Input_Rate(), and how to
+  add it to a metric workflow.
+
+- [Using the gsm Test
+  Data](https://gilead-public.github.io/gsm.core/articles/TestData.md):
+
+  How to load, pin, cache, and troubleshoot the example data that
+  {gsm.core} serves from {gsm.datasim} releases.
 
 - [KRI
   Method](https://gilead-public.github.io/gsm.core/articles/KRIMethod.md):

@@ -12,8 +12,8 @@ fresh_inputs_hash(packages)
 
 - packages:
 
-  `list` Named by package; each element has `version` and `remote_sha`,
-  as from
+  `list` Named by package; each element has `version`, `remote_sha`, and
+  optionally `repository`, as from
   [`package_versions()`](https://gilead-public.github.io/gsm.core/reference/package_versions.md).
 
 ## Value
@@ -24,9 +24,11 @@ fresh_inputs_hash(packages)
 
 The SHA-256 of one `"<package> <version> <remote_sha>"` line per package
 (a missing SHA as `NA`), sorted by name in C-locale order and joined
-with `"\n"`. gsm.datasim records it as each test data build's
-`inputs_hash`, and gsm.core uses it to find the build that matches the
-installed packages.
+with `"\n"`. If any package has a `repository` (e.g. `"CRAN"`), every
+line gets a fourth `<repository>` column (a missing one as `NA`);
+otherwise lines keep three columns. gsm.datasim records it as each test
+data build's `inputs_hash`, and gsm.core uses it to find the build that
+matches the installed packages.
 
 ## See also
 
@@ -41,5 +43,5 @@ Other refresh:
 
 ``` r
 fresh_inputs_hash(package_versions("gsm.core"))
-#> [1] "7c5b302412886ebd1fc0c3a6791a6de677b5dbb7e688401dcae3c1a8913231ab"
+#> [1] "2b2c520e18835a01bfde728e2099e04d7f168644dd9fa6dfa6608ce8393d5864"
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gsm.core</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -18,6 +18,10 @@
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-slides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Slides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-slides"><li><a class="dropdown-item" href="../slides/intro-to-gsm.html">Intro to {gsm}: Good Statistical Monitoring for Clinical Trials</a></li>
+  </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/Gilead-Public/gsm.core/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -33,6 +37,18 @@
       <small>Source: <a href="https://github.com/Gilead-Public/gsm.core/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.1" id="gsmcore-v141">gsm.core v1.4.1<a class="anchor" aria-label="anchor" href="#gsmcore-v141"></a></h2>
+<p>This patch release adds <code><a href="../reference/Analyze_PercentileRank.html">Analyze_PercentileRank()</a></code> for the gsm.kri Enrollment KRI, a <code>reportingActionLog</code> test data object, and new articles on <code><a href="../reference/Input_Rate_Dist.html">Input_Rate_Dist()</a></code> and the gsm test data.</p>
+<ul><li>New <code><a href="../reference/Analyze_PercentileRank.html">Analyze_PercentileRank()</a></code> scores each group by its percentile rank within the study, <code>100 * (n - r) / n</code>, with tied groups sharing the better rank. It is used by the gsm.kri Enrollment KRI (<code>kri0021</code>) to flag the top 10% and next 10% of sites (<a href="https://github.com/Gilead-Public/gsm.core/issues/236" class="external-link">#236</a>).</li>
+<li>New test data object <code>reportingActionLog</code>: a synthetic ActionLog of review actions on flagged site KRIs, served from the same gsm.datasim test data release as <code>reportingResults</code>, so the two always match. Releases built before it was added return <code>NULL</code> with a warning.</li>
+<li>
+<code><a href="../reference/package_versions.html">package_versions()</a></code> now records each package’s <code>Repository</code> (e.g. <code>"CRAN"</code>). <code><a href="../reference/fresh_inputs_hash.html">fresh_inputs_hash()</a></code> and <code><a href="../reference/write_snapshot_json.html">write_snapshot_json()</a></code> include it when any package has one (hashes for GitHub-only or local package sets are unchanged), and packages installed from a repository are no longer treated as local when choosing test data (<a href="https://github.com/Gilead-Public/gsm.core/issues/232" class="external-link">#232</a>).</li>
+<li>New article, “Category Distributions with Input_Rate_Dist()”, explains what <code><a href="../reference/Input_Rate_Dist.html">Input_Rate_Dist()</a></code> computes, how its output reconciles with <code><a href="../reference/Input_Rate.html">Input_Rate()</a></code>, and how to add it to a metric workflow to produce <code>Analysis_Distributions</code> (<a href="https://github.com/Gilead-Public/gsm.core/issues/224" class="external-link">#224</a>).</li>
+<li>New article, “Using the gsm Test Data”, explains how to load the test data objects, choose their release and their environment variables, manage the cache, and skip code when the data isn’t available (<a href="https://github.com/Gilead-Public/gsm.core/issues/212" class="external-link">#212</a>).</li>
+<li>The pkgdown site includes an “Intro to <code>gsm</code>” slide deck (<a href="https://github.com/Gilead-Public/gsm.core/issues/128" class="external-link">#128</a>).</li>
+<li>The <code><a href="../reference/Analyze_Fisher.html">Analyze_Fisher()</a></code> example drops rows where <code>Numerator</code> exceeds <code>Denominator</code>, so it runs with the current test data.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.0" id="gsmcore-v140">gsm.core v1.4.0<a class="anchor" aria-label="anchor" href="#gsmcore-v140"></a></h2>
 <p>This minor release serves gsm.core’s exported data objects from gsm.datasim test data releases instead of bundling them, and adds <code><a href="../reference/Input_Rate_Dist.html">Input_Rate_Dist()</a></code> for numerator/denominator category distributions.</p>
