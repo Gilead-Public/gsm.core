@@ -204,7 +204,7 @@ report. For html reports, this is typically a page on the pkgdown site
 (ending with “/{ModuleID}.html”), or a sample app deployed on <a href="https://shinyapps.io" class="external-link">shinyapps.io</a>.</li>
 </ul>
 <p>Additional <code>meta</code> header required fields for
-<code>{gsm.kri}</code> <strong>metrics</strong>:</p>
+<a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> <strong>metrics</strong>:</p>
 <ul>
 <li>
 <code>GroupLevel</code>: The level at which the metric is
@@ -352,7 +352,7 @@ under a table’s <code>required_cols</code>, <code>required</code> or
 <code>columns</code> field; those lists are checked for missing columns,
 but not column types. Column- and type-level checks for the nested GSM
 format can be run with <code><a href="../reference/CheckSpec.html">gsm.core::CheckSpec()</a></code>, or applied
-when ingesting raw data with <code>gsm.mapping::ApplySpec()</code>.</p>
+when ingesting raw data with <code><a href="https://gilead-public.github.io/gsm.mapping/reference/ApplySpec.html" class="external-link">gsm.mapping::ApplySpec()</a></code>.</p>
 </div>
 <div class="section level4">
 <h4 id="spec-examples-report-module">
@@ -495,7 +495,7 @@ as run with <code><a href="https://gilead-public.github.io/workr/reference/RunWo
 tables, as specified in the final <code>list</code> step of the
 workflow. The element names of this list
 (e.g. <code>Analysis_Summary</code>) are used by downstream reporting
-workflows, such as <code>gsm.reporting::BindResults()</code>, and should
+workflows, such as <code><a href="https://gilead-public.github.io/gsm.reporting/reference/BindResults.html" class="external-link">gsm.reporting::BindResults()</a></code>, and should
 not be changed.</p>
 <pre><code><span><span class="va">steps</span><span class="op">:</span></span>
 <span>  <span class="op">-</span> <span class="va">name</span><span class="op">:</span> <span class="fu">gsm.core</span><span class="fu">::</span><span class="va"><a href="../reference/ParseThreshold.html">ParseThreshold</a></span></span>
@@ -576,14 +576,14 @@ the following two functions</p>
 <span>    <span class="va">params</span><span class="op">:</span></span>
 <span>      <span class="va">df</span><span class="op">:</span> <span class="va">Reporting_Metrics</span></span>
 <span>      <span class="va">strQuery</span><span class="op">:</span> <span class="st">"SELECT * FROM df WHERE GroupLevel == 'Site'"</span></span>
-<span>  <span class="op">-</span> <span class="va">name</span><span class="op">:</span> <span class="fu">gsm.kri</span><span class="fu">::</span><span class="va">MakeCharts</span></span>
+<span>  <span class="op">-</span> <span class="va">name</span><span class="op">:</span> <span class="fu">gsm.kri</span><span class="fu">::</span><span class="va"><a href="https://gilead-public.github.io/gsm.kri/reference/MakeCharts.html" class="external-link">MakeCharts</a></span></span>
 <span>    <span class="va">output</span><span class="op">:</span> <span class="va">lCharts_Site</span></span>
 <span>    <span class="va">params</span><span class="op">:</span></span>
 <span>      <span class="va">dfResults</span><span class="op">:</span> <span class="va">Reporting_Results_Site</span></span>
 <span>      <span class="va">dfGroups</span><span class="op">:</span> <span class="va">Reporting_Groups</span></span>
 <span>      <span class="va">dfBounds</span><span class="op">:</span> <span class="va">Reporting_Bounds</span></span>
 <span>      <span class="va">dfMetrics</span><span class="op">:</span> <span class="va">Reporting_Metrics_Site</span></span>
-<span>  <span class="op">-</span> <span class="va">name</span><span class="op">:</span> <span class="fu">gsm.kri</span><span class="fu">::</span><span class="va">Report_KRI</span></span>
+<span>  <span class="op">-</span> <span class="va">name</span><span class="op">:</span> <span class="fu">gsm.kri</span><span class="fu">::</span><span class="va"><a href="https://gilead-public.github.io/gsm.kri/reference/Report_KRI.html" class="external-link">Report_KRI</a></span></span>
 <span>    <span class="va">output</span><span class="op">:</span> <span class="va">lReport</span> </span>
 <span>    <span class="va">params</span><span class="op">:</span></span>
 <span>      <span class="va">lCharts</span><span class="op">:</span> <span class="va">lCharts_Site</span></span>
@@ -601,11 +601,11 @@ the following two functions</p>
 <code>workflow</code> directory in the <code>inst</code> of the package
 that follows a standard structure. The standard gsm pipeline uses 4
 folders in which to store the yaml workflow files that map data
-(<code>1_mappings</code>, in <code>{gsm.mapping}</code>), perform
-analysis (<code>2_metrics</code>, e.g. in <code>{gsm.kri}</code>),
+(<code>1_mappings</code>, in <a href="https://github.com/Gilead-Public/gsm.mapping" class="external-link">gsm.mapping</a>), perform
+analysis (<code>2_metrics</code>, e.g. in <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a>),
 produce reporting data (<code>3_reporting</code>, in
-<code>{gsm.reporting}</code>), and generate the output of a module
-(<code>4_modules</code>, e.g. in <code>{gsm.kri}</code>). An extension
+<a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a>), and generate the output of a module
+(<code>4_modules</code>, e.g. in <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a>). An extension
 only needs to include the folders for the stages it provides. Each
 module output requires its own unique yaml in the <code>4_modules</code>
 folder, which will take inputs generated from the previous three
@@ -614,7 +614,7 @@ stages.</p>
 <h4 id="mappings">
 <code>/1_mappings</code><a class="anchor" aria-label="anchor" href="#mappings"></a>
 </h4>
-<p>The mappings folder in the <code>{gsm.mapping}</code> package
+<p>The mappings folder in the <a href="https://github.com/Gilead-Public/gsm.mapping" class="external-link">gsm.mapping</a> package
 contains all of the mappings from <code>Raw_*</code> data to
 <code>Mapped_*</code> data. Each file within this directory is to be
 named for the data table it is creating, minus the <code>Mapped_</code>
@@ -622,7 +622,7 @@ prefix (e.g. <code>AE.yaml</code> creates <code>Mapped_AE</code>). The
 yamls will contain the three required sections, which are discussed in
 detail in the <code>Module Configuration</code> section above. The yamls
 in this folder will be combined via
-<code>gsm.mapping::CombineSpecs()</code> to create a master spec that
+<code><a href="https://gilead-public.github.io/gsm.mapping/reference/CombineSpecs.html" class="external-link">gsm.mapping::CombineSpecs()</a></code> to create a master spec that
 defines all of the <code>Raw_*</code> tables and columns required by the
 mappings.</p>
 <p>Below are two examples of these mapping yaml files- the first which
@@ -691,7 +691,7 @@ steps:
 </h4>
 <p>The metrics directory contains all of the workflows that perform
 analysis steps, converting mapped data into metrics that are displayed
-in a report. In the case of <code>{gsm.kri}</code>, these metrics are
+in a report. In the case of <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a>, these metrics are
 the standard Key Risk Indicators, calculated at both the site- and
 country-level, whose analysis functions are discussed in the Data
 Analysis Step-by-Step article. Each yaml in this folder produces a list
@@ -735,7 +735,7 @@ with the data tables required, and steps to produce it, so that
 <code><a href="https://gilead-public.github.io/workr/reference/RunWorkflow.html" class="external-link">workr::RunWorkflow()</a></code> can take this workflow and produce the
 module output.</p>
 <p>Below is an example of the module yaml workflow for the KRI Site
-Report in <code>{gsm.kri}</code></p>
+Report in <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a></p>
 <pre><code>meta:
   Type: Report 
   ID: report_kri_site

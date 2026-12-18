@@ -94,53 +94,54 @@ data isn’t available.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu">gsm.core</span><span class="fu">::</span><span class="va"><a href="../reference/lSource.html">lSource</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "Raw_STUDY"           "Raw_SITE"            "Raw_SUBJ"           </span></span>
 <span><span class="co">#&gt;  [4] "Raw_ENROLL"          "Raw_VISIT"           "Raw_STUDCOMP"       </span></span>
-<span><span class="co">#&gt;  [7] "Raw_AE"              "Raw_IE"              "Raw_LB"             </span></span>
-<span><span class="co">#&gt; [10] "Raw_OverallResponse" "Raw_PD"              "Raw_Randomization"  </span></span>
-<span><span class="co">#&gt; [13] "Raw_SDRGCOMP"        "Raw_Consents"        "Raw_DATACHG"        </span></span>
-<span><span class="co">#&gt; [16] "Raw_DATAENT"         "Raw_Death"           "Raw_PK"             </span></span>
-<span><span class="co">#&gt; [19] "Raw_QUERY"           "Raw_VS"</span></span>
+<span><span class="co">#&gt;  [7] "Raw_AE"              "Raw_BURDEN"          "Raw_IE"             </span></span>
+<span><span class="co">#&gt; [10] "Raw_LB"              "Raw_OverallResponse" "Raw_PD"             </span></span>
+<span><span class="co">#&gt; [13] "Raw_Randomization"   "Raw_SDRGCOMP"        "Raw_SDRWORKLOAD"    </span></span>
+<span><span class="co">#&gt; [16] "Raw_Consents"        "Raw_PK"              "Raw_DATACHG"        </span></span>
+<span><span class="co">#&gt; [19] "Raw_DATAENT"         "Raw_Death"           "Raw_QUERY"          </span></span>
+<span><span class="co">#&gt; [22] "Raw_VS"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">gsm.core</span><span class="fu">::</span><span class="va"><a href="../reference/reportingResults.html">reportingResults</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt;          StudyID GroupLevel GroupID         MetricID SnapshotDate</span></span>
-<span><span class="co">#&gt; 1 AA-AA-000-0000       Site   0X031 Analysis_kri0001   2025-04-01</span></span>
-<span><span class="co">#&gt; 2 AA-AA-000-0000       Site   0X103 Analysis_kri0001   2025-04-01</span></span>
-<span><span class="co">#&gt; 3 AA-AA-000-0000       Site  0X1091 Analysis_kri0001   2025-04-01</span></span>
-<span><span class="co">#&gt; 4 AA-AA-000-0000       Site   0X126 Analysis_kri0001   2025-04-01</span></span>
-<span><span class="co">#&gt; 5 AA-AA-000-0000       Site  0X1284 Analysis_kri0001   2025-04-01</span></span>
-<span><span class="co">#&gt; 6 AA-AA-000-0000       Site  0X1347 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 1 AA-AA-000-0000       Site   0X100 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 2 AA-AA-000-0000       Site  0X1190 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 3 AA-AA-000-0000       Site  0X1284 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 4 AA-AA-000-0000       Site  0X1347 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 5 AA-AA-000-0000       Site  0X1437 Analysis_kri0001   2025-04-01</span></span>
+<span><span class="co">#&gt; 6 AA-AA-000-0000       Site  0X1496 Analysis_kri0001   2025-04-01</span></span>
 <span><span class="co">#&gt;   SnapshotDate_Previous Numerator Denominator     Metric      Score Flag</span></span>
-<span><span class="co">#&gt; 1                    NA         6          50 0.12000000  0.5466633    0</span></span>
-<span><span class="co">#&gt; 2                    NA         4          10 0.40000000         NA   NA</span></span>
-<span><span class="co">#&gt; 3                    NA         2          67 0.02985075 -0.8529673    0</span></span>
-<span><span class="co">#&gt; 4                    NA         8         176 0.04545455 -0.9656438    0</span></span>
-<span><span class="co">#&gt; 5                    NA        22         324 0.06790123 -0.4966472    0</span></span>
-<span><span class="co">#&gt; 6                    NA        35         343 0.10204082  0.7620878    0</span></span>
+<span><span class="co">#&gt; 1                  &lt;NA&gt;         4          54 0.07407407 -0.1894913    0</span></span>
+<span><span class="co">#&gt; 2                  &lt;NA&gt;         2          32 0.06250000 -0.3068615    0</span></span>
+<span><span class="co">#&gt; 3            2025-03-01        45         545 0.08256881 -0.1143639    0</span></span>
+<span><span class="co">#&gt; 4            2025-03-01        29         414 0.07004831 -0.7260913    0</span></span>
+<span><span class="co">#&gt; 5            2025-03-01        54         605 0.08925620  0.2839646    0</span></span>
+<span><span class="co">#&gt; 6                  &lt;NA&gt;         1          28 0.03571429         NA   NA</span></span>
 <span><span class="co">#&gt;   Numerator_Previous Denominator_Previous Metric_Previous Score_Previous</span></span>
 <span><span class="co">#&gt; 1                 NA                   NA              NA             NA</span></span>
 <span><span class="co">#&gt; 2                 NA                   NA              NA             NA</span></span>
-<span><span class="co">#&gt; 3                 NA                   NA              NA             NA</span></span>
-<span><span class="co">#&gt; 4                 NA                   NA              NA             NA</span></span>
-<span><span class="co">#&gt; 5                 NA                   NA              NA             NA</span></span>
+<span><span class="co">#&gt; 3                 28                  256       0.1093750     -0.7187040</span></span>
+<span><span class="co">#&gt; 4                 26                  193       0.1347150      0.2822671</span></span>
+<span><span class="co">#&gt; 5                 36                  299       0.1204013     -0.2858662</span></span>
 <span><span class="co">#&gt; 6                 NA                   NA              NA             NA</span></span>
 <span><span class="co">#&gt;   Flag_Previous Numerator_Change Denominator_Change Metric_Change Score_Change</span></span>
 <span><span class="co">#&gt; 1            NA               NA                 NA            NA           NA</span></span>
 <span><span class="co">#&gt; 2            NA               NA                 NA            NA           NA</span></span>
-<span><span class="co">#&gt; 3            NA               NA                 NA            NA           NA</span></span>
-<span><span class="co">#&gt; 4            NA               NA                 NA            NA           NA</span></span>
-<span><span class="co">#&gt; 5            NA               NA                 NA            NA           NA</span></span>
+<span><span class="co">#&gt; 3             0               17                289   -0.02680619    0.6043401</span></span>
+<span><span class="co">#&gt; 4             0                3                221   -0.06466672   -1.0083584</span></span>
+<span><span class="co">#&gt; 5             0               18                306   -0.03114514    0.5698308</span></span>
 <span><span class="co">#&gt; 6            NA               NA                 NA            NA           NA</span></span>
 <span><span class="co">#&gt;   Flag_Change Numerator_PercentChange Denominator_PercentChange</span></span>
 <span><span class="co">#&gt; 1          NA                      NA                        NA</span></span>
 <span><span class="co">#&gt; 2          NA                      NA                        NA</span></span>
-<span><span class="co">#&gt; 3          NA                      NA                        NA</span></span>
-<span><span class="co">#&gt; 4          NA                      NA                        NA</span></span>
-<span><span class="co">#&gt; 5          NA                      NA                        NA</span></span>
+<span><span class="co">#&gt; 3           0                60.71429                  112.8906</span></span>
+<span><span class="co">#&gt; 4           0                11.53846                  114.5078</span></span>
+<span><span class="co">#&gt; 5           0                50.00000                  102.3411</span></span>
 <span><span class="co">#&gt; 6          NA                      NA                        NA</span></span>
 <span><span class="co">#&gt;   Metric_PercentChange Score_PercentChange Flag_PercentChange</span></span>
 <span><span class="co">#&gt; 1                   NA                  NA                 NA</span></span>
 <span><span class="co">#&gt; 2                   NA                  NA                 NA</span></span>
-<span><span class="co">#&gt; 3                   NA                  NA                 NA</span></span>
-<span><span class="co">#&gt; 4                   NA                  NA                 NA</span></span>
-<span><span class="co">#&gt; 5                   NA                  NA                 NA</span></span>
+<span><span class="co">#&gt; 3            -24.50852           -84.08749                 NA</span></span>
+<span><span class="co">#&gt; 4            -48.00260          -357.23550                 NA</span></span>
+<span><span class="co">#&gt; 5            -25.86777          -199.33480                 NA</span></span>
 <span><span class="co">#&gt; 6                   NA                  NA                 NA</span></span></code></pre></div>
 <p><code><a href="../reference/testdata_object_names.html">testdata_object_names()</a></code> lists every object served this
 way:</p>
@@ -173,7 +174,7 @@ of <code><a href="../reference/lSource.html">?lSource</a></code> for the full ru
 <p>To see which release is in use:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gsm_testdata.html">gsm_testdata</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">key</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "sha256:93c32c4a8ce36eb1f7cdf955a035685ffef50c67b4f2f505f72380fee3bd78d4"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "sha256:747f6a47e9123bd8870c4e3be5360f08c7a7d1b6a25a62b17c59e15a44068776"</span></span></code></pre></div>
 <p>If no release fits your packages, <a href="https://gilead-public.github.io/gsm.core">gsm.core</a> warns and
 keeps using the release it used last. The warning names the package that
 ruled out every release; updating that package (or the other gsm
@@ -327,7 +328,7 @@ then uses the closest published release, which may not reflect your
 changes.</p>
 <p>To use data built from your local code instead, set the
 <code>gsm.testdata_builder</code> option. The easiest way is to run
-<code>gsm.datasim::use_gsm_datasim()</code> once, which adds this to
+<code><a href="https://gilead-public.github.io/gsm.datasim/reference/use_gsm_datasim.html" class="external-link">gsm.datasim::use_gsm_datasim()</a></code> once, which adds this to
 your <code>.Rprofile</code>:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>gsm.testdata_builder <span class="op">=</span> <span class="st">"gsm.datasim::build_testdata_bundle"</span><span class="op">)</span></span></code></pre></div>

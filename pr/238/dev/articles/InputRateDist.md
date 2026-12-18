@@ -27,9 +27,6 @@ This article covers:
 - how to add it to a metric workflow to produce
   `Analysis_Distributions`.
 
-[`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
-is experimental, so its arguments and output may change.
-
 ## Relationship to `Input_Rate()`
 
 [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
@@ -294,8 +291,8 @@ dfAEDist %>%
 
 | GroupID | GroupLevel | Source    | Variable | Category | Count | Participants | Total | Percent |
 |:--------|:-----------|:----------|:---------|:---------|------:|-------------:|------:|--------:|
-| 0X2516  | Site       | Numerator | aeser    | N        |    72 |           21 |    85 |   0.847 |
-| 0X2516  | Site       | Numerator | aeser    | Y        |    13 |           10 |    85 |   0.153 |
+| 0X412   | Site       | Numerator | aeser    | N        |    83 |           14 |    97 |   0.856 |
+| 0X412   | Site       | Numerator | aeser    | Y        |    14 |            9 |    97 |   0.144 |
 
 Each AE has exactly one `aeser` value, so the `Count`s add up to
 `Total`, the site’s number of AEs. `Participants` is the number of
@@ -317,17 +314,17 @@ dfDiscontinued <- dfDosed %>% filter(drv_drg_completion == "N")
 dfDiscontinued %>%
   count(drv_premature_discontinuation_reason, sort = TRUE) %>%
   head(10)
-#>        drv_premature_discontinuation_reason  n
-#> 1                                      <NA> 76
-#> 2                        Protocol Deviation 22
-#> 3                     Withdrawal by Subject 16
-#> 4                        Physician Decision 14
-#> 5                         Lost to Follow-up 13
-#> 6                       Progressive Disease 13
-#> 7                          Lack of Efficacy 12
-#> 8                             Adverse Event 11
-#> 9   Progressive Disease, Physician Decision  2
-#> 10 Withdrawal by Subject, Lost to Follow-up  2
+#>      drv_premature_discontinuation_reason  n
+#> 1                                    <NA> 65
+#> 2                       Lost to Follow-up 20
+#> 3                        Lack of Efficacy 18
+#> 4                           Adverse Event 17
+#> 5                   Withdrawal by Subject 13
+#> 6                     Progressive Disease 12
+#> 7                      Protocol Deviation 12
+#> 8                      Physician Decision  8
+#> 9  Lost to Follow-up, Progressive Disease  2
+#> 10     Progressive Disease, Adverse Event  2
 ```
 
 Split the reasons on `","` with `strCatDelim`, and break the denominator
@@ -369,18 +366,18 @@ dfDiscDist %>%
 
 | GroupID | GroupLevel | Source | Variable | Category | Count | Participants | Total | Percent |
 |:---|:---|:---|:---|:---|---:|---:|---:|---:|
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Adverse Event | 0 | 0 | 4 | 0.000 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Lack of Efficacy | 0 | 0 | 4 | 0.000 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Lost to Follow-up | 0 | 0 | 4 | 0.000 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Physician Decision | 2 | 2 | 4 | 0.500 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Progressive Disease | 2 | 2 | 4 | 0.500 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Protocol Deviation | 0 | 0 | 4 | 0.000 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Withdrawal by Subject | 0 | 0 | 4 | 0.000 |
-| 0X1347 | Site | Numerator | drv_premature_discontinuation_reason | Not recorded | 1 | 1 | 4 | 0.250 |
-| 0X1347 | Site | Denominator | drv_drg_completion | N | 4 | 4 | 7 | 0.571 |
-| 0X1347 | Site | Denominator | drv_drg_completion | Potential No | 1 | 1 | 7 | 0.143 |
-| 0X1347 | Site | Denominator | drv_drg_completion | Y | 1 | 1 | 7 | 0.143 |
-| 0X1347 | Site | Denominator | drv_drg_completion | Not recorded | 1 | 1 | 7 | 0.143 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Adverse Event | 0 | 0 | 3 | 0.000 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Lack of Efficacy | 0 | 0 | 3 | 0.000 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Lost to Follow-up | 2 | 2 | 3 | 0.667 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Physician Decision | 1 | 1 | 3 | 0.333 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Progressive Disease | 0 | 0 | 3 | 0.000 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Protocol Deviation | 1 | 1 | 3 | 0.333 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Withdrawal by Subject | 1 | 1 | 3 | 0.333 |
+| 0X2477 | Site | Numerator | drv_premature_discontinuation_reason | Not recorded | 0 | 0 | 3 | 0.000 |
+| 0X2477 | Site | Denominator | drv_drg_completion | N | 3 | 3 | 7 | 0.429 |
+| 0X2477 | Site | Denominator | drv_drg_completion | Potential No | 2 | 2 | 7 | 0.286 |
+| 0X2477 | Site | Denominator | drv_drg_completion | Y | 0 | 0 | 7 | 0.000 |
+| 0X2477 | Site | Denominator | drv_drg_completion | Not recorded | 2 | 2 | 7 | 0.286 |
 
 A participant whose reason is, say,
 `"Lost to Follow-up, Progressive Disease"` is counted once under
@@ -418,8 +415,8 @@ dfAESexDist %>%
 
 | GroupID | GroupLevel | Source | Variable | Category | Count | Participants | Total | Percent |
 |:---|:---|:---|:---|:---|---:|---:|---:|---:|
-| 0X2516 | Site | Denominator | sex | F | 406 | 11 | 776 | 0.523 |
-| 0X2516 | Site | Denominator | sex | M | 370 | 10 | 776 | 0.477 |
+| 0X412 | Site | Denominator | sex | F | 487 | 9 | 658 | 0.74 |
+| 0X412 | Site | Denominator | sex | M | 171 | 5 | 658 | 0.26 |
 
 Here `Count` is the days on study contributed by each sex, `Total` is
 the site’s total days on study (the AE rate’s denominator), and
@@ -446,8 +443,8 @@ dfDiscDist %>%
 
 | Source      | Variable                             | Count | Participants |
 |:------------|:-------------------------------------|------:|-------------:|
-| Denominator | drv_drg_completion                   |   276 |          276 |
-| Numerator   | drv_premature_discontinuation_reason |    76 |           76 |
+| Denominator | drv_drg_completion                   |   288 |          288 |
+| Numerator   | drv_premature_discontinuation_reason |    65 |           65 |
 
 Every site also gets a row for every category seen anywhere in the study
 for that variable, even when the site has none, so each site has the
@@ -479,7 +476,7 @@ dfDiscDist %>%
 
 | Rows | ZeroFilledRows |
 |-----:|---------------:|
-| 1704 |           1196 |
+| 1704 |           1194 |
 
 This lets the dashboard show the same categories for every site. Sites
 with no AEs at all have `Total = 0` and `Percent = NA`:
@@ -494,10 +491,10 @@ dfAEDist %>%
 
 | GroupID | GroupLevel | Source    | Variable | Category | Count | Participants | Total | Percent |
 |:--------|:-----------|:----------|:---------|:---------|------:|-------------:|------:|--------:|
-| 0X3508  | Site       | Numerator | aeser    | N        |     0 |            0 |     0 |      NA |
-| 0X3508  | Site       | Numerator | aeser    | Y        |     0 |            0 |     0 |      NA |
-| 0X6149  | Site       | Numerator | aeser    | N        |     0 |            0 |     0 |      NA |
-| 0X6149  | Site       | Numerator | aeser    | Y        |     0 |            0 |     0 |      NA |
+| 0X1907  | Site       | Numerator | aeser    | N        |     0 |            0 |     0 |      NA |
+| 0X1907  | Site       | Numerator | aeser    | Y        |     0 |            0 |     0 |      NA |
+| 0X2689  | Site       | Numerator | aeser    | N        |     0 |            0 |     0 |      NA |
+| 0X2689  | Site       | Numerator | aeser    | Y        |     0 |            0 |     0 |      NA |
 
 ## Reconciliation
 
@@ -546,7 +543,7 @@ dfInputTotals %>%
 
 | Sites | NumeratorMatches | DenominatorMatches |
 |------:|:-----------------|:-------------------|
-|   150 | TRUE             | TRUE               |
+|   148 | TRUE             | TRUE               |
 
 **Σ `Count` = `Total` for single-value variables.** When each record has
 exactly one category (including `"Not recorded"`), the `Count`s within
@@ -590,7 +587,7 @@ dfDiscDist %>%
 | Source | Variable | SitesEqual | SitesOver | SitesUnder |
 |:---|:---|---:|---:|---:|
 | Denominator | drv_drg_completion | 142 | 0 | 0 |
-| Numerator | drv_premature_discontinuation_reason | 129 | 13 | 0 |
+| Numerator | drv_premature_discontinuation_reason | 122 | 20 | 0 |
 
 With the `"Count"` method, the sum is never less than `Total`, because
 every record is in at least one category. And because a record counts at
@@ -705,8 +702,10 @@ all.equal(lAnalysis$Analysis_Distributions, dfDiscDist)
 
 In the reporting stage, the
 [`Distributions.yaml`](https://github.com/Gilead-Public/gsm.reporting/blob/dev/inst/workflow/3_reporting/Distributions.yaml)
-workflow in `{gsm.reporting}` stacks the `Analysis_Distributions` of
-every metric into one `Reporting_Distributions` table:
+workflow in
+[gsm.reporting](https://gilead-public.github.io/gsm.reporting/) stacks
+the `Analysis_Distributions` of every metric into one
+`Reporting_Distributions` table:
 
 ``` yaml
 steps:
@@ -720,24 +719,7 @@ steps:
       dSnapshotDate: dSnapshotDate
 ```
 
-`gsm.reporting::BindResults()` adds `MetricID`, `SnapshotDate` and
-`StudyID` columns to the `Analysis_Distributions` rows. Metrics without
-`Analysis_Distributions` are skipped, so distributions can be added to
-metrics one at a time.
-
-## Explore interactively
-
-The requirement for configurable metric distributions
-([gsm.roadmap#617](https://github.com/Gilead-BioStats/gsm.roadmap/issues/617))
-has two companion pages, available to gsm.roadmap collaborators:
-
-- The [visual
-  walkthrough](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-walkthrough.html),
-  which the diagrams in this article are adapted from.
-- An [interactive webR
-  demo](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-webr-demo.html)
-  that runs
-  [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md)
-  in the browser on any dataset in the mapped data layer built from
-  `lSource`, with presets for every gsm.kri metric and a reconciliation
-  tab.
+[`gsm.reporting::BindResults()`](https://gilead-public.github.io/gsm.reporting/reference/BindResults.html)
+adds `MetricID`, `SnapshotDate` and `StudyID` columns to the
+`Analysis_Distributions` rows. Metrics without `Analysis_Distributions`
+are skipped, so distributions can be added to metrics one at a time.

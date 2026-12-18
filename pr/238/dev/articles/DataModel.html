@@ -103,8 +103,8 @@ pipelines that support many types of raw study data. As shown below, raw
 clinical data is transformed into mapped data, which is then analyzed to
 calculate desired metrics. The analysis data is then combined and
 formatted for reporting with additional data, including CTMS data
-(mapped via <code>{gsm.mapping}</code>) and metric workflow metadata
-(from the <code>{gsm.kri}</code> metric workflow YAML files), which
+(mapped via <a href="https://github.com/Gilead-Public/gsm.mapping" class="external-link">gsm.mapping</a>) and metric workflow metadata
+(from the <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> metric workflow YAML files), which
 provides relevant metadata for reports.</p>
 <p><img src="data_model_simple.png" style="width:100.0%"></p>
 </div>
@@ -117,7 +117,7 @@ pipeline is typically sourced from clinical trial databases and is
 transformed into mapped data using simple transformations. Mapped data
 is then used as input for the analysis pipeline.</p>
 <p>There is not a single data standard for raw or mapped data in
-<code>{gsm.mapping}</code>. The only requirement is that the mapped data
+<a href="https://github.com/Gilead-Public/gsm.mapping" class="external-link">gsm.mapping</a>. The only requirement is that the mapped data
 is compatible with the analytics pipeline. Data Mapping transformations
 can be done using multiple methods including custom R scripts (e.g.,
 with <code>dplyr</code>), SQL queries, or using <code>gsm.mapping</code>
@@ -129,10 +129,10 @@ Event Workflow Cookbook</a>.</p>
 <div class="section level2">
 <h2 id="analysis-data">Analysis Data<a class="anchor" aria-label="anchor" href="#analysis-data"></a>
 </h2>
-<p>In <code>{gsm.kri}</code> analysis data is used to capture key
+<p>In <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> analysis data is used to capture key
 metrics associated with the conduct of a clinical trial. A set of
 standard Key Risk Indicator (KRI) metrics is included in
-<code>{gsm.kri}</code> along with automated workflows that allow them to
+<a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> along with automated workflows that allow them to
 be run for all sites or countries in a study. Examples of KRIs include
 the rate of adverse events or amount of missing data at a site or across
 sites. Defining and deploying KRIs during study conduct allows study
@@ -224,10 +224,10 @@ Analysis article</a>.</p>
 <h2 id="reporting-data">Reporting Data<a class="anchor" aria-label="anchor" href="#reporting-data"></a>
 </h2>
 <p>A rigid Reporting Data framework is provided in
-<code>{gsm.reporting}</code> to allow for standardized reporting,
+<a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a> to allow for standardized reporting,
 visualization and meta-analysis that compare risk profiles across
 timepoints, and even across multiple studies. The Reporting Data sets
-used in <code>{gsm.reporting}</code> and <code>{gsm.kri}</code> are:</p>
+used in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a> and <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> are:</p>
 <ol style="list-style-type: decimal">
 <li>
 <code>Reporting_Results</code>: Summary data; Standardized subset of
@@ -250,7 +250,7 @@ summarized group CTMS data with site, study, and country level counts
 and metrics. Constructed by binding the mapped group data
 (<code>Mapped_STUDY</code>, <code>Mapped_SITE</code>,
 <code>Mapped_COUNTRY</code>) created with
-<code>gsm.mapping::MakeLongMeta()</code>.</li>
+<code><a href="https://gilead-public.github.io/gsm.mapping/reference/MakeLongMeta.html" class="external-link">gsm.mapping::MakeLongMeta()</a></code>.</li>
 <li>
 <code>Reporting_Metrics</code>: Metric metadata; Metric-specific
 metadata for use in charts and reporting. Created by passing a list of
@@ -262,7 +262,7 @@ R scripts or as YAML workflows. The <a href="https://gilead-public.github.io/gsm
 Workflow Cookbook</a> shows how to populate the Reporting Data tables
 using output from the Analysis Workflows and other study data sources.
 The <a href="https://gilead-public.github.io/gsm.reporting/articles/DataReporting.html" class="external-link">Step-by-Step
-Reporting Workflow</a> article in <code>{gsm.reporting}</code> provides
+Reporting Workflow</a> article in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a> provides
 more details on the Reporting Data model.</p>
 </div>
 <div class="section level2">
@@ -855,9 +855,9 @@ descending absolute <code>Metric</code>.</li>
 <ul>
 <li>Function(s) used to create table:
 <ul>
-<li><code>gsm.reporting::BindResults()</code></li>
-<li><code>gsm.reporting::CalculateChange()</code></li>
-<li><code>gsm.kri::FilterByLatestSnapshotDate()</code></li>
+<li><code><a href="https://gilead-public.github.io/gsm.reporting/reference/BindResults.html" class="external-link">gsm.reporting::BindResults()</a></code></li>
+<li><code><a href="https://gilead-public.github.io/gsm.reporting/reference/CalculateChange.html" class="external-link">gsm.reporting::CalculateChange()</a></code></li>
+<li><code><a href="https://gilead-public.github.io/gsm.kri/reference/FilterByLatestSnapshotDate.html" class="external-link">gsm.kri::FilterByLatestSnapshotDate()</a></code></li>
 </ul>
 </li>
 <li>Inputs: <code>lAnalyzed</code> (named list of <code>lAnalysis</code>
@@ -865,7 +865,7 @@ outputs), <code>strStudyID</code>, <code>dSnapshotDate</code>,
 <code>Reporting_Results_Longitudinal</code> (results from previous
 snapshots)</li>
 <li>Workflow used to create table: <code>3_reporting/Results.yaml</code>
-in <code>{gsm.reporting}</code>
+in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a>
 </li>
 <li>Usage: Summarize KRI at the group level for reporting.</li>
 <li>Structure:</li>
@@ -1002,11 +1002,11 @@ for <code>Numerator</code>, <code>Denominator</code>,
 <ul>
 <li>Function(s) used to create table:
 <ul>
-<li><code>gsm.reporting::MakeBounds()</code></li>
+<li><code><a href="https://gilead-public.github.io/gsm.reporting/reference/MakeBounds.html" class="external-link">gsm.reporting::MakeBounds()</a></code></li>
 <li>
 <code><a href="../reference/Analyze_NormalApprox_PredictBounds.html">gsm.core::Analyze_NormalApprox_PredictBounds()</a></code> or
 <code><a href="../reference/Analyze_Poisson_PredictBounds.html">gsm.core::Analyze_Poisson_PredictBounds()</a></code> (called within
-<code>gsm.reporting::MakeBounds()</code>, based on the metric’s
+<code><a href="https://gilead-public.github.io/gsm.reporting/reference/MakeBounds.html" class="external-link">gsm.reporting::MakeBounds()</a></code>, based on the metric’s
 <code>AnalysisType</code>; no bounds are created for
 <code>identity</code> metrics)</li>
 </ul>
@@ -1015,7 +1015,7 @@ for <code>Numerator</code>, <code>Denominator</code>,
 <code>Reporting_Metrics</code>
 </li>
 <li>Workflow used to create table: <code>3_reporting/Bounds.yaml</code>
-in <code>{gsm.reporting}</code>
+in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a>
 </li>
 <li>Usage: Calculates predicted percentages/rates and upper- and
 lower-bounds across the full range of sample sizes/total exposure values
@@ -1116,8 +1116,8 @@ are based on (0 gives the expected value)</td>
 <li>Function(s) used to create table:
 <ul>
 <li>
-<code>gsm.mapping::MakeLongMeta()</code> (called in the
-<code>{gsm.mapping}</code> <code>STUDY</code>, <code>SITE</code> and
+<code><a href="https://gilead-public.github.io/gsm.mapping/reference/MakeLongMeta.html" class="external-link">gsm.mapping::MakeLongMeta()</a></code> (called in the
+<a href="https://github.com/Gilead-Public/gsm.mapping" class="external-link">gsm.mapping</a> <code>STUDY</code>, <code>SITE</code> and
 <code>COUNTRY</code> mapping workflows)</li>
 <li><code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">dplyr::bind_rows()</a></code></li>
 </ul>
@@ -1126,7 +1126,7 @@ are based on (0 gives the expected value)</td>
 <code>Mapped_COUNTRY</code> (mapped CTMS study and site data and
 participant counts)</li>
 <li>Workflow used to create table: <code>3_reporting/Groups.yaml</code>
-in <code>{gsm.reporting}</code>
+in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a>
 </li>
 <li>Usage: Group-level metadata dictionary.</li>
 <li>Structure: Long data frame, with certain <code>Param</code> required
@@ -1276,14 +1276,14 @@ reporting. User may add other Param values as needed.</p>
 </h4>
 <ul>
 <li>Function used to create table:
-<code>gsm.reporting::MakeMetric()</code>
+<code><a href="https://gilead-public.github.io/gsm.reporting/reference/MakeMetric.html" class="external-link">gsm.reporting::MakeMetric()</a></code>
 </li>
 <li>Inputs: <code>lWorkflows</code> - list of metric workflows for the
 corresponding kri(s), e.g. made with
 <code><a href="https://gilead-public.github.io/workr/reference/MakeWorkflowList.html" class="external-link">workr::MakeWorkflowList()</a></code>. Each <code>meta</code> field
 becomes a column.</li>
 <li>Workflow used to create table: <code>3_reporting/Metrics.yaml</code>
-in <code>{gsm.reporting}</code>
+in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a>
 </li>
 <li>Usage: Metadata used for charts and tables</li>
 <li>Structure:</li>
@@ -1426,7 +1426,7 @@ define functions and parameters across multiple studies.</p>
 <p>The <code>lWorkflow</code> object is a named list of metadata, data
 specifications and steps defining how each assessment should be run. The
 default metric workflows can be imported from
-<code>workflow/2_metrics</code> in <code>{gsm.kri}</code> with
+<code>workflow/2_metrics</code> in <a href="https://github.com/Gilead-Public/gsm.kri" class="external-link">gsm.kri</a> with
 <code>workr::MakeWorkflowList(strPath = "workflow/2_metrics", strPackage = "gsm.kri")</code>.
 Each workflow contains the following sections:</p>
 <ul>

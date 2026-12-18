@@ -205,8 +205,9 @@ the [gsm.core](https://gilead-public.github.io/gsm.core) functions.
     [`Flag()`](https://gilead-public.github.io/gsm.core/dev/reference/Flag.md)
     (no minimum is applied by default in
     [gsm.core](https://gilead-public.github.io/gsm.core)); the
-    `{gsm.kri}` workflows typically use 30 days exposure for rate KRIs
-    or 3 patients for binary KRIs at the site level.
+    [gsm.kri](https://github.com/Gilead-Public/gsm.kri) workflows
+    typically use 30 days exposure for rate KRIs or 3 patients for
+    binary KRIs at the site level.
 
 #### Recommendation
 
@@ -329,14 +330,14 @@ dfFlagged <- Flag(
 )
 head(dfFlagged[, c("GroupID", "Prop", "Prop_Other", "Score", "Flag")])
 #> # A tibble: 6 × 5
-#>   GroupID  Prop Prop_Other     Score  Flag
-#>   <chr>   <dbl>      <dbl>     <dbl> <dbl>
-#> 1 0X6149  0          0.873 0.0000380     2
-#> 2 0X528   0.25       0.870 0.00826       2
-#> 3 0X6315  0.25       0.870 0.00826       2
-#> 4 0X1091  0.333      0.869 0.0480        1
-#> 5 0X4270  0.333      0.869 0.0480        1
-#> 6 0X5719  0.333      0.869 0.0480        1
+#>   GroupID  Prop Prop_Other   Score  Flag
+#>   <chr>   <dbl>      <dbl>   <dbl> <dbl>
+#> 1 0X3497  0.25       0.884 0.00609     2
+#> 2 0X7772  0.6        0.884 0.0229      1
+#> 3 0X4119  0.333      0.882 0.0393      1
+#> 4 0X5157  0.333      0.882 0.0393      1
+#> 5 0X5650  0.333      0.882 0.0393      1
+#> 6 0X9451  0.333      0.882 0.0393      1
 ```
 
 Note that the two-sided p-values do not indicate the direction of the

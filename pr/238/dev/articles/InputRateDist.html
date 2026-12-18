@@ -124,8 +124,6 @@ View.</p>
 <li>how to add it to a metric workflow to produce
 <code>Analysis_Distributions</code>.</li>
 </ul>
-<p><code><a href="../reference/Input_Rate_Dist.html">Input_Rate_Dist()</a></code> is experimental, so its arguments and
-output may change.</p>
 </div>
 <div class="section level2">
 <h2 id="relationship-to-input_rate">Relationship to <code>Input_Rate()</code><a class="anchor" aria-label="anchor" href="#relationship-to-input_rate"></a>
@@ -716,26 +714,26 @@ down by <code>aeser</code>:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">0X2516</td>
+<td align="left">0X412</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
 <td align="left">N</td>
-<td align="right">72</td>
-<td align="right">21</td>
-<td align="right">85</td>
-<td align="right">0.847</td>
+<td align="right">83</td>
+<td align="right">14</td>
+<td align="right">97</td>
+<td align="right">0.856</td>
 </tr>
 <tr class="even">
-<td align="left">0X2516</td>
+<td align="left">0X412</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
 <td align="left">Y</td>
-<td align="right">13</td>
-<td align="right">10</td>
-<td align="right">85</td>
-<td align="right">0.153</td>
+<td align="right">14</td>
+<td align="right">9</td>
+<td align="right">97</td>
+<td align="right">0.144</td>
 </tr>
 </tbody>
 </table>
@@ -760,17 +758,17 @@ comma-separated cell:</p>
 <span><span class="va">dfDiscontinued</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">drv_premature_discontinuation_reason</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;        drv_premature_discontinuation_reason  n</span></span>
-<span><span class="co">#&gt; 1                                      &lt;NA&gt; 76</span></span>
-<span><span class="co">#&gt; 2                        Protocol Deviation 22</span></span>
-<span><span class="co">#&gt; 3                     Withdrawal by Subject 16</span></span>
-<span><span class="co">#&gt; 4                        Physician Decision 14</span></span>
-<span><span class="co">#&gt; 5                         Lost to Follow-up 13</span></span>
-<span><span class="co">#&gt; 6                       Progressive Disease 13</span></span>
-<span><span class="co">#&gt; 7                          Lack of Efficacy 12</span></span>
-<span><span class="co">#&gt; 8                             Adverse Event 11</span></span>
-<span><span class="co">#&gt; 9   Progressive Disease, Physician Decision  2</span></span>
-<span><span class="co">#&gt; 10 Withdrawal by Subject, Lost to Follow-up  2</span></span></code></pre></div>
+<span><span class="co">#&gt;      drv_premature_discontinuation_reason  n</span></span>
+<span><span class="co">#&gt; 1                                    &lt;NA&gt; 65</span></span>
+<span><span class="co">#&gt; 2                       Lost to Follow-up 20</span></span>
+<span><span class="co">#&gt; 3                        Lack of Efficacy 18</span></span>
+<span><span class="co">#&gt; 4                           Adverse Event 17</span></span>
+<span><span class="co">#&gt; 5                   Withdrawal by Subject 13</span></span>
+<span><span class="co">#&gt; 6                     Progressive Disease 12</span></span>
+<span><span class="co">#&gt; 7                      Protocol Deviation 12</span></span>
+<span><span class="co">#&gt; 8                      Physician Decision  8</span></span>
+<span><span class="co">#&gt; 9  Lost to Follow-up, Progressive Disease  2</span></span>
+<span><span class="co">#&gt; 10     Progressive Disease, Adverse Event  2</span></span></code></pre></div>
 <p>Split the reasons on <code>","</code> with <code>strCatDelim</code>,
 and break the denominator down by the drug completion status
 <code>drv_drg_completion</code>:</p>
@@ -826,136 +824,136 @@ participants by the most:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Adverse Event</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">4</td>
+<td align="right">3</td>
 <td align="right">0.000</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Lack of Efficacy</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">4</td>
+<td align="right">3</td>
 <td align="right">0.000</td>
 </tr>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Lost to Follow-up</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">4</td>
-<td align="right">0.000</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">0.667</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Physician Decision</td>
-<td align="right">2</td>
-<td align="right">2</td>
-<td align="right">4</td>
-<td align="right">0.500</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td align="right">0.333</td>
 </tr>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Progressive Disease</td>
-<td align="right">2</td>
-<td align="right">2</td>
-<td align="right">4</td>
-<td align="right">0.500</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">0.000</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Protocol Deviation</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">4</td>
-<td align="right">0.000</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td align="right">0.333</td>
 </tr>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Withdrawal by Subject</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">4</td>
-<td align="right">0.000</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td align="right">0.333</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
 <td align="left">Not recorded</td>
-<td align="right">1</td>
-<td align="right">1</td>
-<td align="right">4</td>
-<td align="right">0.250</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">0.000</td>
 </tr>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">drv_drg_completion</td>
 <td align="left">N</td>
-<td align="right">4</td>
-<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">3</td>
 <td align="right">7</td>
-<td align="right">0.571</td>
+<td align="right">0.429</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">drv_drg_completion</td>
 <td align="left">Potential No</td>
-<td align="right">1</td>
-<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
 <td align="right">7</td>
-<td align="right">0.143</td>
+<td align="right">0.286</td>
 </tr>
 <tr class="odd">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">drv_drg_completion</td>
 <td align="left">Y</td>
-<td align="right">1</td>
-<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
 <td align="right">7</td>
-<td align="right">0.143</td>
+<td align="right">0.000</td>
 </tr>
 <tr class="even">
-<td align="left">0X1347</td>
+<td align="left">0X2477</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">drv_drg_completion</td>
 <td align="left">Not recorded</td>
-<td align="right">1</td>
-<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
 <td align="right">7</td>
-<td align="right">0.143</td>
+<td align="right">0.286</td>
 </tr>
 </tbody>
 </table>
@@ -1017,26 +1015,26 @@ the value column within the category. Add a denominator breakdown by
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">0X2516</td>
+<td align="left">0X412</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">sex</td>
 <td align="left">F</td>
-<td align="right">406</td>
-<td align="right">11</td>
-<td align="right">776</td>
-<td align="right">0.523</td>
+<td align="right">487</td>
+<td align="right">9</td>
+<td align="right">658</td>
+<td align="right">0.74</td>
 </tr>
 <tr class="even">
-<td align="left">0X2516</td>
+<td align="left">0X412</td>
 <td align="left">Site</td>
 <td align="left">Denominator</td>
 <td align="left">sex</td>
 <td align="left">M</td>
-<td align="right">370</td>
-<td align="right">10</td>
-<td align="right">776</td>
-<td align="right">0.477</td>
+<td align="right">171</td>
+<td align="right">5</td>
+<td align="right">658</td>
+<td align="right">0.26</td>
 </tr>
 </tbody>
 </table>
@@ -1078,14 +1076,14 @@ reported as <code>"Not recorded"</code>:</p>
 <tr class="odd">
 <td align="left">Denominator</td>
 <td align="left">drv_drg_completion</td>
-<td align="right">276</td>
-<td align="right">276</td>
+<td align="right">288</td>
+<td align="right">288</td>
 </tr>
 <tr class="even">
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
-<td align="right">76</td>
-<td align="right">76</td>
+<td align="right">65</td>
+<td align="right">65</td>
 </tr>
 </tbody>
 </table>
@@ -1131,7 +1129,7 @@ the same number of rows per variable:</p>
 </tr></thead>
 <tbody><tr class="odd">
 <td align="right">1704</td>
-<td align="right">1196</td>
+<td align="right">1194</td>
 </tr></tbody>
 </table>
 <p>This lets the dashboard show the same categories for every site.
@@ -1167,7 +1165,7 @@ Sites with no AEs at all have <code>Total = 0</code> and
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">0X3508</td>
+<td align="left">0X1907</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
@@ -1178,7 +1176,7 @@ Sites with no AEs at all have <code>Total = 0</code> and
 <td align="right">NA</td>
 </tr>
 <tr class="even">
-<td align="left">0X3508</td>
+<td align="left">0X1907</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
@@ -1189,7 +1187,7 @@ Sites with no AEs at all have <code>Total = 0</code> and
 <td align="right">NA</td>
 </tr>
 <tr class="odd">
-<td align="left">0X6149</td>
+<td align="left">0X2689</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
@@ -1200,7 +1198,7 @@ Sites with no AEs at all have <code>Total = 0</code> and
 <td align="right">NA</td>
 </tr>
 <tr class="even">
-<td align="left">0X6149</td>
+<td align="left">0X2689</td>
 <td align="left">Site</td>
 <td align="left">Numerator</td>
 <td align="left">aeser</td>
@@ -1259,7 +1257,7 @@ the same arguments, sum per site, and compare:</p>
 <th align="left">DenominatorMatches</th>
 </tr></thead>
 <tbody><tr class="odd">
-<td align="right">150</td>
+<td align="right">148</td>
 <td align="left">TRUE</td>
 <td align="left">TRUE</td>
 </tr></tbody>
@@ -1337,8 +1335,8 @@ so at the sites with a participant who gave more than one reason:</p>
 <tr class="even">
 <td align="left">Numerator</td>
 <td align="left">drv_premature_discontinuation_reason</td>
-<td align="right">129</td>
-<td align="right">13</td>
+<td align="right">122</td>
+<td align="right">20</td>
 <td align="right">0</td>
 </tr>
 </tbody>
@@ -1448,7 +1446,7 @@ example above:</p>
 <code>Reporting_Distributions</code><a class="anchor" aria-label="anchor" href="#from-analysis_distributions-to-reporting_distributions"></a>
 </h3>
 <p>In the reporting stage, the <a href="https://github.com/Gilead-Public/gsm.reporting/blob/dev/inst/workflow/3_reporting/Distributions.yaml" class="external-link"><code>Distributions.yaml</code></a>
-workflow in <code>{gsm.reporting}</code> stacks the
+workflow in <a href="https://gilead-public.github.io/gsm.reporting/" class="external-link">gsm.reporting</a> stacks the
 <code>Analysis_Distributions</code> of every metric into one
 <code>Reporting_Distributions</code> table:</p>
 <div class="sourceCode" id="cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">steps</span><span class="kw">:</span></span>
@@ -1460,27 +1458,12 @@ workflow in <code>{gsm.reporting}</code> stacks the
 <span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="at">      </span><span class="fu">strName</span><span class="kw">:</span><span class="at"> </span><span class="st">"Analysis_Distributions"</span></span>
 <span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="at">      </span><span class="fu">strStudyID</span><span class="kw">:</span><span class="at"> strStudyID</span></span>
 <span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="at">      </span><span class="fu">dSnapshotDate</span><span class="kw">:</span><span class="at"> dSnapshotDate</span></span></code></pre></div>
-<p><code>gsm.reporting::BindResults()</code> adds <code>MetricID</code>,
+<p><code><a href="https://gilead-public.github.io/gsm.reporting/reference/BindResults.html" class="external-link">gsm.reporting::BindResults()</a></code> adds <code>MetricID</code>,
 <code>SnapshotDate</code> and <code>StudyID</code> columns to the
 <code>Analysis_Distributions</code> rows. Metrics without
 <code>Analysis_Distributions</code> are skipped, so distributions can be
 added to metrics one at a time.</p>
 </div>
-</div>
-<div class="section level2">
-<h2 id="explore-interactively">Explore interactively<a class="anchor" aria-label="anchor" href="#explore-interactively"></a>
-</h2>
-<p>The requirement for configurable metric distributions (<a href="https://github.com/Gilead-BioStats/gsm.roadmap/issues/617" class="external-link">gsm.roadmap#617</a>)
-has two companion pages, available to gsm.roadmap collaborators:</p>
-<ul>
-<li>The <a href="https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-walkthrough.html" class="external-link">visual
-walkthrough</a>, which the diagrams in this article are adapted
-from.</li>
-<li>An <a href="https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-webr-demo.html" class="external-link">interactive
-webR demo</a> that runs <code><a href="../reference/Input_Rate_Dist.html">Input_Rate_Dist()</a></code> in the browser on
-any dataset in the mapped data layer built from <code>lSource</code>,
-with presets for every gsm.kri metric and a reconciliation tab.</li>
-</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

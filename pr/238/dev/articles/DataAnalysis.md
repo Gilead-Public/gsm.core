@@ -38,7 +38,8 @@ process data.
 We will use sample clinical data simulated with the
 [`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) package
 to reproduce, step by step, the Adverse Event (AE) KRI (`kri0001` in
-`{gsm.kri}`), which uses the normal approximation method.
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri)), which uses the
+normal approximation method.
 
 Additional statistical methods and supporting functions are explored in
 [Appendix 1](#appendix-1).
@@ -46,7 +47,7 @@ Additional statistical methods and supporting functions are explored in
 #### 1. Create `dfInput`
 
 Start by creating `dfInput` using sample rawplus data created with
-`{gsm.datasim}`. Note that
+[gsm.datasim](https://github.com/Gilead-Public/gsm.datasim). Note that
 [`Input_Rate()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate.md)
 requires three datasets: a subject-level dataset (`dfSubjects`) that
 assigns each subject to a group, a numerator dataset (`dfNumerator`;
@@ -113,7 +114,7 @@ course of treatment per site, i.e., a rate.
 ``` r
 
 dfTransformed <- Transform_Rate(dfInput)
-#> Warning: 4 values of [ GroupID ] with a [ Denominator ] value of 0
+#> Warning: 5 values of [ GroupID ] with a [ Denominator ] value of 0
 #> removed.
 ```
 
@@ -186,13 +187,14 @@ dfFlagged <- Flag(
   nAccrualThreshold = 30,
   strAccrualMetric = "Denominator"
 )
-#> ℹ 40 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X1798, 0X528, 0X3508, 0X659, 0X8499, 0X4609, 0X1589, 0X5697, 0X5395, 0X6604, 0X3553, 0X4358, 0X383, 0X9103, 0X3176, 0X5629, 0X328, 0X6152, 0X4707, 0X4059, 0X3843, 0X4400, 0X5501, 0X9371, 0X9730, 0X5553, 0X6868, 0X8713, 0X7688, 0X8565, 0X731, 0X6545, 0X9476, 0X5512, 0X6650, 0X103, 0X4889, 0X1934, 0X6366, 0X9794
+#> ℹ 39 Group(s) have insufficient sample size due to KRI denominator less than 30: 0X1907, 0X5157, 0X1496, 0X2164, 0X5236, 0X712, 0X6457, 0X2689, 0X4119, 0X3912, 0X6662, 0X7039, 0X5934, 0X1781, 0X7847, 0X775, 0X2483, 0X2353, 0X2137, 0X7589, 0X8581, 0X5156, 0X8279, 0X6634, 0X9034, 0X9817, 0X6717, 0X1799, 0X6329, 0X8676, 0X6353, 0X9152, 0X9942, 0X9289, 0X6725, 0X3849, 0X2373, 0X8746, 0X3606
 #> These group(s) will not have KRI score and flag summarized.
 #> ℹ Sorted dfFlagged using custom Flag order: 2.Sorted dfFlagged using custom Flag order: -2.Sorted dfFlagged using custom Flag order: 1.Sorted dfFlagged using custom Flag order: -1.Sorted dfFlagged using custom Flag order: 0.
 ```
 
 The thresholds above match the AE KRI workflow (`kri0001`) in
-`{gsm.kri}`. Note that they differ from the generic
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri). Note that they
+differ from the generic
 [`Flag()`](https://gilead-public.github.io/gsm.core/dev/reference/Flag.md)
 defaults of (-3, -2, 2, 3); the appropriate thresholds depend on the
 KRI. Groups whose `Denominator` (here, total days on study) is below
@@ -337,7 +339,9 @@ of the most commonly called upon functions.
 #### What Statistical Models Are Available For Each Assessment?
 
 - By default, all yaml workflow assessments specified in the
-  `inst/workflow/` directory of the `{gsm.kri}` package use the [normal
+  `inst/workflow/` directory of the
+  [gsm.kri](https://github.com/Gilead-Public/gsm.kri) package use the
+  [normal
   approximation](https://gilead-public.github.io/gsm.core/articles/KRIMethod.html#the-normal-approximation-method)
   method.
 - Optionally, other statistical methods include:

@@ -27,53 +27,54 @@ Use the objects like any other package data:
 names(gsm.core::lSource)
 #>  [1] "Raw_STUDY"           "Raw_SITE"            "Raw_SUBJ"           
 #>  [4] "Raw_ENROLL"          "Raw_VISIT"           "Raw_STUDCOMP"       
-#>  [7] "Raw_AE"              "Raw_IE"              "Raw_LB"             
-#> [10] "Raw_OverallResponse" "Raw_PD"              "Raw_Randomization"  
-#> [13] "Raw_SDRGCOMP"        "Raw_Consents"        "Raw_DATACHG"        
-#> [16] "Raw_DATAENT"         "Raw_Death"           "Raw_PK"             
-#> [19] "Raw_QUERY"           "Raw_VS"
+#>  [7] "Raw_AE"              "Raw_BURDEN"          "Raw_IE"             
+#> [10] "Raw_LB"              "Raw_OverallResponse" "Raw_PD"             
+#> [13] "Raw_Randomization"   "Raw_SDRGCOMP"        "Raw_SDRWORKLOAD"    
+#> [16] "Raw_Consents"        "Raw_PK"              "Raw_DATACHG"        
+#> [19] "Raw_DATAENT"         "Raw_Death"           "Raw_QUERY"          
+#> [22] "Raw_VS"
 head(gsm.core::reportingResults)
 #>          StudyID GroupLevel GroupID         MetricID SnapshotDate
-#> 1 AA-AA-000-0000       Site   0X031 Analysis_kri0001   2025-04-01
-#> 2 AA-AA-000-0000       Site   0X103 Analysis_kri0001   2025-04-01
-#> 3 AA-AA-000-0000       Site  0X1091 Analysis_kri0001   2025-04-01
-#> 4 AA-AA-000-0000       Site   0X126 Analysis_kri0001   2025-04-01
-#> 5 AA-AA-000-0000       Site  0X1284 Analysis_kri0001   2025-04-01
-#> 6 AA-AA-000-0000       Site  0X1347 Analysis_kri0001   2025-04-01
+#> 1 AA-AA-000-0000       Site   0X100 Analysis_kri0001   2025-04-01
+#> 2 AA-AA-000-0000       Site  0X1190 Analysis_kri0001   2025-04-01
+#> 3 AA-AA-000-0000       Site  0X1284 Analysis_kri0001   2025-04-01
+#> 4 AA-AA-000-0000       Site  0X1347 Analysis_kri0001   2025-04-01
+#> 5 AA-AA-000-0000       Site  0X1437 Analysis_kri0001   2025-04-01
+#> 6 AA-AA-000-0000       Site  0X1496 Analysis_kri0001   2025-04-01
 #>   SnapshotDate_Previous Numerator Denominator     Metric      Score Flag
-#> 1                    NA         6          50 0.12000000  0.5466633    0
-#> 2                    NA         4          10 0.40000000         NA   NA
-#> 3                    NA         2          67 0.02985075 -0.8529673    0
-#> 4                    NA         8         176 0.04545455 -0.9656438    0
-#> 5                    NA        22         324 0.06790123 -0.4966472    0
-#> 6                    NA        35         343 0.10204082  0.7620878    0
+#> 1                  <NA>         4          54 0.07407407 -0.1894913    0
+#> 2                  <NA>         2          32 0.06250000 -0.3068615    0
+#> 3            2025-03-01        45         545 0.08256881 -0.1143639    0
+#> 4            2025-03-01        29         414 0.07004831 -0.7260913    0
+#> 5            2025-03-01        54         605 0.08925620  0.2839646    0
+#> 6                  <NA>         1          28 0.03571429         NA   NA
 #>   Numerator_Previous Denominator_Previous Metric_Previous Score_Previous
 #> 1                 NA                   NA              NA             NA
 #> 2                 NA                   NA              NA             NA
-#> 3                 NA                   NA              NA             NA
-#> 4                 NA                   NA              NA             NA
-#> 5                 NA                   NA              NA             NA
+#> 3                 28                  256       0.1093750     -0.7187040
+#> 4                 26                  193       0.1347150      0.2822671
+#> 5                 36                  299       0.1204013     -0.2858662
 #> 6                 NA                   NA              NA             NA
 #>   Flag_Previous Numerator_Change Denominator_Change Metric_Change Score_Change
 #> 1            NA               NA                 NA            NA           NA
 #> 2            NA               NA                 NA            NA           NA
-#> 3            NA               NA                 NA            NA           NA
-#> 4            NA               NA                 NA            NA           NA
-#> 5            NA               NA                 NA            NA           NA
+#> 3             0               17                289   -0.02680619    0.6043401
+#> 4             0                3                221   -0.06466672   -1.0083584
+#> 5             0               18                306   -0.03114514    0.5698308
 #> 6            NA               NA                 NA            NA           NA
 #>   Flag_Change Numerator_PercentChange Denominator_PercentChange
 #> 1          NA                      NA                        NA
 #> 2          NA                      NA                        NA
-#> 3          NA                      NA                        NA
-#> 4          NA                      NA                        NA
-#> 5          NA                      NA                        NA
+#> 3           0                60.71429                  112.8906
+#> 4           0                11.53846                  114.5078
+#> 5           0                50.00000                  102.3411
 #> 6          NA                      NA                        NA
 #>   Metric_PercentChange Score_PercentChange Flag_PercentChange
 #> 1                   NA                  NA                 NA
 #> 2                   NA                  NA                 NA
-#> 3                   NA                  NA                 NA
-#> 4                   NA                  NA                 NA
-#> 5                   NA                  NA                 NA
+#> 3            -24.50852           -84.08749                 NA
+#> 4            -48.00260          -357.23550                 NA
+#> 5            -25.86777          -199.33480                 NA
 #> 6                   NA                  NA                 NA
 ```
 
@@ -119,7 +120,7 @@ To see which release is in use:
 ``` r
 
 gsm_testdata()$key()
-#> [1] "sha256:93c32c4a8ce36eb1f7cdf955a035685ffef50c67b4f2f505f72380fee3bd78d4"
+#> [1] "sha256:747f6a47e9123bd8870c4e3be5360f08c7a7d1b6a25a62b17c59e15a44068776"
 ```
 
 If no release fits your packages,
@@ -324,8 +325,8 @@ closest published release, which may not reflect your changes.
 
 To use data built from your local code instead, set the
 `gsm.testdata_builder` option. The easiest way is to run
-`gsm.datasim::use_gsm_datasim()` once, which adds this to your
-`.Rprofile`:
+[`gsm.datasim::use_gsm_datasim()`](https://gilead-public.github.io/gsm.datasim/reference/use_gsm_datasim.html)
+once, which adds this to your `.Rprofile`:
 
 ``` r
 

@@ -254,10 +254,11 @@ package for CRAN release
 ## gsm.core v1.1.0
 
 This minor release adds PK analysis functionality and updates package
-data to use `{gsm.datasim}`. Specifically: - `lSource` package data has
-been updated to include PK data - `analytics` and `reporting` package
-data is now generated using `{gsm.datasim}` simulated data as the source
-data. - Updates to the
+data to use [gsm.datasim](https://github.com/Gilead-Public/gsm.datasim).
+Specifically: - `lSource` package data has been updated to include PK
+data - `analytics` and `reporting` package data is now generated using
+[gsm.datasim](https://github.com/Gilead-Public/gsm.datasim) simulated
+data as the source data. - Updates to the
 [`Flag()`](https://gilead-public.github.io/gsm.core/dev/reference/Flag.md)
 and
 [`Summarize()`](https://gilead-public.github.io/gsm.core/dev/reference/Summarize.md)

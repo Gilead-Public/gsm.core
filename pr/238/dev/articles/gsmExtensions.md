@@ -98,7 +98,8 @@ Additional `meta` header fields for **Modules**:
   “/{ModuleID}.html”), or a sample app deployed on
   [shinyapps.io](https://shinyapps.io).
 
-Additional `meta` header required fields for `{gsm.kri}` **metrics**:
+Additional `meta` header required fields for
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri) **metrics**:
 
 - `GroupLevel`: The level at which the metric is calculated. Common
   values: `Site`, `Country`.
@@ -224,7 +225,8 @@ column-name lists under a table’s `required_cols`, `required` or
 column types. Column- and type-level checks for the nested GSM format
 can be run with
 [`gsm.core::CheckSpec()`](https://gilead-public.github.io/gsm.core/dev/reference/CheckSpec.md),
-or applied when ingesting raw data with `gsm.mapping::ApplySpec()`.
+or applied when ingesting raw data with
+[`gsm.mapping::ApplySpec()`](https://gilead-public.github.io/gsm.mapping/reference/ApplySpec.html).
 
 #### `spec` examples: Report Module
 
@@ -355,7 +357,8 @@ steps as run with
 would be a list of data tables, as specified in the final `list` step of
 the workflow. The element names of this list (e.g. `Analysis_Summary`)
 are used by downstream reporting workflows, such as
-`gsm.reporting::BindResults()`, and should not be changed.
+[`gsm.reporting::BindResults()`](https://gilead-public.github.io/gsm.reporting/reference/BindResults.html),
+and should not be changed.
 
     steps:
       - name: gsm.core::ParseThreshold
@@ -455,25 +458,31 @@ before the Charts and Report are created in the following two functions
 Each extension that produces report(s) will have a `workflow` directory
 in the `inst` of the package that follows a standard structure. The
 standard gsm pipeline uses 4 folders in which to store the yaml workflow
-files that map data (`1_mappings`, in `{gsm.mapping}`), perform analysis
-(`2_metrics`, e.g. in `{gsm.kri}`), produce reporting data
-(`3_reporting`, in `{gsm.reporting}`), and generate the output of a
-module (`4_modules`, e.g. in `{gsm.kri}`). An extension only needs to
-include the folders for the stages it provides. Each module output
-requires its own unique yaml in the `4_modules` folder, which will take
-inputs generated from the previous three stages.
+files that map data (`1_mappings`, in
+[gsm.mapping](https://github.com/Gilead-Public/gsm.mapping)), perform
+analysis (`2_metrics`, e.g. in
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri)), produce reporting
+data (`3_reporting`, in
+[gsm.reporting](https://gilead-public.github.io/gsm.reporting/)), and
+generate the output of a module (`4_modules`, e.g. in
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri)). An extension only
+needs to include the folders for the stages it provides. Each module
+output requires its own unique yaml in the `4_modules` folder, which
+will take inputs generated from the previous three stages.
 
 #### `/1_mappings`
 
-The mappings folder in the `{gsm.mapping}` package contains all of the
-mappings from `Raw_*` data to `Mapped_*` data. Each file within this
-directory is to be named for the data table it is creating, minus the
-`Mapped_` prefix (e.g. `AE.yaml` creates `Mapped_AE`). The yamls will
-contain the three required sections, which are discussed in detail in
-the `Module Configuration` section above. The yamls in this folder will
-be combined via `gsm.mapping::CombineSpecs()` to create a master spec
-that defines all of the `Raw_*` tables and columns required by the
-mappings.
+The mappings folder in the
+[gsm.mapping](https://github.com/Gilead-Public/gsm.mapping) package
+contains all of the mappings from `Raw_*` data to `Mapped_*` data. Each
+file within this directory is to be named for the data table it is
+creating, minus the `Mapped_` prefix (e.g. `AE.yaml` creates
+`Mapped_AE`). The yamls will contain the three required sections, which
+are discussed in detail in the `Module Configuration` section above. The
+yamls in this folder will be combined via
+[`gsm.mapping::CombineSpecs()`](https://gilead-public.github.io/gsm.mapping/reference/CombineSpecs.html)
+to create a master spec that defines all of the `Raw_*` tables and
+columns required by the mappings.
 
 Below are two examples of these mapping yaml files- the first which
 requires no transformations, and is very simple, and the second which
@@ -537,15 +546,16 @@ requires multiple steps to produce the desired mapped data.
 
 The metrics directory contains all of the workflows that perform
 analysis steps, converting mapped data into metrics that are displayed
-in a report. In the case of `{gsm.kri}`, these metrics are the standard
-Key Risk Indicators, calculated at both the site- and country-level,
-whose analysis functions are discussed in the Data Analysis Step-by-Step
-article. Each yaml in this folder produces a list of analysis data
-tables that capture the formatted input table, the transformed table,
-the analyzed table, the flagged table, and the summary table. In
-general, these yamls should at least provide a summary table that
-contains statistics about the metric at the specified level of
-aggregation.
+in a report. In the case of
+[gsm.kri](https://github.com/Gilead-Public/gsm.kri), these metrics are
+the standard Key Risk Indicators, calculated at both the site- and
+country-level, whose analysis functions are discussed in the Data
+Analysis Step-by-Step article. Each yaml in this folder produces a list
+of analysis data tables that capture the formatted input table, the
+transformed table, the analyzed table, the flagged table, and the
+summary table. In general, these yamls should at least provide a summary
+table that contains statistics about the metric at the specified level
+of aggregation.
 
 Examples of these yamls can be found above in the `Module Configuration`
 section, and the functions they call are walked through step-by-step in
@@ -581,7 +591,7 @@ data tables required, and steps to produce it, so that
 can take this workflow and produce the module output.
 
 Below is an example of the module yaml workflow for the KRI Site Report
-in `{gsm.kri}`
+in [gsm.kri](https://github.com/Gilead-Public/gsm.kri)
 
     meta:
       Type: Report 
