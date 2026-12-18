@@ -58,6 +58,12 @@ orange steps are specific to
 [`Input_Rate_Dist()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate_Dist.md).
 The numbers are from the small example in the next section.
 
+See the [visual
+walkthrough](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-walkthrough.html)
+for the original explanation, and explore datasets and reconciliation in
+the [interactive webR
+demo](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-webr-demo.html).
+
 Reused:
 [`Input_Rate()`](https://gilead-public.github.io/gsm.core/dev/reference/Input_Rate.md)
 and tables built from its output New in
