@@ -66,8 +66,6 @@ This article covers:
 - how its output reconciles with `Input_Rate()`, and
 - how to add it to a metric workflow to produce `Analysis_Distributions`.
 
-`Input_Rate_Dist()` is experimental, so its arguments and output may change.
-
 # Relationship to `Input_Rate()`
 
 `Input_Rate_Dist()` takes every argument of `Input_Rate()`, with the same meaning, plus three new ones:
@@ -532,10 +530,3 @@ steps:
 ```
 
 `gsm.reporting::BindResults()` adds `MetricID`, `SnapshotDate` and `StudyID` columns to the `Analysis_Distributions` rows. Metrics without `Analysis_Distributions` are skipped, so distributions can be added to metrics one at a time.
-
-# Explore interactively
-
-The requirement for configurable metric distributions ([gsm.roadmap#617](https://github.com/Gilead-BioStats/gsm.roadmap/issues/617)) has two companion pages, available to gsm.roadmap collaborators:
-
-- The [visual walkthrough](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-walkthrough.html), which the diagrams in this article are adapted from.
-- An [interactive webR demo](https://verbose-adventure-n3e8z65.pages.github.io/artifacts/build/617_input-rate-dist-webr-demo.html) that runs `Input_Rate_Dist()` in the browser on any dataset in the mapped data layer built from `lSource`, with presets for every gsm.kri metric and a reconciliation tab.
