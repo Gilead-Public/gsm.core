@@ -1,10 +1,19 @@
+# reportingActionLog is optional, so require it (and the reporting objects it
+# is compared with) explicitly.
+actionlog_objects <- c(
+  "reportingActionLog",
+  "reportingResults",
+  "reportingGroups",
+  "reportingMetrics"
+)
+
 test_that("reportingActionLog is served from the test data release", {
   expect_true("reportingActionLog" %in% testdata_object_names())
   expect_false("action_log_testdata" %in% getNamespaceExports("gsm.core"))
 })
 
 test_that("reportingActionLog has the ActionLog columns and types", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   types <- c(
     StudyID = "character",
     SnapshotDate = "Date",
@@ -53,7 +62,7 @@ test_that("reportingActionLog has the ActionLog columns and types", {
 })
 
 test_that("reportingActionLog has unique identities within frozen extractions", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   key <- c("StudyID", "SnapshotDate", "GroupLevel", "GroupID", "MetricID")
   identity <- c("ExtractionDate", "RiskSignalID", "ActionID")
 
@@ -63,7 +72,7 @@ test_that("reportingActionLog has unique identities within frozen extractions", 
 })
 
 test_that("reportingActionLog action IDs are scoped to their risk signal", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   actioned <- reportingActionLog[!is.na(reportingActionLog$ActionID), ]
 
   expect_gt(nrow(actioned), 0L)
@@ -75,7 +84,7 @@ test_that("reportingActionLog action IDs are scoped to their risk signal", {
 })
 
 test_that("reportingActionLog uses synthetic organization URLs", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   urls <- stats::na.omit(c(
     reportingActionLog$RiskSignalURL,
     reportingActionLog$ActionURL
@@ -89,7 +98,7 @@ test_that("reportingActionLog uses synthetic organization URLs", {
 })
 
 test_that("reportingActionLog aligns with flagged site KRI results", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   key <- c("StudyID", "SnapshotDate", "GroupLevel", "GroupID", "MetricID")
   results <- reportingResults
   results$SnapshotDate <- as.Date(results$SnapshotDate)
@@ -108,7 +117,7 @@ test_that("reportingActionLog aligns with flagged site KRI results", {
 })
 
 test_that("reportingActionLog labels match the reporting metadata", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   metric <- match(reportingActionLog$MetricID, reportingMetrics$MetricID)
   expect_false(anyNA(metric))
   expect_identical(
@@ -135,7 +144,7 @@ test_that("reportingActionLog labels match the reporting metadata", {
 })
 
 test_that("reportingActionLog demonstrates proxy reviews", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   results <- reportingResults
   results$SnapshotDate <- as.Date(results$SnapshotDate)
   results$GroupID <- as.character(results$GroupID)
@@ -157,7 +166,7 @@ test_that("reportingActionLog demonstrates proxy reviews", {
 })
 
 test_that("reportingActionLog contains valid longitudinal action metadata", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   expect_true(all(
     reportingActionLog$ExtractionDate >= reportingActionLog$SnapshotDate
   ))
@@ -183,7 +192,7 @@ test_that("reportingActionLog contains valid longitudinal action metadata", {
 })
 
 test_that("frozen ActionLog reads retain identities and lifecycle dates", {
-  skip_if_no_testdata()
+  skip_if_no_testdata(actionlog_objects)
   signal_key <- with(
     reportingActionLog,
     paste(StudyID, SnapshotDate, GroupLevel, GroupID, MetricID)

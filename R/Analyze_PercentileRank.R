@@ -35,7 +35,7 @@ Analyze_PercentileRank <- function(dfTransformed, strValueCol = "Numerator") {
   vValue <- dfTransformed[[strValueCol]]
   vRanked <- vValue[!is.na(vValue)]
   n <- length(vRanked)
-  vRank <- vapply(vValue, function(x) 1 + sum(vRanked > x), numeric(1))
+  vRank <- n + 1 - rank(vValue, ties.method = "max", na.last = "keep")
   dfTransformed$Score <- ifelse(is.na(vValue), NA_real_, 100 * (n - vRank) / n)
 
   LogMessage(
