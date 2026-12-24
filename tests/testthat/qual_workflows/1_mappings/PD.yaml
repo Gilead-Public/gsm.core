@@ -1,0 +1,35 @@
+meta:
+  Type: Mapped
+  ID: PD
+  Description: Protocol Deviation Data Mapping
+  Priority: 1
+spec:
+  Raw_PD:
+    studyid:
+      type: character
+    subjid:
+      type: character
+      source_col: subjectenrollmentnumber
+    deemedimportant:
+      type: character
+    dvdecod:
+      type: character
+      source_col: crocategory
+    dvterm:
+      type: character
+      source_col: description
+    dvdtm:
+      type: timestamp
+      source_col: deviationdate
+steps:
+  # ie_deviation flags an I/E criteria deviation, whatever deemedimportant says.
+  # SUBJ (drv_eligibility_status) and EXCLUSION read it rather than repeat the rule.
+  - output: Mapped_PD
+    name: workr::RunQuery
+    params:
+      df: Raw_PD
+      strQuery: "SELECT *,
+        CASE
+          WHEN dvdecod IN ('Exclusion Criteria', 'Inclusion Criteria') THEN 'Y'
+        END AS ie_deviation
+        FROM df"
