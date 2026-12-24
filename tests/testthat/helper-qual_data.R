@@ -4,7 +4,19 @@ set.seed(123)
 # Lazy, so the test data is only loaded by tests that use it.
 delayedAssign("lData", {
   skip_if_no_testdata()
-  list(Raw_SUBJ = lSource$Raw_SUBJ, Raw_AE = lSource$Raw_AE)
+  list(
+    Raw_SUBJ = lSource$Raw_SUBJ,
+    Raw_AE = lSource$Raw_AE,
+    Raw_IE = lSource$Raw_IE,
+    # Renamed as gsm.mapping::Ingest() would, per the PD spec's source_col.
+    Raw_PD = lSource$Raw_PD %>%
+      dplyr::rename(
+        subjid = subjectenrollmentnumber,
+        dvdecod = crocategory,
+        dvterm = description,
+        dvdtm = deviationdate
+      )
+  )
 })
 
 # Data with missing values (15% NA's) - used in T2_2
@@ -39,6 +51,9 @@ GetYamlPathMetricsLocal <- function() {
   testthat::test_path("qual_workflows/2_metrics")
 }
 
+# Copied from gsm.mapping v1.4.0 (inst/workflow/1_mappings): AE, SUBJ and the
+# IE/PD mappings SUBJ depends on. Update them together when gsm.mapping
+# changes these specs.
 GetYamlPathMappingsLocal <- function() {
   testthat::test_path("qual_workflows/1_mappings")
 }
@@ -90,7 +105,7 @@ if (.dir_has_yaml(GetYamlPathMappingsLocal())) {
     workflow_subdir = "1_mappings",
     branch = "main",
     force_update = FALSE,
-    strNames = c("^AE", "^SUBJ")
+    strNames = c("^AE", "^SUBJ", "^IE", "^PD")
   )
 }
 
@@ -195,7 +210,9 @@ get_cached_mapping_output <- function(force_refresh = FALSE) {
   # Generate fresh data
   message("Updating cached mapping output...")
   mappings_wf <- workr::MakeWorkflowList(strPath = GetYamlPathMappings())
-  mapping_output <- purrr::map(mappings_wf, ~ .x$steps[[1]]$output) %>% unlist()
+  # A mapping's output is its final step (e.g. SUBJ builds subj_ie_flags first).
+  mapping_output <- purrr::map(mappings_wf, ~ dplyr::last(.x$steps)$output) %>%
+    unlist()
 
   saveRDS(mapping_output, cache_file)
   message("Cached mapping output updated successfully.")
@@ -300,9 +317,20 @@ get_data <- function(lWorkflow, data) {
     )
   }
 
-  maps_needed <- names(mapping_output[which(
-    mapping_output %in% maps_needed_index
-  )])
+  # Mappings can depend on other mappings (e.g. SUBJ reads Mapped_IE and
+  # Mapped_PD), so add their inputs until nothing new is needed.
+  repeat {
+    maps_needed <- names(mapping_output[which(
+      mapping_output %in% maps_needed_index
+    )])
+    maps_needed_next <- purrr::map(mappings_wf[maps_needed], ~ names(.x$spec)) %>%
+      unlist() %>%
+      union(maps_needed_index)
+    if (length(maps_needed_next) == length(maps_needed_index)) {
+      break
+    }
+    maps_needed_index <- maps_needed_next
+  }
 
   # This code temporarily deals with column mismatches in gsm.core vs
   # gsm.mapping and should be removed when all packages are released.
